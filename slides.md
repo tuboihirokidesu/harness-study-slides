@@ -35,6 +35,468 @@ htmlAttrs:
 -->
 
 ---
+layout: doc
+---
+
+::head::
+
+# ハーネスは、モデルの外側のすべて。
+
+::default::
+
+<div class="r1">
+  <div class="r1__text">
+    <p class="r1__eq">Agent = Model + <span class="r1__h">Harness</span></p>
+    <div class="r1__legend">
+      <div class="lg"><span class="lg__mark lg__mark--core" /><p><strong>モデル</strong><span>考えて、次の一手を出す</span></p></div>
+      <div class="lg" v-click="1"><span class="lg__mark lg__mark--inner" /><p><strong>製品に入っているハーネス</strong><span>ツール、ループ、プロンプト、文脈の管理</span></p></div>
+      <div class="lg" v-click="2"><span class="lg__mark lg__mark--outer" /><p><strong>外側のハーネス</strong><span>自分のリポジトリに足すもの。今日作るのはここ</span></p></div>
+    </div>
+    <p class="r1__note">harness はもともと<strong>馬具</strong>。モデルを動かし、方向を決め、はみ出させないもの。</p>
+  </div>
+  <HarnessRings />
+</div>
+
+<p class="cite r1-cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）· 吉本 和真「<a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">自分の代わりに動くAgentへ</a>」（Zenn、2026-11）</p>
+
+<style>
+.r1 { flex: 1; display: grid; grid-template-columns: 1fr 440px; gap: 40px; align-items: center; margin-top: -24px; }
+.r1__eq { font-family: var(--font-mono); font-size: 30px !important; color: var(--ink); letter-spacing: -0.02em; }
+.r1__h { color: var(--accent-ink); }
+.r1__legend { margin-top: 30px; border-top: 1px solid var(--rule); }
+.lg { display: grid; grid-template-columns: 34px 1fr; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+.lg p { display: flex; flex-direction: column; font-size: 18px !important; line-height: 1.5 !important; }
+.lg p span { font-size: 15px; color: var(--muted); }
+.lg__mark { width: 18px; height: 18px; border-radius: 50%; }
+.lg__mark--core { background: var(--ink); }
+.lg__mark--inner { background: var(--wash); box-shadow: inset 0 0 0 1.5px var(--faint); }
+.lg__mark--outer { background: var(--accent-wash); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.r1__note { margin-top: 26px !important; font-size: 17px !important; color: var(--muted); }
+.r1-cite { margin-top: auto; }
+</style>
+
+<!--
+今日の「ハーネス」は、モデルの外側にあるもの全部のことです。プロンプトだけの話ではありません。
+Böckeler の整理では、エージェントはモデルとハーネスの足し算です。
+（クリック）コーディングエージェントの場合、ツールやループのようにハーネスの一部は製品に最初から入っています。
+（クリック）私たちが作るのはその外側、自分のリポジトリの中の部分です。
+harness はもともと馬具で、モデルを動かし、方向を決め、はみ出させないもの、と考えると分かりやすいです。
+-->
+
+---
+layout: doc
+clicks: 5
+---
+
+::head::
+
+# 4つに分けると、足りないものが見える。
+
+::default::
+
+<HarnessFour />
+
+<div class="r2__foot">
+  <p class="r2__so" v-click="5"><strong>今日の話は、事前の指示で頼んでいることを、強制に移せるか。</strong></p>
+  <p class="cite">CLAUDE.md は「コンテキストであって、強制する設定ではない」（Claude Code Docs「<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>」）。4つの分け方は筆者の整理で、公式の分類ではない。</p>
+</div>
+
+<style>
+.r2__foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.r2__so { font-size: 21px !important; }
+</style>
+
+<!--
+ハーネスを4つに分けます。
+（クリック）事前の指示。AGENTS.md や rules、skills で、仕事の前に渡します。ただし、エージェントが読んでくれたときだけ効きます。点が途中で消えるのはそのためです。skill は、エージェントが「読もう」と選んだときだけ効きます。
+（クリック）強制。hooks、lint、型、CI です。読まなくても、違反は柵で止まります。
+（クリック）記録。進捗ファイルやログ、git で、次のセッションが状況を取り戻します。
+（クリック）点検と改善。再発件数や違反件数を見て、指示と強制を直します。
+（クリック）今日のテーマは、事前の指示で頼んでいることを、強制に移せるか、です。
+Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキストであって強制ではない」と書いています。4つの分け方は私の整理で、公式の分類ではありません。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# 先に同じ結論に着いた人たちがいる。
+
+::default::
+
+<table class="prior">
+  <thead><tr><th>出典</th><th>何を言ったか</th><th>今日の話</th></tr></thead>
+  <tbody>
+    <tr><td>OpenAI<span class="who">Lopopolo</span></td><td>人の仕事は、環境の設計・意図の指定・フィードバックのループへ移る。AGENTS.md は百科事典ではなく目次（約100行）。ルールはカスタム linter と構造テストで強制し、<strong>エラーに直し方を書く</strong></td><td>強制、文書は地図</td></tr>
+    <tr><td>Anthropic<span class="who">Young</span></td><td>長時間のエージェントは、進捗ファイルと git の履歴で引き継ぐ。機能一覧を failing で始め、「できた」の早すぎる宣言を防ぐ</td><td>記録</td></tr>
+    <tr><td>Mitchell Hashimoto</td><td>エージェントがミスをするたびに、<strong>二度と起きない仕組みを作る</strong>。AGENTS.md への追記と、実際に動くツールの2つの形</td><td>点検と改善</td></tr>
+    <tr class="is-key"><td>Birgitta Böckeler</td><td>事前に導く guides と、事後に観察する sensors。<strong>計算で判定する sensors と、推論で判定する sensors を分ける</strong></td><td>優先順位の根拠</td></tr>
+    <tr><td>12-Factor Agents<span class="who">HumanLayer</span></td><td>本番の LLM アプリのための12の原則。「ツールは構造化された出力」「制御フローは自分で持つ」</td><td>製品側の設計</td></tr>
+    <tr><td>吉本 和真<span class="who">Zenn</span></td><td>プロンプトを磨くより、置き場と形を作る。機械で検査できる形にする</td><td>構造 &gt; お願い</td></tr>
+  </tbody>
+</table>
+
+<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic</a>（2025-11）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a> · <a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">Zenn</a>（2026-11）</p>
+
+<style>
+.prior { width: 100%; border-collapse: collapse; font-size: 15px; }
+.prior th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.prior td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; line-height: 1.6; }
+.prior td:first-child { width: 19%; color: var(--ink); font-size: 16px; }
+.prior td:last-child { width: 15%; color: var(--muted); font-size: 14px; padding-right: 0; }
+.prior .who { display: block; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.prior tr.is-key td { background: var(--accent-wash); }
+.prior tr.is-key td:first-child { box-shadow: inset 2px 0 0 var(--accent); padding-left: 12px; }
+.prior-cite { margin-top: auto; }
+</style>
+
+<!--
+ここまでの話は私が思いついたわけではなく、同じ方向の整理がすでにあります。表は全部読みません。
+OpenAI は、全部をエージェントに書かせたプロジェクトで、ルールを linter と構造テストで強制し、エラーメッセージに直し方を入れました。
+Hashimoto は、ミスのたびに仕組みを足す、これを harness engineering と呼んでいます。
+色を付けた Böckeler は、機械で判定できるものと LLM に判定させるものを区別しました。これが今日の優先順位の根拠です。次の1枚で詳しく見ます。
+
+補足（話さなくてよい）: OpenAI の記事の数字（約100万行、約1,500 PR、3人から7人）は OpenAI 自身の報告。12-Factor は本題から少し外れるので、製品側のところで1行触れる程度でよい。
+-->
+
+---
+layout: doc
+clicks: 4
+---
+
+::head::
+
+# 機械で判定できるものと、LLM に判定させるもの。
+
+::default::
+
+<GuidesSensors />
+
+<div class="r4__foot" v-click="4">
+  <span class="r4__k">人の仕事</span>
+  <p><strong>同じ問題が2回起きたら、guides か sensors を直す。</strong>速くて確実な computational を先に使い、揺れる inferential は最後に残す。</p>
+</div>
+
+<p class="cite r4-cite">Böckeler「Whenever an issue happens multiple times, the feedforward and feedback controls should be improved」· OpenAI「we write the error messages to inject remediation instructions into agent context」</p>
+
+<style>
+.r4__foot { margin-top: 8px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
+.r4__k { font-size: 13px; color: var(--accent-ink); }
+.r4__foot p { font-size: 18px !important; }
+.r4-cite { margin-top: auto; }
+</style>
+
+<!--
+Böckeler の整理をもう少し見ます。
+（クリック）事前にエージェントを導くのが guides。AGENTS.md や skills、型の設計です。
+（クリック）事後に結果を観察するのが sensors。テスト、lint、型のような computational なものは、速くて、結果が確実です。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
+（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、針が揺れるように結果が揺れます。
+（クリック）人の仕事は、同じ問題が2回起きたら guides か sensors を直すこと。速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# X の2つの投稿: 文章は負債、限界は検証。
+
+::default::
+
+<div class="posts">
+  <div class="post">
+    <p class="eyebrow">poteto（Lauren Tan）· 2026-12-03</p>
+    <h2>コードベースの中の、構造化されていない文章は負債。</h2>
+    <ul>
+      <li>eval をすると、性能を下げていると分かることがある</li>
+      <li>文章で頼むより、コードで明白にする</li>
+    </ul>
+    <p class="cite post__src"><a href="https://x.com/poteto/status/2128593148456898836">x.com/poteto</a></p>
+  </div>
+  <div class="post">
+    <p class="eyebrow">Addy Osmani</p>
+    <h2>Your Ambition is your Agent's Bottleneck</h2>
+    <ul>
+      <li>作るコストが下がると、詰まる場所は<strong>検証・出すかの判断・捨てること</strong>へ移る</li>
+      <li>段を決めて試す。10x は、大半を行ごとにレビューせずマージしても revert 率が上がらない状態</li>
+      <li>revert 率が上がり始めたら一段戻す。失敗したタスクは <code>IMPOSSIBLE.md</code> に残し、新しいモデルで試し直す</li>
+    </ul>
+    <p class="cite post__src"><a href="https://x.com/addyosmani/status/2128026328871952420">x.com/addyosmani</a></p>
+  </div>
+</div>
+
+<p class="posts__so">どちらも、<strong>文章で頼むのをやめて、機械で確かめる</strong>方向。</p>
+
+<style>
+.posts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+.post { padding: 24px 26px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 14px; }
+.post h2 { font-size: 22px; }
+.post li { font-size: 16px !important; line-height: 1.65 !important; margin: 4px 0 !important; }
+.post__src { margin-top: auto !important; }
+.posts__so { margin-top: auto; font-size: 20px !important; }
+</style>
+
+<!--
+最近の X から2つ。
+poteto は、構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある、だからコードで明白にしよう、と言っています。今日の「文章で頼むのをやめて機械に移す」と同じ方向です。
+Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る。後半の「効いたかどうかを測る」は、この話を使っています。
+
+補足（話さなくてよい）: どちらも X の本文を今回は再取得していない。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。登壇前に原文で表現を確認する。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# 大きく任せるほど、検証と判断が要る。
+
+::default::
+
+<div class="talks">
+  <div class="talk">
+    <p class="eyebrow">Dex Horthy</p>
+    <h2>12 Rules for a Software Factory That Doesn't Ship Slop</h2>
+    <ul>
+      <li>仕事を進める力と、質を上げる力（レビュー・テスト・CI・lint）に分ける</li>
+      <li>lint ルールで slop と戦う</li>
+      <li>それでも「有用だが十分ではない」。計画・設計・結果のどれかは人が見る</li>
+    </ul>
+    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">YouTube</a></p>
+  </div>
+  <div class="talk">
+    <p class="eyebrow">Jarred Sumner</p>
+    <h2>How to Ship Millions of Lines of Agent-Written Code</h2>
+    <ul>
+      <li>大きなものを書かせるとき、作り方は<strong>どう検証するか</strong>で決まる</li>
+      <li>検証できるプロジェクトを選ぶ</li>
+      <li>テストを書き換えたら信用できない。前からあるテストを使う</li>
+    </ul>
+    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=TvsF67C2F54">YouTube</a></p>
+  </div>
+  <div class="talk">
+    <p class="eyebrow">Kent C. Dodds</p>
+    <h2>Closing the Agentic Loop</h2>
+    <ul>
+      <li>任せる範囲は、信頼を稼いだ分だけ一段ずつ上げる</li>
+      <li>AGENTS.md は地図だけ（20行前後）</li>
+      <li>判断は PR テンプレート（Intent / Door / Cleanup / System recap）と ADR に置く</li>
+    </ul>
+    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a></p>
+  </div>
+</div>
+
+<p class="talks__so">詰まるのは<strong>書くことではなく、検証と判断</strong>。</p>
+
+<style>
+.talks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.talk { padding: 22px 22px 18px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 12px; }
+.talk h2 { font-size: 18px; line-height: 1.4; min-height: 50px; }
+.talk li { font-size: 15px !important; line-height: 1.65 !important; margin: 4px 0 !important; }
+.talk__src { margin-top: auto !important; }
+.talks__so { margin-top: auto; font-size: 20px !important; }
+</style>
+
+<!--
+動画で共通して言われていたのは、エージェントに大きく任せるほど、詰まるのは書くことではなく検証と判断だ、ということです。
+Dex は、質を上げる側の力として lint やテストや CI を挙げ、それでも人が見る場所は残ると言っています。
+Jarred Sumner は、検証できるものを選べと言っています。
+Kent は、AGENTS.md は地図だけにして、判断が要るものは PR テンプレートと ADR に置く、という使い分けです。このうち Door と ADR は、後半の「文書に残すのは判断。」で使います。
+
+補足（話さなくてよい）:
+- Kent の「21行を超えたらビルドを落とす」は本人の説明で、公開リポジトリでは検査スクリプトを確認できなかった。実際の AGENTS.md は20行なので「20行前後」と言う。
+- Kent の「1.5M 行」「約2〜2.5万ドル分のトークン」、Jarred の「起動2.2倍速・メモリ4.4分の1」は自己申告やスライド上の数字なので使わない。
+- Dex は他の数字の引用が不正確だった（Faros の調査の読み違いなど）ので、数字は使わない。
+-->
+
+---
+layout: doc
+clicks: 2
+---
+
+::head::
+
+# 仕組みも壊れる。やりすぎても壊れる。
+
+::default::
+
+<p class="r7__lead">Frank Coyle: 内側は確率的な推論に任せ、<strong>外側を論理的な制約で囲む。</strong>hooks は、ツール実行の前後に制約を差し込む口。</p>
+
+<FailModes />
+
+<p class="cite r7-cite">Claude Code「<a href="https://code.claude.com/docs/en/hooks">Hooks reference: Block the action when a hook fails</a>」（2026-12-04 確認。<code>onFailure</code> は v2.1.295 以降、mcp_tool は v2.1.328 以降）· Frank Coyle「<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Ontologies as Guardrails for Agents</a>」· Steve Yegge「<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Software Factories: Escape from Trash Mountain</a>」</p>
+
+<style>
+.r7__lead { font-size: 19px !important; margin-bottom: 20px !important; }
+.r7-cite { margin-top: auto; }
+</style>
+
+<!--
+強制の仕組みを入れると安心しますが、注意が2つあります。
+Frank Coyle の講演は、内側は確率的な推論に任せて、外側を論理的な制約で囲む、という話でした。hooks はその差し込み口です。
+（クリック）1つ目。Claude Code の hooks は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない。止めたいなら onFailure を block にします。ここは後半でもう一度出てきます。なお、この素通りの話は Coyle の講演ではなく、公式リファレンスの記述です。
+（クリック）2つ目は逆方向です。Yegge は、叱ってルールを足し続けたら、エージェントが自分にルールを張り巡らせて何もしなくなった、と話しています。本人は overfencing と呼んでいます。1つの逸話なので一般化はできませんが、ルールを足すより lint にして文を減らす、という方向の根拠にはなります。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# LLM ジャッジの正解率は、65% だった。
+
+::default::
+
+<div class="r8">
+  <div class="r8__big">
+    <p class="eyebrow">ZoomInfo · 本番の実ステップ500件</p>
+    <p class="r8__fig"><CountUp :to="65" /><span class="pct">%</span></p>
+    <p class="r8__cap">人手で確かめた参照ラベルに対する、ジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
+    <p class="r8__sub"><span class="num">118</span>件　差し戻すべきなのに承認。承認の4分の1超</p>
+  </div>
+  <div class="r8__right">
+    <div class="story">
+      <p class="eyebrow">一番多い誤り</p>
+      <div class="story__row"><span class="story__k">story</span><p>「メッセージを送りました」</p></div>
+      <div class="story__row is-missing"><span class="story__k">receipts</span><p>送るツールの呼び出しが無い</p></div>
+      <p class="story__so">ジャッジは、ツールの結果より story を信じた。</p>
+    </div>
+    <div class="bars" v-click="1">
+      <p class="eyebrow">対策後（シャドーモード）· ツールが明らかに失敗した 728 ステップを何件止めたか</p>
+      <div class="bar"><span class="bar__k">LLM ジャッジ</span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
+      <div class="bar is-hot"><span class="bar__k">yes/no 7問＋1択</span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
+      <p class="bars__note">「良いか？」の1問をやめ、ツール結果から答えられる yes/no 7問と accept / redo / stop の1択を、型付きの判定モデルに1回で聞く。確信が低い帯だけ LLM に回す。</p>
+    </div>
+  </div>
+</div>
+
+<p class="cite r8-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。7問の中身と、誤って差し戻した件数は非公開。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
+
+<style>
+.r8 { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
+.r8__fig { display: flex; align-items: baseline; margin-top: 10px !important; }
+.r8__fig .num { font-size: 120px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
+.r8__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
+.r8__cap { margin-top: 18px !important; font-size: 17px !important; line-height: 1.65 !important; }
+.r8__sub { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px !important; color: var(--muted); }
+.r8__sub .num { font-size: 26px; color: var(--accent-ink); }
+.r8__right { display: flex; flex-direction: column; gap: 16px; }
+.story { padding: 18px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
+.story__row { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 6px 0; }
+.story__k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.story__row p { font-size: 17px !important; color: var(--ink); }
+.story__row.is-missing p { color: var(--accent-ink); }
+.story__so { margin-top: 6px !important; font-size: 15px !important; color: var(--muted); }
+.bar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; margin-top: 10px; }
+.bar__k { font-size: 14px; color: var(--soft); }
+.bar__track { height: 14px; border-radius: 7px; background: var(--wash); overflow: hidden; }
+.bar__fill { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--faint); transition: width 1.2s var(--ease) .2s; }
+.bar.is-hot .bar__fill { background: var(--accent); }
+.slidev-vclick-target:not(.slidev-vclick-hidden) .bar__fill { width: var(--w); }
+.bar__v { font-size: 20px; color: var(--ink); text-align: right; }
+.bars__note { margin-top: 12px !important; font-size: 14px !important; line-height: 1.65 !important; color: var(--muted); }
+.r8-cite { margin-top: auto; }
+</style>
+
+<!--
+ZoomInfo の事例です。エージェントが各ステップを終えるたびに、別の LLM が「進む・やり直す・止める」を判定します。
+本番の500ステップを人が確かめると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
+典型例は、エージェントが「送りました」と報告しているのに、送るツールの呼び出しがそもそも存在しないケースです。ジャッジは、ツールの結果より、エージェントの文章を信じました。
+（クリック）そこで「良いか？」の1問をやめて、ツールの結果から答えられる yes/no の質問に分け、小さな判定モデルに1回で聞き、確信が低いときだけ LLM に回しています。明らかに失敗した728ステップで、LLM は294、新しい方式は623を止めました。
+この数字は ZoomInfo 自身の報告で、同じチームが作った参照ラベルに対する値です。別の会社の別の仕事で同じになるとは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけない、ということと、LLM に聞く前にツールの結果という事実で判定できる部分がある、ということです。
+
+補足（話さなくてよい）: 動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# 調査から出てきた原則。
+
+::default::
+
+<ol class="pr">
+  <li v-click="1"><span class="pr__no num">01</span><p><strong>機械で判定できるものは、コードにする。</strong></p><span class="pr__src">Böckeler · OpenAI · poteto · Dex Horthy</span></li>
+  <li v-click="2"><span class="pr__no num">02</span><p><strong>エラーには、直し方を書く。</strong></p><span class="pr__src">Böckeler · OpenAI</span></li>
+  <li v-click="3"><span class="pr__no num">03</span><p><strong>文書は、地図と判断だけにする。</strong></p><span class="pr__src">OpenAI の約100行の目次 · Kent C. Dodds</span></li>
+  <li v-click="4"><span class="pr__no num">04</span><p><strong>LLM に判定させるのは、最後に残ったもの。</strong>測るまでは信じない。</p><span class="pr__src">Böckeler · ZoomInfo</span></li>
+  <li v-click="5"><span class="pr__no num">05</span><p><strong>効いたかどうかを測る。</strong>ミスのたびに仕組みを足し、再発と revert 率で確かめる。</p><span class="pr__src">Hashimoto · Addy Osmani</span></li>
+</ol>
+
+<div class="brake" v-click="6">
+  <span class="brake__k">ブレーキ</span>
+  <p>仕組みは壊れる（hook の素通り）。足しすぎても止まる（Yegge の逸話）。</p>
+</div>
+
+<p class="cite pr-cite">5つは調査から筆者がまとめた要約で、各出典の言い回しそのままではない。</p>
+
+<style>
+.pr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pr li { display: grid; grid-template-columns: 56px 1fr 300px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+.pr__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.pr li p { font-size: 20px !important; }
+.pr__src { font-size: 13px; color: var(--muted); text-align: right; }
+.brake { margin-top: 24px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; }
+.brake__k { font-size: 13px; color: var(--accent-ink); }
+.brake p { font-size: 18px !important; }
+.pr-cite { margin-top: auto; }
+</style>
+
+<!--
+調査して見えた共通点を5つにまとめます。
+機械で判定できるものはコードにする。エラーには直し方を書く。文書は地図と判断だけにする。LLM に判定させるのは最後に残ったもの。そして、効いたかどうかを測る。
+ブレーキとして、仕組みも壊れるし、足しすぎても止まる、という注意を付けます。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# この5つを、A0005 では次の順に試した。
+
+::default::
+
+<table class="bridge">
+  <thead><tr><th>原則</th><th>A0005 でやったこと</th></tr></thead>
+  <tbody>
+    <tr><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
+    <tr><td>エラーには、直し方を書く</td><td>PR5349: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
+    <tr><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット</td></tr>
+    <tr><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
+    <tr><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook。止める役は pre-push と CI に残す</td></tr>
+    <tr><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
+    <tr><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
+  </tbody>
+</table>
+
+<p class="bridge__so">まとめると、次の1枚になる。</p>
+
+<style>
+.bridge { width: 100%; border-collapse: collapse; font-size: 16px; }
+.bridge th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.bridge td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; }
+.bridge td:first-child { width: 40%; color: var(--ink); }
+.bridge__so { margin-top: auto; font-size: 20px !important; }
+</style>
+
+<!--
+これまでの調査を、今日の実施内容に対応させます。
+直す場所の優先順位は pstack の /correct からです。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。
+製品側の PR5368 は、エージェントの「できました」を信じる前に、トレースに残る事実で判定するための準備です。最後に、効いたかどうかを測ります。
+ここからは、この順番で具体的に見ていきます。その前に、結論を1つだけ言います。
+-->
+
+---
 layout: stage
 tone: dark
 ---
@@ -51,7 +513,7 @@ tone: dark
 </style>
 
 <!--
-結論から言います。機械が判定できることは機械に判定させる。
+調査から出てきた結論を、今日の宣言として言い直します。機械が判定できることは機械に判定させる。
 AGENTS.md に書いてお願いするのでも、LLM に判定させるのでもなく、まず lint やテストのように「落ちる」仕組みにする。
 LLM の判定は、最後に残った判断が要るものだけに使う。
 -->
@@ -468,7 +930,7 @@ tone: dark
   <p class="pass__so" v-click="4">hook は「速く返す」ための仕組み。<strong>止める役は pre-push と CI に残す。</strong></p>
 </div>
 
-<p class="cite">Frank Coyle の講演（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）。<code>??=</code> と同じく、失敗しても知らせが出ない。</p>
+<p class="cite">Claude Code Hooks reference（<a href="https://code.claude.com/docs/en/hooks">Block the action when a hook fails</a>）。止めたいなら <code>"onFailure": "block"</code>。<code>??=</code> と同じく、失敗しても知らせが出ない。</p>
 
 <style>
 .pass { flex: 1; display: flex; flex-direction: column; }
@@ -487,7 +949,7 @@ tone: dark
 </style>
 
 <!--
-hook には注意点があります。hook 自体が落ちたりタイムアウトしたりすると、エラーにならずに素通りになります。
+冒頭の調査で触れた注意点です。hook 自体が落ちたりタイムアウトしたりすると、既定ではエラーにならずに素通りになります（Claude Code の公式リファレンス）。止めたい hook には onFailure: block を付けます。
 仕組みがあるのに効いていない。さっきの ??= と同じ、目に見えない失敗の2つ目です。
 なので hook は「速く返す」役で、「止める」役は pre-push と CI に残します。
 -->
@@ -517,7 +979,7 @@ layout: doc
 
 <div class="caution" v-click="1">
   <span class="caution__k">反対側の注意</span>
-  <div><p><strong>禁止事項を積みすぎると、エージェントは萎縮する。</strong>増やすより、lint に移して文を減らす。</p><p class="cite">Steve Yegge（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
+  <div><p><strong>禁止を積むほど、エージェントが動かなくなる例がある。</strong>増やすより、lint に移して文を減らす。</p><p class="cite">Steve Yegge の逸話（overfencing、<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
 </div>
 
 <p class="cite erase-cite">pstack <code>/no-prose</code>: 機械で判定できる文はチェックに移し、チェックと同じ内容の文は残さない。</p>
@@ -544,7 +1006,7 @@ layout: doc
 <!--
 lint にしたら、AGENTS.md の同じ内容の文は消します。そのうえで、エージェントの挙動が悪くならないかを見る。
 特に重いのが agent-capability-matrix.md で、980行・331KB あり、チャットの API を触るたびに読み込まれています。
-反対側の注意として、禁止事項を積みすぎるとエージェントは萎縮します。だから文を増やすのではなく、lint に移して減らす方向にします。
+反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
 -->
 
 ---
@@ -785,12 +1247,12 @@ layout: doc
     <div class="side__grid" aria-hidden="true">
       <span v-for="i in 7" :key="i" class="cell" :style="{ '--i': i }"><b>Q{{ i }}</b><i>y / n</i></span>
     </div>
-    <p class="side__cap">yes / no のチェック 7つ</p>
-    <p class="side__why">さっきの不変条件と同じ形。</p>
+    <p class="side__cap">yes / no 7問 ＋ accept / redo / stop の1択</p>
+    <p class="side__why">ツールの結果から答える。さっきの不変条件と同じ形。</p>
   </div>
 </div>
 
-<p class="cite vs-cite">ZoomInfo の事例（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p>
+<p class="cite vs-cite">ZoomInfo の事例（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）。数値は自己申告。条件は冒頭の「LLM ジャッジの正解率は、65% だった。」</p>
 
 <style>
 .vs { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 12px; align-items: stretch; }
@@ -812,9 +1274,8 @@ layout: doc
 </style>
 
 <!--
-なぜ LLM の判定を最後に回すのか。ZoomInfo の事例では、LLM ジャッジの正解率は65%でした。
-原因は、エージェントの「できました」をツールの結果より信じてしまったこと。そこで yes/no のチェック7つに置き換えています。
-さっきの不変条件はまさにこの形です。
+冒頭で見た65%を、もう一度。LLM ジャッジは、エージェントの「できました」をツールの結果より信じてしまいました。
+さっきの不変条件は、ZoomInfo が置き換えた「ツールの結果から答える yes/no」と同じ形で、この65%を避けるためのものです。
 -->
 
 ---
@@ -930,11 +1391,12 @@ layout: doc
   <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5349">#5349</a> oxlint で let と React の Effect を禁止する</p></div>
   <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5368">#5368</a> ツールの失敗と承認の拒否を Langfuse に記録する</p></div>
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code>・<code>create-verification-skill</code></p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle: hook が失敗すると素通りになる（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から yes/no のチェックへ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Steve Yegge: 禁止事項を積みすぎない（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle: 外側を論理的な制約で囲む。hooks はその差し込み口（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から、yes/no 7問＋1択の判定へ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Steve Yegge: 叱りすぎたらエージェントが動かなくなった逸話（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る</p></div>
+  <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
   <div class="ref"><span class="ref__k">doc</span><p><a href="https://ja.react.dev/learn/you-might-not-need-an-effect">You Might Not Need an Effect</a>（react.dev）</p></div>
 </div>
 
@@ -946,5 +1408,79 @@ layout: doc
 </style>
 
 <!--
-参考にしたものです。スライドは後で共有します。
+参考にしたものです。調査パートの出典は、この後の予備スライドにまとめています。スライドは後で共有します。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+<p class="eyebrow appx">予備</p>
+
+# その他の動画から使える点。
+
+::default::
+
+<table class="more">
+  <thead><tr><th>動画</th><th>使える点</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a><span class="who">Utkarsh Shrivastava</span></td><td>ドメインチームが持つ20〜50件の回帰評価を、CI で毎コミット・提供する全モデルに回す</td><td>衝突を決める「3人の判定者」は Owners・Evidence・Intuition という役割で、LLM ジャッジ3つではない。数値データは無い</td></tr>
+    <tr><td><a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a><span class="who">Chinmay Goyal</span></td><td>処理の多くは有限の選択肢から選ぶ判断。汎用 LLM ではなく判定モデルを試す</td><td>数値は本人の発表で、多くはオフラインの比較。リランキングで本番より劣った結果は講演で触れていない</td></tr>
+    <tr><td><a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a><span class="who">Scott Roberts</span></td><td>意図の選択と、カードの中身を分ける2段構成</td><td>デモは合成データで本番未投入。正解率96%は本人の発表</td></tr>
+    <tr><td><a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a><span class="who">Diffusion</span></td><td>工場は既存製品に使う。Promise（後退させたくない約束）と Loop（出力を入力に戻す）</td><td>立ち上げ「約1週間」の根拠は示されていない</td></tr>
+    <tr><td><a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">Sydney Runkle</a><span class="who">LangChain</span></td><td>エージェントが自分から動くと、ボトルネックは人間の注意に移る</td><td>数値は無い</td></tr>
+  </tbody>
+</table>
+
+<p class="cite more-cite">どれも数字は発表者自身のもので、独立した検証ではない。</p>
+
+<style>
+.appx { margin-bottom: 8px !important; color: var(--accent-ink); }
+.more { width: 100%; border-collapse: collapse; font-size: 15px; }
+.more th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.more td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; line-height: 1.6; }
+.more td:first-child { width: 18%; color: var(--ink); font-size: 16px; }
+.more td:last-child { width: 38%; color: var(--muted); font-size: 14px; padding-right: 0; }
+.more .who { display: block; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.more-cite { margin-top: auto; }
+</style>
+
+<!--
+時間があれば。ZoomInfo と同じ「ジャッジを分解する」方向の話が Glean と Workday にあり、Netflix は回帰評価を CI に置く話です。どれも、数字は発表者自身のもので、独立した検証ではありません。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+<p class="eyebrow appx">予備</p>
+
+# 調査の出典。
+
+::default::
+
+<div class="srcs">
+  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic: Effective harnesses for long-running agents</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a> · <a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">吉本 和真（Zenn）</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>
+</div>
+
+<p class="cite srcs-cite">動画は AI Engineer と Syntax の 2026-11-24〜12-03 公開分。数値は発表者の自己申告で、字幕は自動字幕。</p>
+
+<style>
+.appx { margin-bottom: 8px !important; color: var(--accent-ink); }
+.srcs { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.srcs__row { display: grid; grid-template-columns: 88px 1fr; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.srcs__k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.srcs__row p { font-size: 16px !important; line-height: 1.85 !important; color: var(--soft); }
+.srcs-cite { margin-top: auto; }
+</style>
+
+<!--
+調査パートの出典の一覧です。スライドは後で共有します。
 -->

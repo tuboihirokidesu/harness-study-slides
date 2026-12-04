@@ -271,6 +271,7 @@ layout: doc
 
 <div class="talks">
   <div class="talk">
+    <YouTube id="-NFMsM2y0Vk" title="12 Rules for a Software Factory That Doesn't Ship Slop" />
     <p class="eyebrow">Dex Horthy</p>
     <h2>12 Rules for a Software Factory That Doesn't Ship Slop</h2>
     <ul>
@@ -278,9 +279,9 @@ layout: doc
       <li>lint ルールで slop と戦う</li>
       <li>それでも「有用だが十分ではない」。計画・設計・結果のどれかは人が見る</li>
     </ul>
-    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">YouTube</a></p>
   </div>
   <div class="talk">
+    <YouTube id="TvsF67C2F54" title="How to Ship Millions of Lines of Agent-Written Code" />
     <p class="eyebrow">Jarred Sumner</p>
     <h2>How to Ship Millions of Lines of Agent-Written Code</h2>
     <ul>
@@ -288,9 +289,9 @@ layout: doc
       <li>検証できるプロジェクトを選ぶ</li>
       <li>テストを書き換えたら信用できない。前からあるテストを使う</li>
     </ul>
-    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=TvsF67C2F54">YouTube</a></p>
   </div>
   <div class="talk">
+    <YouTube id="Zo4hSRXD1Ww" title="Closing the Agentic Loop" />
     <p class="eyebrow">Kent C. Dodds</p>
     <h2>Closing the Agentic Loop</h2>
     <ul>
@@ -298,7 +299,6 @@ layout: doc
       <li>AGENTS.md は地図だけ（20行前後）</li>
       <li>判断は PR テンプレート（Intent / Door / Cleanup / System recap）と ADR に置く</li>
     </ul>
-    <p class="cite talk__src"><a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a></p>
   </div>
 </div>
 
@@ -306,10 +306,11 @@ layout: doc
 
 <style>
 .talks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.talk { padding: 22px 22px 18px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 12px; }
-.talk h2 { font-size: 18px; line-height: 1.4; min-height: 50px; }
-.talk li { font-size: 15px !important; line-height: 1.65 !important; margin: 4px 0 !important; }
-.talk__src { margin-top: auto !important; }
+.talk { padding: 14px 14px 16px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 10px; }
+.talk .eyebrow { margin: 4px 8px 0 !important; }
+.talk h2 { font-size: 17px; line-height: 1.4; margin: 0 8px; }
+.talk ul { margin: 0 8px; }
+.talk li { font-size: 14px !important; line-height: 1.6 !important; margin: 3px 0 !important; }
 .talks__so { margin-top: auto; font-size: 20px !important; }
 </style>
 

@@ -207,8 +207,9 @@ layout: doc
 ::default::
 
 <div class="posts">
+  <XPost id="2128593148456898836">
   <div class="post">
-    <p class="eyebrow">poteto（Lauren Tan）· 2026-12-03</p>
+    <p class="eyebrow">poteto（Lauren Tan）· 2026-12-04</p>
     <h2>コードベースの中の、構造化されていない文章は負債。</h2>
     <ul>
       <li>eval をすると、性能を下げていると分かることがある</li>
@@ -216,22 +217,33 @@ layout: doc
     </ul>
     <p class="cite post__src"><a href="https://x.com/poteto/status/2128593148456898836">x.com/poteto</a></p>
   </div>
-  <div class="post">
-    <p class="eyebrow">Addy Osmani</p>
-    <h2>Your Ambition is your Agent's Bottleneck</h2>
-    <ul>
-      <li>作るコストが下がると、詰まる場所は<strong>検証・出すかの判断・捨てること</strong>へ移る</li>
-      <li>段を決めて試す。10x は、大半を行ごとにレビューせずマージしても revert 率が上がらない状態</li>
-      <li>revert 率が上がり始めたら一段戻す。失敗したタスクは <code>IMPOSSIBLE.md</code> に残し、新しいモデルで試し直す</li>
-    </ul>
-    <p class="cite post__src"><a href="https://x.com/addyosmani/status/2128026328871952420">x.com/addyosmani</a></p>
+  </XPost>
+  <div class="posts__col">
+    <XPost id="2128026328871952420">
+    <div class="post">
+      <p class="eyebrow">Addy Osmani · 2026-12-02</p>
+      <h2>Your Ambition is your Agent's Bottleneck</h2>
+      <p class="cite post__src"><a href="https://x.com/addyosmani/status/2128026328871952420">x.com/addyosmani</a></p>
+    </div>
+    </XPost>
+    <div class="digest">
+      <p class="eyebrow">記事の要点</p>
+      <ul>
+        <li>作るコストが下がると、詰まる場所は<strong>検証・出すかの判断・捨てること</strong>へ移る</li>
+        <li>段を決めて試す。10x は、大半を行ごとにレビューせずマージしても revert 率が上がらない状態</li>
+        <li>revert 率が上がり始めたら一段戻す。失敗したタスクは <code>IMPOSSIBLE.md</code> に残し、新しいモデルで試し直す</li>
+      </ul>
+    </div>
   </div>
 </div>
 
 <p class="posts__so">どちらも、<strong>文章で頼むのをやめて、機械で確かめる</strong>方向。</p>
 
 <style>
-.posts { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+.posts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.posts__col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.digest { padding: 0 4px; }
+.digest li { font-size: 15px !important; line-height: 1.6 !important; margin: 4px 0 !important; }
 .post { padding: 24px 26px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; gap: 14px; }
 .post h2 { font-size: 22px; }
 .post li { font-size: 16px !important; line-height: 1.65 !important; margin: 4px 0 !important; }
@@ -244,7 +256,7 @@ layout: doc
 poteto は、構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある、だからコードで明白にしよう、と言っています。今日の「文章で頼むのをやめて機械に移す」と同じ方向です。
 Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る。後半の「効いたかどうかを測る」は、この話を使っています。
 
-補足（話さなくてよい）: どちらも X の本文を今回は再取得していない。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。登壇前に原文で表現を確認する。
+補足（話さなくてよい）: 投稿は X の公式埋め込みで表示する（widgets.js を読めないときは要約カードに切り替わる）。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。Addy の投稿は X の記事なので、埋め込みにはリンクしか出ない。下の要点は記事の転載から取ったもので、登壇前に記事の原文で確認する。
 -->
 
 ---

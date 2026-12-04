@@ -26,21 +26,21 @@ const loadWidgets = (): Promise<Twttr> => {
   return w.__xWidgets
 }
 
-const withTimeout = <T,>(p: Promise<T>) =>
-  Promise.race([p, new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), props.timeoutMs))])
-
 onMounted(() => {
-  withTimeout(
-    loadWidgets().then((twttr) =>
+  const timer = setTimeout(() => {
+    if (state.value === 'loading') state.value = 'failed'
+  }, props.timeoutMs)
+  loadWidgets()
+    .then((twttr) =>
       twttr.widgets.createTweet(props.id, host.value!, { lang: 'ja', dnt: true, conversation: 'none', theme: 'light', width: 520 }),
-    ),
-  )
+    )
     .then((el) => {
       state.value = el ? 'ready' : 'failed'
     })
     .catch(() => {
       state.value = 'failed'
     })
+    .finally(() => clearTimeout(timer))
 })
 </script>
 
@@ -67,7 +67,7 @@ onMounted(() => {
 .is-failed .xpost__embed {
   position: absolute;
   inset: 0;
-  visibility: hidden;
+  opacity: 0;
   pointer-events: none;
 }
 

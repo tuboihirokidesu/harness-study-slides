@@ -19,7 +19,7 @@ const tone = computed(() => ($frontmatter.tone === 'dark' ? 'tone-dark' : ''))
 
 <style scoped>
 .doc {
-  padding: 60px 84px 52px 316px;
+  padding: 64px 112px 56px;
   display: flex;
   flex-direction: column;
 }

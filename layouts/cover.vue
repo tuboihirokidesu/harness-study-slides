@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Mark from '../components/Mark.vue'
 import LayerStack from '../components/LayerStack.vue'
 </script>
 
@@ -7,10 +6,6 @@ import LayerStack from '../components/LayerStack.vue'
   <div lang="ja" class="slidev-layout cover">
     <div class="cover__grid" aria-hidden="true" />
     <div class="cover__text">
-      <div class="cover__brand">
-        <Mark :size="48" />
-        <span class="eyebrow">A0005 AI Workspace · 勉強会</span>
-      </div>
       <div class="cover__title">
         <slot />
       </div>
@@ -49,12 +44,6 @@ import LayerStack from '../components/LayerStack.vue'
   flex-direction: column;
   height: 100%;
   padding: 64px 0 60px;
-}
-
-.cover__brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 }
 
 .cover__title {

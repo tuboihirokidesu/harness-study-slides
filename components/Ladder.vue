@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const rungs = [
-  { jp: '設計', en: 'architecture', what: '正しい道を1つにする', ex: '`agentRegistry.test.ts` が /agent のエージェントを固定する' },
+  { jp: '設計', en: 'architecture', what: '正しいやり方を1つにする', ex: '`agentRegistry.test.ts` が /agent のエージェントを固定する' },
   { jp: '型', en: 'types', what: '悪い状態を書けなくする', ex: '直叩きエージェントの性質を `packages/direct-agents` の表1か所に持つ' },
   { jp: 'lint', en: 'lint', what: 'エラーに直し方を書く', ex: '`aiws/no-let` と Effect の禁止（PR5349）', hot: true },
   { jp: 'テスト', en: 'tests', what: '振る舞いを確かめる', ex: '直す前のコードで落ちることを先に確かめる' },

@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
 })
 
 const layers = [
-  { jp: '設計', en: 'architecture', note: '正しい道を1つにする' },
+  { jp: '設計', en: 'architecture', note: '正しいやり方を1つにする' },
   { jp: '型', en: 'types', note: '悪い状態を書けなくする' },
   { jp: 'lint', en: 'lint', note: 'エラーに直し方を書く', hot: true },
   { jp: 'テスト', en: 'tests', note: '振る舞いを確かめる' },

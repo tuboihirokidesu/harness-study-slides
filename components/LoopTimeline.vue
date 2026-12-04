@@ -10,7 +10,7 @@ const stops = [
 <template>
   <div class="tl">
     <div class="tl__band">
-      <span>エージェントが、まだ同じ作業の文脈にいる</span>
+      <span>エージェントがまだ同じ作業の文脈にいる</span>
     </div>
     <div class="tl__axis">
       <div class="tl__line" />

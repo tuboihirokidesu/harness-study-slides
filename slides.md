@@ -21,34 +21,31 @@ htmlAttrs:
 
 # ハーネスは、<br>何から作るか。
 
-文章で頼んでいる規約を、機械が判定する仕組みに移す。LLM に判定させるのは、最後に残ったものだけにする。
+文章で頼んでいる規約を、機械が判定する仕組みに移す。LLM に判定させるのは最後に残ったものだけにする。
 
 ::meta::
 
+<span>A0005 AI Workspace 勉強会</span>
 <span>Hiroki Tsuboi</span>
 <span>2026.12</span>
 
 <!--
 今日は「このプロジェクトでハーネスを実装するなら何から始めるか」の話をします。
-右の5枚の板は、今日ずっと使う「直す場所の優先順位」です。下から 設計・型・lint・テスト・文書。オレンジの lint が今日の中心です。
+右の5枚の板は、今日ずっと使う「直す場所の優先順位」です。下から設計・型・lint・テスト・文書。オレンジの lint が今日の中心です。
 -->
 
 ---
 layout: stage
 tone: dark
-section: はじめに
-nav: 今日の主張
 ---
 
 <div class="claim">
-  <p class="eyebrow">今日の主張</p>
   <h1>機械が判定できることは、<br><span class="hl">機械に判定させる。</span></h1>
-  <p class="sub">LLM に判定させるのは、最後に残ったものだけ。<span class="caret" /></p>
+  <p class="sub">LLM に判定させるのは最後に残ったものだけ。<span class="caret" /></p>
 </div>
 
 <style>
-.claim { max-width: 980px; margin-left: 124px; }
-.claim .eyebrow { margin-bottom: 36px; }
+.claim { max-width: 1000px; margin-left: 72px; }
 .claim h1 { font-size: 66px; line-height: 1.2; letter-spacing: -0.035em; }
 .claim .sub { margin-top: 40px; font-size: 24px; color: var(--muted); }
 </style>
@@ -61,15 +58,11 @@ LLM の判定は、最後に残った判断が要るものだけに使う。
 
 ---
 layout: doc
-section: 問題
-nav: 目に見えない失敗
 ---
 
 ::head::
 
-<p class="eyebrow">問題提起</p>
-
-# 全部通って、何も言われない。
+# 全部通って何も言われない。
 
 ::default::
 
@@ -93,12 +86,12 @@ function SendButton({ options }: Props) {
   <li v-click="1"><span class="ok">✓</span><span class="tool">tsc</span><span class="res">型エラーなし</span></li>
   <li v-click="2"><span class="ok">✓</span><span class="tool">oxlint</span><span class="res">警告なし</span></li>
   <li v-click="3"><span class="ok">✓</span><span class="tool">テスト</span><span class="res">すべて通る</span></li>
-  <li v-click="4" class="is-silent"><span class="ok">—</span><span class="tool">React Compiler</span><span class="res">黙って最適化を外す</span></li>
+  <li v-click="4" class="is-silent"><span class="ok">—</span><span class="tool">React Compiler</span><span class="res">知らせずに最適化を外す</span></li>
 </ul>
 
 </div>
 
-<p class="silent__so" v-click="5"><strong>エージェントから見れば、全部緑。</strong>だから文章で注意しても、この失敗は止まらない。</p>
+<p class="silent__so" v-click="5"><strong>エージェントから見れば、全部緑。</strong>だから文章で注意しても、この失敗は防げない。</p>
 
 <style>
 .silent__so { margin-top: auto; font-size: 21px !important; }
@@ -116,28 +109,24 @@ function SendButton({ options }: Props) {
 
 <!--
 目に見えない失敗の例です。
-この関数は型も lint もテストも全部通ります。でも React Compiler は ??= を含む関数を最適化の対象から外し、外したことを何も言いません（PR4056 で実測）。
+この関数は型も lint もテストも全部通ります。でも React Compiler は ??= を含む関数を最適化の対象から外し、外したことを何も知らせません（PR4056 で実測）。
 エージェントにとっては「全部緑」なので、このまま出てきます。こういうものは文章で注意しても防げません。
 -->
 
 ---
 layout: doc
-section: 問題
-nav: エージェントの書き方
 ---
 
 ::head::
 
-<p class="eyebrow">前提</p>
-
-# エージェントは、こう書く。
+# エージェントはこう書く。
 
 ::default::
 
 <div class="habits">
   <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>読んでいない規約は、無いのと同じ。</p></div>
   <div class="habit" v-click="2"><span class="habit__no num">02</span><p><strong>近くの例を真似る。</strong>古い書き方が1つ残っていれば、それが次の手本になる。</p></div>
-  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>通る中で一番短い道を選ぶ。</strong>型と lint が通れば、それで終わったと考える。</p></div>
+  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>通る中で一番短い書き方を選ぶ。</strong>型と lint が通れば、それで終わったと考える。</p></div>
 </div>
 
 <p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
@@ -149,27 +138,23 @@ nav: エージェントの書き方
 .habit { display: grid; grid-template-columns: 64px 1fr; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .habit__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .habit p { font-size: 21px; }
-.habits__so { margin-top: 34px; font-size: 22px !important; max-width: 820px; }
+.habits__so { margin-top: 34px; font-size: 22px !important; }
 .habits__cite { margin-top: auto; }
 </style>
 
 <!--
 エージェントを1人の開発者として見ると、こういう癖があります。
-開いたファイルしか見ない、近くの例を真似る、通る中で一番短い道を選ぶ。
+開いたファイルしか見ない、近くの例を真似る、通る中で一番短い書き方を選ぶ。
 これは怠けているのではなく、そういう道具です。だから「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
 -->
 
 ---
 layout: doc
-section: 棚卸し
-nav: 規約表に1列足す
 ---
 
 ::head::
 
-<p class="eyebrow">01 · 棚卸し</p>
-
-# 規約表に、1列足す。
+# 規約表に1列足す。
 
 ::default::
 
@@ -186,7 +171,7 @@ nav: 規約表に1列足す
   </tbody>
 </table>
 
-<p class="rules__so" v-click="2"><strong>空欄が、そのまま lint 候補のリストになる。</strong></p>
+<p class="rules__so" v-click="2"><strong>空欄がそのまま lint 候補のリストになる。</strong></p>
 
 <style>
 .rules { width: 100%; border-collapse: collapse; font-size: 17px; }
@@ -204,21 +189,17 @@ nav: 規約表に1列足す
 
 <!--
 最初にやるのは棚卸しです。AGENTS.md の規約を並べて「何がそれを強制しているか」の列を足す。
-上の3つは lint が強制しています。下の4つは何もありません。件数は今の develop で数えたものです。
+上の3つは lint が強制しています。下の4つは、強制するものがありません。件数は今の develop で数えたものです。
 この空欄が、そのまま次に lint にする候補のリストになります。
 -->
 
 ---
 layout: doc
-section: 棚卸し
-nav: 候補の入り口
 ---
 
 ::head::
 
-<p class="eyebrow">01 · 棚卸し</p>
-
-# 候補は、もう溜まっている。
+# 候補はもう溜まっている。
 
 ::default::
 
@@ -230,19 +211,19 @@ nav: 候補の入り口
   </div>
   <div class="src" v-click="2">
     <p class="eyebrow">レビュー指摘</p>
-    <p class="src__list">同じ指摘が、別の PR でまた付く</p>
+    <p class="src__list">同じ指摘が別の PR でまた付く</p>
     <p class="src__note">人が毎回目で見つけている</p>
   </div>
   <div class="src" v-click="3">
     <p class="eyebrow">revert と事故</p>
-    <p class="src__list">直したのに、また壊れた</p>
+    <p class="src__list">直したのに、また不具合が出た</p>
     <p class="src__note">テストか型で止められたはずのもの</p>
   </div>
 </div>
 
 <div class="rule2" v-click="4">
   <span class="rule2__k">基準</span>
-  <p><strong>同じ指摘が2回あったら、型（パターン）として扱う。</strong>3回目はエージェントではなく、リポジトリの側で止める。</p>
+  <p><strong>同じ指摘が2回あったら、1つのパターンとして扱う。</strong>3回目はエージェントではなく、リポジトリの側で止める。</p>
 </div>
 
 <style>
@@ -257,21 +238,17 @@ nav: 候補の入り口
 
 <!--
 候補はどこから探すか。もう溜まっています。
-1つは memory の feedback。エージェントに何度も同じことを言った記録です。PR5349 で lint にした let もここにありました。
+1つ目は memory の feedback。エージェントに何度も同じことを言った記録です。PR5349 で lint にした let もここにありました。
 2つ目はレビュー指摘。3つ目は revert や事故。
-基準は「同じ指摘が2回あったら型として扱う」。3回目はリポジトリの側で止めます。
+基準は「同じ指摘が2回あったら、1つのパターンとして扱う」。3回目はリポジトリの側で止めます。
 -->
 
 ---
 layout: doc
-section: 優先順位
-nav: 5つの段
 clicks: 5
 ---
 
 ::head::
-
-<p class="eyebrow">02 · 直す場所の優先順位</p>
 
 # 上の段から試す。
 
@@ -286,23 +263,19 @@ clicks: 5
 </style>
 
 <!--
-見つけた型をどこで直すか。上の段から試します。
+見つけたパターンをどこで直すか。上の段から試します。
 設計で起きなくできればそれが一番。agentRegistry.test.ts が /agent のエージェントを固定しているのは、その例です。
 型で書けなくする。それでも書けてしまうなら lint で、エラーに直し方を書く。振る舞いはテストで確かめる。
-文書は最後です。文書は、エージェントが読み飛ばしても何も落ちないからです。
+文書は最後です。エージェントが読み飛ばしても、何も落ちないからです。
 -->
 
 ---
 layout: doc
-section: lint
-nav: PR5349
 ---
 
 ::head::
 
-<p class="eyebrow">03 · lint にする</p>
-
-# 規約を、落ちる仕組みにした。
+# 規約を落ちる仕組みにした。
 
 ::default::
 
@@ -316,7 +289,7 @@ nav: PR5349
     <div class="stat">
       <p class="stat__label">Effect（テスト以外）</p>
       <p class="stat__fig"><span class="from num">125</span><span class="arrow">→</span><CountUp :from="125" :to="76" class="to" /></p>
-      <p class="stat__note">残したのは外部の系と同期する箇所だけ</p>
+      <p class="stat__note">残したのは React の外と同期する箇所だけ</p>
     </div>
   </div>
 
@@ -329,7 +302,7 @@ nav: PR5349
   </Term>
 </div>
 
-<p class="lintpr__so" v-click="2"><strong>エラーメッセージに、直し方を書く。</strong>エージェントはエラーを読んで、そのとおりに直す。</p>
+<p class="lintpr__so" v-click="2"><strong>エラーメッセージに直し方を書く。</strong>エージェントはエラーを読んで、そのとおりに直す。</p>
 
 <style>
 .lintpr { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center; padding-bottom: 24px; }
@@ -351,13 +324,9 @@ let は約570件を全部なくし、Effect はテスト以外で125か所から
 
 ---
 layout: doc
-section: lint
-nav: 全部直すかラチェットか
 ---
 
 ::head::
-
-<p class="eyebrow">03 · lint にする</p>
 
 # 全部直すか、増えた分だけ止めるか。
 
@@ -403,19 +372,15 @@ nav: 全部直すかラチェットか
 
 <!--
 既存の違反がある規約は、全部直してから入れるか、今の件数を上限にして増えたら落とすか、の2択です。
-PR5349 の let は全部直しました。手本が全部正しくなるのが利点で、PR は大きくなります。
+PR5349 の let は全部直しました。手本が全部正しくなるのが利点で、代わりに PR は大きくなります。
 text-[Npx] のように散らばっているものはラチェットが向いています。すぐ入れられて、触ったファイルから減っていきます。
 -->
 
 ---
 layout: doc
-section: lint
-nav: 残りの候補
 ---
 
 ::head::
-
-<p class="eyebrow">03 · lint にする</p>
 
 # 次に lint にできるもの。
 
@@ -452,44 +417,36 @@ logger.warn は今0件なので、入れても直す手間がゼロで、再発�
 
 ---
 layout: doc
-section: hook
-nav: 近くで返す
 ---
 
 ::head::
 
-<p class="eyebrow">04 · hook</p>
-
-# 間違いは、近くで返す。
+# 間違いはすぐ知らせる。
 
 ::default::
 
 <LoopTimeline />
 
-<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ oxlint をかける。</strong>今はこのリポジトリの <code>.claude/settings.json</code> に hook が無く、最初に返るのは pre-push。</p>
+<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ oxlint をかける。</strong>今はこのリポジトリの <code>.claude/settings.json</code> に hook が無く、最初に結果が返るのは pre-push。</p>
 
 <style>
 .loop__so { margin-top: auto; font-size: 19px !important; max-width: 860px; }
 </style>
 
 <!--
-lint を入れても、返ってくるのが遅いと効きが落ちます。
-エージェントが同じ作業の文脈にいるうちに返すのが一番安い。編集の直後なら数秒、pre-push なら数分、CI なら十数分、レビューなら数日です。
+lint を入れても、結果が返ってくるのが遅いと効き目が落ちます。
+エージェントが同じ作業の文脈にいるうちに結果を返すのが、一番安く済みます。編集の直後なら数秒、pre-push なら数分、CI なら十数分、レビューなら数日です。
 PostToolUse の hook で、編集したファイルにだけ oxlint をかけると、エージェントはその場で直します。今このリポジトリには hook がありません。
 -->
 
 ---
 layout: doc
 tone: dark
-section: hook
-nav: 素通り
 ---
 
 ::head::
 
-<p class="eyebrow">04 · hook</p>
-
-# 目に見えない失敗、2つ目。
+# 目に見えない失敗の2つ目。
 
 ::default::
 
@@ -511,7 +468,7 @@ nav: 素通り
   <p class="pass__so" v-click="4">hook は「速く返す」ための仕組み。<strong>止める役は pre-push と CI に残す。</strong></p>
 </div>
 
-<p class="cite">Frank Coyle の講演（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）。<code>??=</code> と同じく、失敗しても誰も知らせない。</p>
+<p class="cite">Frank Coyle の講演（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）。<code>??=</code> と同じく、失敗しても知らせが出ない。</p>
 
 <style>
 .pass { flex: 1; display: flex; flex-direction: column; }
@@ -537,13 +494,9 @@ hook には注意点があります。hook 自体が落ちたりタイムアウ�
 
 ---
 layout: doc
-section: 文章
-nav: 文を消す
 ---
 
 ::head::
-
-<p class="eyebrow">05 · 文章</p>
 
 # lint にしたら、文を消す。
 
@@ -558,7 +511,7 @@ nav: 文を消す
 
   <div class="weight">
     <p class="weight__fig"><span class="num">980</span><span class="unit">行</span><span class="sep">·</span><span class="num">331</span><span class="unit">KB</span></p>
-    <p class="weight__note"><code>agent-capability-matrix.md</code> は、<code>app/api/chat</code> を触るたびに毎回読み込まれる。</p>
+    <p class="weight__note"><code>agent-capability-matrix.md</code> は、<code>app/api/chat</code> を触るたびに読み込まれる。</p>
   </div>
 </div>
 
@@ -567,7 +520,7 @@ nav: 文を消す
   <div><p><strong>禁止事項を積みすぎると、エージェントは萎縮する。</strong>増やすより、lint に移して文を減らす。</p><p class="cite">Steve Yegge（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
 </div>
 
-<p class="cite erase-cite">pstack <code>/no-prose</code>: 機械で判定できる文はチェックに移し、同じ内容の文を横に残さない。</p>
+<p class="cite erase-cite">pstack <code>/no-prose</code>: 機械で判定できる文はチェックに移し、チェックと同じ内容の文は残さない。</p>
 
 <style>
 .erase { display: grid; grid-template-columns: 1fr 330px; gap: 36px; align-items: stretch; }
@@ -590,21 +543,17 @@ nav: 文を消す
 
 <!--
 lint にしたら、AGENTS.md の同じ内容の文は消します。そのうえで、エージェントの挙動が悪くならないかを見る。
-特に重いのが agent-capability-matrix.md で、980行・331KB あり、チャットの API を触るたびに毎回読み込まれています。
+特に重いのが agent-capability-matrix.md で、980行・331KB あり、チャットの API を触るたびに読み込まれています。
 反対側の注意として、禁止事項を積みすぎるとエージェントは萎縮します。だから文を増やすのではなく、lint に移して減らす方向にします。
 -->
 
 ---
 layout: doc
-section: 文章
-nav: 判断を残す
 ---
 
 ::head::
 
-<p class="eyebrow">05 · 文章</p>
-
-# 文書に残すのは、判断。
+# 文書に残すのは判断。
 
 ::default::
 
@@ -634,7 +583,7 @@ nav: 判断を残す
 </div>
 
 <style>
-.decide { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; }
+.decide { display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: center; }
 .tpl { border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-float); overflow: hidden; }
 .tpl__bar { height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--rule); }
 .tpl__file { font-size: 12px; color: var(--muted); }
@@ -660,15 +609,11 @@ lint にできないのは判断です。「この変更は引き返せるか」
 
 ---
 layout: doc
-section: 検証
-nav: 実画面と形式検証
 ---
 
 ::head::
 
-<p class="eyebrow">06 · 検証</p>
-
-# テストで届かないところを、確かめる。
+# テストで届かないところを確かめる。
 
 ::default::
 
@@ -679,7 +624,7 @@ nav: 実画面と形式検証
     <p class="vcard__desc">利用者と同じ操作でチャット画面を動かし、スクリーンショットと手順を証跡として残す。</p>
     <ul>
       <li>承認カード、作業パネル、PDF 添付</li>
-      <li>Lambda・Runtime のコンテナ・Terraform も同じ形で</li>
+      <li>Lambda・Runtime のコンテナ・Terraform も同じ形で確かめる</li>
     </ul>
   </div>
   <div class="vcard">
@@ -714,19 +659,15 @@ lint とテストで届かないところもあります。1つは実画面。ve
 ---
 layout: stage
 tone: dark
-section: 製品
-nav: 「できました」
 ---
 
 <div class="claim2">
-  <p class="eyebrow">07 · 製品エージェント</p>
-  <h1>製品エージェントの<br>「できました」を、<span class="hl">そのまま信じない。</span></h1>
+  <h1>製品エージェントの<br>「できました」を<span class="hl">そのまま信じない。</span></h1>
   <p class="sub">LLM に聞く前に、トレースに残った事実で確かめる。<span class="caret" /></p>
 </div>
 
 <style>
-.claim2 { max-width: 1000px; margin-left: 124px; }
-.claim2 .eyebrow { margin-bottom: 36px; }
+.claim2 { max-width: 1040px; margin-left: 72px; }
 .claim2 h1 { font-size: 62px; line-height: 1.22; letter-spacing: -0.035em; }
 .claim2 .sub { margin-top: 40px; font-size: 24px; color: var(--muted); }
 </style>
@@ -738,15 +679,11 @@ nav: 「できました」
 
 ---
 layout: doc
-section: 製品
-nav: PR5368
 ---
 
 ::head::
 
-<p class="eyebrow">07 · 製品エージェント</p>
-
-# まず、事実を残す。
+# まず事実を残す。
 
 ::default::
 
@@ -754,7 +691,7 @@ nav: PR5368
   <div class="facts__row facts__row--head"><span>確かめたいこと</span><span>これまで</span><span>PR5368 の後</span></div>
   <div class="facts__row" v-click="1">
     <span class="q">ツールが値で返した失敗</span>
-    <span class="before">TOOL の観測に何も残らない</span>
+    <span class="before">TOOL の observation に何も残らない</span>
     <span class="after">level ERROR と失敗の code</span>
   </div>
   <div class="facts__row" v-click="2">
@@ -790,23 +727,19 @@ PR5368 で、値で返した失敗、承認の拒否、再開した run の結�
 
 ---
 layout: doc
-section: 製品
-nav: 不変条件
 ---
 
 ::head::
-
-<p class="eyebrow">07 · 製品エージェント</p>
 
 # yes か no で答えられる問いにする。
 
 ::default::
 
 <div class="inv">
-  <div class="inv__row" v-click="1"><span class="inv__q">拒否したツールが、同じ回答の中で実行されていない</span><span class="inv__exp">期待値 <b class="num">0</b> 件</span></div>
-  <div class="inv__row" v-click="2"><span class="inv__q">回答の引用番号が、引用の対応表にある</span><span class="inv__exp">期待値 <b class="num">0</b> 件の欠け</span></div>
+  <div class="inv__row" v-click="1"><span class="inv__q">拒否したツールが同じ回答の中で実行されていない</span><span class="inv__exp">期待値 <b class="num">0</b> 件</span></div>
+  <div class="inv__row" v-click="2"><span class="inv__q">回答の引用番号が引用の対応表にある</span><span class="inv__exp">期待値 <b class="num">0</b> 件の欠け</span></div>
   <div class="inv__row" v-click="3"><span class="inv__q">引用しているのに、検索ツールを1度も呼んでいない run が無い</span><span class="inv__exp">期待値 <b class="num">0</b> 件</span></div>
-  <div class="inv__row" v-click="4"><span class="inv__q">同じ引数で、同じツールを繰り返し呼んでいない</span><span class="inv__exp">N 回以上を数える</span></div>
+  <div class="inv__row" v-click="4"><span class="inv__q">同じ引数で同じツールを繰り返し呼んでいない</span><span class="inv__exp">N 回以上を数える</span></div>
 </div>
 
 <p class="inv__so"><strong>langfuse-watcher のスコアにする。</strong>LLM に聞かず、トレースの事実だけで決まる。</p>
@@ -831,15 +764,11 @@ nav: 不変条件
 
 ---
 layout: doc
-section: 製品
-nav: LLM 判定との比較
 ---
 
 ::head::
 
-<p class="eyebrow">07 · 製品エージェント</p>
-
-# LLM の判定を、最後に回す理由。
+# LLM の判定を最後に回す理由。
 
 ::default::
 
@@ -848,7 +777,7 @@ nav: LLM 判定との比較
     <p class="eyebrow">LLM ジャッジ</p>
     <p class="side__fig"><CountUp :to="65" /><span class="pct">%</span></p>
     <p class="side__cap">正解率</p>
-    <p class="side__why">エージェントの「できました」を、ツールの結果より信じてしまった。</p>
+    <p class="side__why">エージェントの「できました」をツールの結果より信じてしまった。</p>
   </div>
   <div class="vs__mid">→</div>
   <div class="side side--checks">
@@ -890,22 +819,18 @@ nav: LLM 判定との比較
 
 ---
 layout: doc
-section: 測る
-nav: 効いたかどうか
 ---
 
 ::head::
 
-<p class="eyebrow">08 · 測る</p>
-
-# 入れたかではなく、効いたか。
+# 効いたかどうかを測る。
 
 ::default::
 
 <div class="measure">
   <div class="mcol">
     <p class="eyebrow">開発側</p>
-    <div class="metric"><p class="metric__name">同じレビュー指摘の再発件数</p><p class="metric__how">型ごとに、PR をまたいで数える</p></div>
+    <div class="metric"><p class="metric__name">同じレビュー指摘の再発件数</p><p class="metric__how">パターンごとに、PR をまたいで数える</p></div>
     <div class="metric"><p class="metric__name">lint 候補ごとの違反件数</p><p class="metric__how">ラチェットなら、減っていく様子をそのまま見せる</p></div>
     <div class="metric"><p class="metric__name">revert 率</p><p class="metric__how">Addy Osmani の記事より</p></div>
   </div>
@@ -921,7 +846,7 @@ nav: 効いたかどうか
   </div>
 </div>
 
-<p class="measure__so"><strong>今の件数は、今しか取れない。</strong>マージの後では、前の値を取り直せない。</p>
+<p class="measure__so"><strong>今の件数は今しか取れない。</strong>マージの後では前の値を取り直せない。</p>
 
 <style>
 .measure { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
@@ -946,13 +871,9 @@ nav: 効いたかどうか
 
 ---
 layout: doc
-section: まとめ
-nav: 何から始めるか
 ---
 
 ::head::
-
-<p class="eyebrow">まとめ</p>
 
 # 何から始めるか。
 
@@ -997,13 +918,9 @@ hook や文の削除、製品の不変条件、LLM 評価は、この3つが回�
 
 ---
 layout: doc
-section: まとめ
-nav: 参考
 ---
 
 ::head::
-
-<p class="eyebrow">参考</p>
 
 # 参考にしたもの。
 
@@ -1013,11 +930,11 @@ nav: 参考
   <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5349">#5349</a> oxlint で let と React の Effect を禁止する</p></div>
   <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5368">#5368</a> ツールの失敗と承認の拒否を Langfuse に記録する</p></div>
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code>・<code>create-verification-skill</code></p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle — hook が失敗すると素通りになる（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo — LLM ジャッジ 65% から yes/no のチェックへ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Steve Yegge — 禁止事項を積みすぎない（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds — 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">article</span><p>Addy Osmani — revert 率で効果を測る</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle: hook が失敗すると素通りになる（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から yes/no のチェックへ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Steve Yegge: 禁止事項を積みすぎない（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る</p></div>
   <div class="ref"><span class="ref__k">doc</span><p><a href="https://ja.react.dev/learn/you-might-not-need-an-effect">You Might Not Need an Effect</a>（react.dev）</p></div>
 </div>
 

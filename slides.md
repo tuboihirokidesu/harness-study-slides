@@ -367,9 +367,10 @@ layout: doc
 
 <div class="r8">
   <div class="r8__big">
-    <p class="eyebrow">ZoomInfo · 本番の実ステップ500件</p>
+    <p class="eyebrow">ZoomInfo · 自社エージェントの本番500ステップ</p>
     <p class="r8__fig"><CountUp :to="65" /><span class="pct">%</span></p>
-    <p class="r8__cap">人手で確かめた参照ラベルに対する、ジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
+    <p class="r8__cap">ステップごとに「進む・差し戻す」を決めるジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
+    <p class="r8__how">正解の作り方: 大きなモデルで全件を採点し、人が1件ずつ確かめ、食い違いは人の判断を採った。</p>
     <p class="r8__sub"><span class="num">118</span>件　差し戻すべきなのに承認。承認の4分の1超</p>
   </div>
   <div class="r8__right">
@@ -383,12 +384,12 @@ layout: doc
       <p class="eyebrow">対策後（シャドーモード）· ツールが明らかに失敗した 728 ステップを何件止めたか</p>
       <div class="bar"><span class="bar__k">LLM ジャッジ</span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
       <div class="bar is-hot"><span class="bar__k">yes/no 7問＋1択</span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
-      <p class="bars__note">「良いか？」の1問をやめ、ツール結果から答えられる yes/no 7問と accept / redo / stop の1択を、型付きの判定モデルに1回で聞く。確信が低い帯だけ LLM に回す。</p>
+      <p class="bars__note">「良いか？」の1問をやめ、小さな判定モデルに yes/no 7問と accept / redo / stop の1択を1回で聞く。入力は指示・入力・<strong>ツールの実行記録</strong>・エージェントの報告の4つ。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回す。</p>
     </div>
   </div>
 </div>
 
-<p class="cite r8-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。7問の中身と、誤って差し戻した件数は非公開。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
+<p class="cite r8-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。7問の中身と、誤って差し戻した件数は非公開。正解の作り方・入力・振り分けの閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から取り、動画では未確認。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
 
 <style>
 .r8 { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
@@ -396,6 +397,7 @@ layout: doc
 .r8__fig .num { font-size: 120px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
 .r8__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
 .r8__cap { margin-top: 18px !important; font-size: 17px !important; line-height: 1.65 !important; }
+.r8__how { margin-top: 12px !important; font-size: 14px !important; line-height: 1.6 !important; color: var(--muted); }
 .r8__sub { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px !important; color: var(--muted); }
 .r8__sub .num { font-size: 26px; color: var(--accent-ink); }
 .r8__right { display: flex; flex-direction: column; gap: 16px; }
@@ -417,13 +419,13 @@ layout: doc
 </style>
 
 <!--
-ZoomInfo の事例です。エージェントが各ステップを終えるたびに、別の LLM が「進む・やり直す・止める」を判定します。
-本番の500ステップを人が確かめると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
+ZoomInfo の事例です。営業向けの自社エージェント（Agent Teams）で、エージェントが各ステップを終えるたびに、別の LLM が「進む・差し戻す」を判定していました。
+本番の500ステップで正解を作りました。大きなモデルで全件を採点し、人が1件ずつ確かめて、食い違ったら人の判断を正解にしています。これと比べると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
 典型例は、エージェントが「送りました」と報告しているのに、送るツールの呼び出しがそもそも存在しないケースです。ジャッジは、ツールの結果より、エージェントの文章を信じました。
-（クリック）そこで「良いか？」の1問をやめて、ツールの結果から答えられる yes/no の質問に分け、小さな判定モデルに1回で聞き、確信が低いときだけ LLM に回しています。明らかに失敗した728ステップで、LLM は294、新しい方式は623を止めました。
+（クリック）そこで「良いか？」の1問をやめて、小さな判定モデルに yes/no 7問と「進む・やり直す・止める」の1択を1回で聞くようにしました。入力にはツールの実行記録を必ず入れます。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回します。閾値はさっきの500件の正解から決めています。本番に影響させずに並走させたシャドーモードで、ツールが明らかに失敗した728ステップのうち、LLM は294、新しい方式は623を止めました。
 この数字は ZoomInfo 自身の報告で、同じチームが作った参照ラベルに対する値です。別の会社の別の仕事で同じになるとは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけない、ということと、LLM に聞く前にツールの結果という事実で判定できる部分がある、ということです。
 
-補足（話さなくてよい）: 動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
+補足（話さなくてよい）: 正解の作り方・4つの入力・30%/5% の閾値・Agent Teams は第三者の要約（BigGo）から取ったもので、動画では未確認。要約には「LLM が誤って承認した82件のうち74件を止めた」もあるが、118件との関係が説明されていないので載せない。動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
 -->
 
 ---

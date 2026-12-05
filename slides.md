@@ -254,6 +254,7 @@ layout: doc
 <!--
 最近の X から2つ。
 poteto は、構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある、だからコードで明白にしよう、と言っています。今日の「文章で頼むのをやめて機械に移す」と同じ方向です。
+投稿に数字はありませんが、やり方は poteto 自身が pstack の /no-prose というスキルで公開しています。文を消す前後で同じタスクを解かせて比べる方法で、後半の「lint にしたら、文を消す。」で使います。
 Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る。後半の「効いたかどうかを測る」は、この話を使っています。
 
 補足（話さなくてよい）: 投稿は X の公式埋め込みで表示する（widgets.js を読めないときは要約カードに切り替わる）。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。Addy の投稿は X の記事なので、埋め込みにはリンクしか出ない。下の要点は記事の転載から取ったもので、登壇前に記事の原文で確認する。
@@ -353,6 +354,9 @@ clicks: 2
 Frank Coyle の講演は、内側は確率的な推論に任せて、外側を論理的な制約で囲む、という話でした。hooks はその差し込み口です。
 （クリック）1つ目。Claude Code の hooks は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない。止めたいなら onFailure を block にします。ここは後半でもう一度出てきます。なお、この素通りの話は Coyle の講演ではなく、公式リファレンスの記述です。
 （クリック）2つ目は逆方向です。Yegge は、叱ってルールを足し続けたら、エージェントが自分にルールを張り巡らせて何もしなくなった、と話しています。本人は overfencing と呼んでいます。1つの逸話なので一般化はできませんが、ルールを足すより lint にして文を減らす、という方向の根拠にはなります。
+もう1つ、入れた仕組みも入れっぱなしにしません。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。
+
+補足（話さなくてよい）: 隅田 敦「コーディングエージェントのハーネスは自作せよ（このように）」（Finatext Tech Blog、2026-12-04、https://zenn.dev/finatext/articles/5f8e8dc8a4bc41）。確かめ方の具体的な手順は記事に無い。
 -->
 
 ---
@@ -448,7 +452,10 @@ layout: doc
 
 <div class="brake" v-click="6">
   <span class="brake__k">ブレーキ</span>
-  <p>仕組みは壊れる（hook の素通り）。足しすぎても止まる（Yegge の逸話）。</p>
+  <div>
+    <p>仕組みは壊れる（hook の素通り）。足しすぎても止まる（Yegge の逸話）。</p>
+    <p>効かなくなった仕組みは削る。モデルが強くなるほど、ハーネスは小さくする。</p>
+  </div>
 </div>
 
 <p class="cite pr-cite">5つは調査から筆者がまとめた要約で、各出典の言い回しそのままではない。</p>
@@ -468,7 +475,7 @@ layout: doc
 <!--
 調査して見えた共通点を5つにまとめます。
 機械で判定できるものはコードにする。エラーには直し方を書く。文書は地図と判断だけにする。LLM に判定させるのは最後に残ったもの。そして、効いたかどうかを測る。
-ブレーキとして、仕組みも壊れるし、足しすぎても止まる、という注意を付けます。
+ブレーキとして、仕組みも壊れるし、足しすぎても止まる、という注意を付けます。もう1つ、入れた仕組みも入れっぱなしにせず、効かなくなったものは削ります。モデルが強くなるほど、ハーネスは小さくしていきます。
 -->
 
 ---
@@ -477,60 +484,42 @@ layout: doc
 
 ::head::
 
-# この5つを、次の順に試した。
+# この原則を次の順に試した。
 
 ::default::
 
 <table class="bridge">
-  <thead><tr><th>原則</th><th>やったこと</th></tr></thead>
+  <thead><tr><th>前の1枚</th><th>原則</th><th>やったこと</th></tr></thead>
   <tbody>
-    <tr><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
-    <tr><td>エラーには、直し方を書く</td><td>PR5349: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
-    <tr><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット</td></tr>
-    <tr><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
-    <tr><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook。止める役は pre-push と CI に残す</td></tr>
-    <tr><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
-    <tr><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
+    <tr><td class="no num">01</td><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
+    <tr><td class="no num">02</td><td>エラーには、直し方を書く</td><td>PR5349: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
+    <tr><td class="no no--sub">01 の補足</td><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット</td></tr>
+    <tr><td class="no num">03</td><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
+    <tr><td class="no no--brake">ブレーキ</td><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook。止める役は pre-push と CI に残す</td></tr>
+    <tr><td class="no num">04</td><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
+    <tr><td class="no num">05</td><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
   </tbody>
 </table>
 
-<p class="bridge__so">まとめると、次の1枚になる。</p>
+<p class="bridge__so">まとめると、<strong>機械が判定できることは機械に判定させる。</strong>LLM に判定させるのは最後に残ったものだけ。</p>
 
 <style>
 .bridge { width: 100%; border-collapse: collapse; font-size: 16px; }
 .bridge th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
 .bridge td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; }
-.bridge td:first-child { width: 40%; color: var(--ink); }
+.bridge td.no { width: 96px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.bridge td.no--sub { font-family: var(--font-sans); }
+.bridge td.no--brake { font-family: var(--font-sans); color: var(--accent-ink); }
+.bridge td:nth-child(2) { width: 36%; color: var(--ink); }
 .bridge__so { margin-top: auto; font-size: 20px !important; }
 </style>
 
 <!--
-これまでの調査を、今日の実施内容に対応させます。
+これまでの調査を、今日の実施内容に対応させます。左端の番号は、前の1枚の原則の番号です。ラチェットは01の補足、「仕組みは壊れる」は前の1枚のブレーキに当たります。
 直す場所の優先順位は pstack の /correct からです。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。
 製品側の PR5368 は、エージェントの「できました」を信じる前に、トレースに残る事実で判定するための準備です。最後に、効いたかどうかを測ります。
-ここからは、この順番で具体的に見ていきます。その前に、結論を1つだけ言います。
--->
-
----
-layout: stage
-tone: dark
----
-
-<div class="claim">
-  <h1>機械が判定できることは、<br><span class="hl">機械に判定させる。</span></h1>
-  <p class="sub">LLM に判定させるのは最後に残ったものだけ。<span class="caret" /></p>
-</div>
-
-<style>
-.claim { max-width: 1000px; margin-left: 72px; }
-.claim h1 { font-size: 66px; line-height: 1.2; letter-spacing: -0.035em; }
-.claim .sub { margin-top: 40px; font-size: 24px; color: var(--muted); }
-</style>
-
-<!--
-調査から出てきた結論を、今日の宣言として言い直します。機械が判定できることは機械に判定させる。
-AGENTS.md に書いてお願いするのでも、LLM に判定させるのでもなく、まず lint やテストのように「落ちる」仕組みにする。
-LLM の判定は、最後に残った判断が要るものだけに使う。
+まとめると、機械が判定できることは機械に判定させる。LLM に判定させるのは、最後に残った判断が要るものだけです。
+ここからは、この順番で具体的に見ていきます。
 -->
 
 ---
@@ -983,7 +972,7 @@ layout: doc
   <div class="flow">
     <div class="step"><span class="num">01</span><p>lint にする</p></div>
     <div class="step"><span class="num">02</span><p>AGENTS.md の該当する文を消す</p></div>
-    <div class="step"><span class="num">03</span><p>エージェントの挙動が悪くならないか見る</p></div>
+    <div class="step"><span class="num">03</span><p>消す前後で同じタスクを解かせて比べる</p></div>
   </div>
 
   <div class="weight">
@@ -997,7 +986,7 @@ layout: doc
   <div><p><strong>禁止を積むほど、エージェントが動かなくなる例がある。</strong>増やすより、lint に移して文を減らす。</p><p class="cite">Steve Yegge の逸話（overfencing、<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
 </div>
 
-<p class="cite erase-cite">pstack <code>/no-prose</code>: 機械で判定できる文はチェックに移し、チェックと同じ内容の文は残さない。</p>
+<p class="cite erase-cite">pstack <code>/no-prose</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">SKILL.md</a>）: 機械で判定できる文はチェックに移し、チェックと同じ内容の文は残さない。残った文は、全部入り・ドメインだけ・最小限の3条件で同じタスクを3回ずつ解かせ、先に決めた基準に届かなければ消す。</p>
 
 <style>
 .erase { display: grid; grid-template-columns: 1fr 330px; gap: 36px; align-items: stretch; }
@@ -1019,7 +1008,13 @@ layout: doc
 </style>
 
 <!--
-lint にしたら、AGENTS.md の同じ内容の文は消します。そのうえで、エージェントの挙動が悪くならないかを見る。
+lint にしたら、AGENTS.md の同じ内容の文は消します。そのうえで、消す前後で同じタスクを解かせて、悪くならないかを比べます。
+比べ方は poteto の /no-prose が具体的です。指示を全部入れた条件、そのドメインの指示だけの条件、最小限の条件の3つで、同じタスクを3回ずつ解かせます。どれだけ差が無ければ消すかを先に決めておき、どの条件の結果か分からない状態で採点します。基準に届かなかった文は消し、残す理由を後から考えません。
+ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。
+モデルが強くなるほど、ハーネスは小さくしていきます。Claude Code 自身も、Opus 5 系が出たときにシステムプロンプトを大きく削ったそうです。前のモデルのために書いた注意書きは、次のモデルでは要らなくなっているかもしれません。
+もう1つ、指示の文を AI に書かせると長くなりがちです。隅田さんは、AI に書かせると長大で読みづらく過学習したプロンプトになるので、草案は AI でよいが、最後は大半を消して手で書き直す、と書いています。
+
+補足（話さなくてよい）: 隅田 敦「コーディングエージェントのハーネスは自作せよ（このように）」（Finatext Tech Blog、2026-12-04、https://zenn.dev/finatext/articles/5f8e8dc8a4bc41）。「システムプロンプトを80%削減」は記事が引く外部ブログの記述で、元のブログは未確認なので数字は言わない。
 特に重いのが agent-capability-matrix.md で、980行・331KB あり、チャットの API を触るたびに読み込まれています。
 反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
 -->
@@ -1054,6 +1049,7 @@ layout: doc
 
   <div class="decide__text">
     <p><strong>lint にできないのは、判断。</strong>「この変更は引き返せるか」は、機械では決められない。</p>
+    <p>答えはコードの外にある。<strong>データの状態、利用者への影響、外部との約束</strong>で決まり、lint や型からは見えない。</p>
     <p>だから文章で残す。ただし AGENTS.md に積むのではなく、<strong>判断が起きる場所</strong>に置く。</p>
     <p class="cite">Kent C. Dodds（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p>
   </div>
@@ -1080,6 +1076,7 @@ layout: doc
 
 <!--
 lint にできないのは判断です。「この変更は引き返せるか」は機械では決められません。
+同じ「列を消す」でも、バックアップがあってまだ誰も使っていなければ戻せますし、本番で使われていてバックアップが無ければ戻せません。答えはコードの書き方ではなく、データの状態、利用者への影響、外部との約束で決まります。lint や型が見られるのはコードの文字だけなので、ここは計算では判定できません。人が判断するか、事情を渡したうえで推論に頼るしかありません。
 だから文章で残しますが、AGENTS.md に積むのではなく、判断が起きる場所に置きます。
 例として、PR テンプレートに Door の欄（引き返せる／引き返せない）と、関連する ADR の欄を足す案です。
 -->

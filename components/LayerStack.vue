@@ -49,7 +49,7 @@ const layers = [
         :key="l.en"
         class="plate"
         :class="{ 'plate--hot': l.hot }"
-        :style="{ '--i': i, '--z': `${i * 54}px` }"
+        :style="{ '--i': i, '--z': `${(layers.length - 1 - i) * 54}px` }"
       >
         <div class="plate__face">
           <span class="plate__idx num">{{ String(i + 1).padStart(2, '0') }}</span>

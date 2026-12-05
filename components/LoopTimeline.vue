@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const stops = [
   { at: 6, who: 'PostToolUse hook', when: '編集の直後', t: '数秒', hot: true },
-  { at: 38, who: 'pre-push', when: 'push の前', t: '数分' },
-  { at: 62, who: 'CI', when: 'PR を出した後', t: '十数分' },
+  { at: 38, who: 'lefthook', when: 'コミット・push の時', t: '数分' },
+  { at: 62, who: 'CI', when: 'PR を出した後', t: '4〜9分' },
   { at: 88, who: 'レビュー', when: '人が読んだ後', t: '数日' },
 ]
 </script>

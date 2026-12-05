@@ -31,7 +31,7 @@ htmlAttrs:
 
 <!--
 今日は「このプロジェクトでハーネスを実装するなら何から始めるか」の話をします。
-右の5枚の板は、今日ずっと使う「直す場所の優先順位」です。下から設計・型・lint・テスト・文書。オレンジの lint が今日の中心です。
+右の5枚の板は、今日ずっと使う「直す場所の優先順位」です。上から設計・型・lint・テスト・文書で、上ほど先に試します。オレンジの lint が今日の中心です。
 -->
 
 ---
@@ -492,10 +492,10 @@ layout: doc
   <thead><tr><th>前の1枚</th><th>原則</th><th>やったこと</th></tr></thead>
   <tbody>
     <tr><td class="no num">01</td><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
-    <tr><td class="no num">02</td><td>エラーには、直し方を書く</td><td>PR5349: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
-    <tr><td class="no no--sub">01 の補足</td><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット</td></tr>
+    <tr><td class="no num">02</td><td>エラーには、直し方を書く</td><td>PR5349（レビュー中）: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
+    <tr><td class="no no--sub">01 の補足</td><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット（今の件数を上限にして、増えたら落とす）</td></tr>
     <tr><td class="no num">03</td><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
-    <tr><td class="no no--brake">ブレーキ</td><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook。止める役は pre-push と CI に残す</td></tr>
+    <tr><td class="no no--brake">ブレーキ</td><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook（案）。止める役は lefthook と CI に残す</td></tr>
     <tr><td class="no num">04</td><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
     <tr><td class="no num">05</td><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
   </tbody>
@@ -516,7 +516,7 @@ layout: doc
 
 <!--
 これまでの調査を、今日の実施内容に対応させます。左端の番号は、前の1枚の原則の番号です。ラチェットは01の補足、「仕組みは壊れる」は前の1枚のブレーキに当たります。
-直す場所の優先順位は pstack の /correct からです。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。
+直す場所の優先順位は pstack の /correct からです。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。まだレビュー中で、マージはしていません。
 製品側の PR5368 は、エージェントの「できました」を信じる前に、トレースに残る事実で判定するための準備です。最後に、効いたかどうかを測ります。
 まとめると、機械が判定できることは機械に判定させる。LLM に判定させるのは、最後に残った判断が要るものだけです。
 ここからは、この順番で具体的に見ていきます。
@@ -620,51 +620,6 @@ layout: doc
 
 ::head::
 
-# 規約表に1列足す。
-
-::default::
-
-<table class="rules">
-  <thead><tr><th>規約</th><th>何が強制しているか</th></tr></thead>
-  <tbody>
-    <tr><td><code>let</code> を使わない</td><td><span class="by">aiws/no-let</span><span class="prtag">PR5349</span></td></tr>
-    <tr><td>Effect は外部との同期だけ</td><td><span class="by">no-restricted-imports</span><span class="prtag">PR5349</span></td></tr>
-    <tr><td><code>console</code> を使わない</td><td><span class="by">no-console</span></td></tr>
-    <tr class="gap" v-click="1"><td>フォントサイズはトークンを使う</td><td><span class="none">なし</span><span class="cnt num">17件</span></td></tr>
-    <tr class="gap" v-click="1"><td><code>oxlint-disable</code> と書く</td><td><span class="none">なし</span><span class="cnt num">21件</span></td></tr>
-    <tr class="gap" v-click="1"><td>コメントに issue 番号を書かない</td><td><span class="none">なし</span><span class="cnt num">1件</span></td></tr>
-    <tr class="gap" v-click="1"><td>エージェントを足したらマトリックスを直す</td><td><span class="none">なし</span></td></tr>
-  </tbody>
-</table>
-
-<p class="rules__so" v-click="2"><strong>空欄がそのまま lint 候補のリストになる。</strong></p>
-
-<style>
-.rules { width: 100%; border-collapse: collapse; font-size: 17px; }
-.rules th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
-.rules td { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink); }
-.rules td:first-child { width: 52%; }
-.rules .by { font-family: var(--font-mono); font-size: 14px; color: var(--ok); }
-.rules .prtag { margin-left: 12px; font-size: 13px; color: var(--muted); }
-.rules .none { color: var(--accent-ink); }
-.rules .cnt { margin-left: 12px; font-size: 14px; color: var(--muted); }
-.rules tr.gap td { background: linear-gradient(90deg, transparent, var(--accent-wash) 50%, transparent); background-size: 100% 100%; }
-.rules tr.gap td:first-child { background: none; }
-.rules__so { margin-top: 26px; font-size: 22px !important; }
-</style>
-
-<!--
-最初にやるのは棚卸しです。AGENTS.md の規約を並べて「何がそれを強制しているか」の列を足す。
-上の3つは lint が強制しています。下の4つは、強制するものがありません。件数は今の develop で数えたものです。
-この空欄が、そのまま次に lint にする候補のリストになります。
--->
-
----
-layout: doc
----
-
-::head::
-
 # 候補はもう溜まっている。
 
 ::default::
@@ -704,7 +659,7 @@ layout: doc
 
 <!--
 候補はどこから探すか。もう溜まっています。
-1つ目は memory の feedback。エージェントに何度も同じことを言った記録です。PR5349 で lint にした let もここにありました。
+1つ目は memory の feedback。エージェントに何度も同じことを言った記録です。PR5349 で lint にしようとしている let もここにありました。
 2つ目はレビュー指摘。3つ目は revert や事故。
 基準は「同じ指摘が2回あったら、1つのパターンとして扱う」。3回目はリポジトリの側で止めます。
 -->
@@ -730,8 +685,9 @@ clicks: 5
 
 <!--
 見つけたパターンをどこで直すか。上の段から試します。
-設計で起きなくできればそれが一番。agentRegistry.test.ts が /agent のエージェントを固定しているのは、その例です。
-型で書けなくする。それでも書けてしまうなら lint で、エラーに直し方を書く。振る舞いはテストで確かめる。
+設計で起きなくできればそれが一番。直叩きエージェントの性質を packages/direct-agents の表1か所に持っているので、性質を足すときに直す場所は1つで済みます。
+型で書けなくする。その表の添付の読み方は false・"sandbox"・"model" の3つの値の型にしてあり、ほかの値を書くと型エラーになります。型の表に値を足したときの分岐の直し忘れは、型情報を使う lint で止められます。後で出てきます。
+それでも書けてしまうなら lint で、エラーに直し方を書く。振る舞いはテストで確かめる。
 文書は最後です。エージェントが読み飛ばしても、何も落ちないからです。
 -->
 
@@ -741,7 +697,7 @@ layout: doc
 
 ::head::
 
-# 規約を落ちる仕組みにした。
+# 規約を落ちる仕組みにする。
 
 ::default::
 
@@ -783,63 +739,9 @@ layout: doc
 </style>
 
 <!--
-PR5349 では let と React の Effect を oxlint で禁止しました。
-let は約570件を全部なくし、Effect はテスト以外で125か所から76か所に減らしました。残したのはタイマーやブラウザ API など、React の外と同期する箇所だけです。
+PR5349 で、let と React の Effect を oxlint で禁止しようとしています。まだレビュー中で、マージはしていません。
+この PR の中で、let は約570件を全部なくし、Effect はテスト以外で125か所から76か所に減らしました。残したのはタイマーやブラウザ API など、React の外と同期する箇所だけです。
 大事なのは右のエラーメッセージです。「何がダメか」ではなく「どう直すか」を書く。エージェントはエラーを読んで、書いてあるとおりに直します。
--->
-
----
-layout: doc
----
-
-::head::
-
-# 全部直すか、増えた分だけ止めるか。
-
-::default::
-
-<div class="two">
-  <div class="opt">
-    <p class="eyebrow">全部直す</p>
-    <h2>既存の違反をなくしてから、ルールを入れる</h2>
-    <svg class="spark" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 18 H120 L150 82 H320" /><circle cx="150" cy="82" r="4" /></svg>
-    <ul>
-      <li>例: PR5349 の <code>let</code>（約570件 → 0）</li>
-      <li>手本が全部正しくなる</li>
-      <li>1本の PR が大きくなる</li>
-    </ul>
-  </div>
-  <div class="opt">
-    <p class="eyebrow">ラチェット</p>
-    <h2>今の件数を上限にして、増えたら落とす</h2>
-    <svg class="spark" viewBox="0 0 320 90" aria-hidden="true"><path d="M0 18 H64 V34 H128 V46 H192 V64 H256 V76 H320" /><circle cx="320" cy="76" r="4" /></svg>
-    <ul>
-      <li>例: <code>text-[Npx]</code> の17件</li>
-      <li>すぐ入れられる。触ったファイルから減っていく</li>
-      <li>古い手本はしばらく残る</li>
-    </ul>
-  </div>
-</div>
-
-<p class="two__so">どちらを選んでも、<strong>新しく増やさない</strong>ことだけは今日から決められる。</p>
-
-<style>
-.two__so { margin-top: auto; font-size: 20px !important; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.opt { padding: 26px 26px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
-.opt h2 { margin-top: 12px; font-size: 22px; }
-.spark { width: 100%; height: 90px; margin: 22px 0 14px; overflow: visible; }
-.spark path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.6s var(--ease) .3s forwards; }
-.spark circle { fill: var(--accent); opacity: 0; animation: pop .4s var(--ease) 1.6s forwards; }
-.opt li { font-size: 16px !important; margin: 4px 0 !important; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes pop { to { opacity: 1; } }
-</style>
-
-<!--
-既存の違反がある規約は、全部直してから入れるか、今の件数を上限にして増えたら落とすか、の2択です。
-PR5349 の let は全部直しました。手本が全部正しくなるのが利点で、代わりに PR は大きくなります。
-text-[Npx] のように散らばっているものはラチェットが向いています。すぐ入れられて、触ったファイルから減っていきます。
 -->
 
 ---
@@ -861,10 +763,12 @@ layout: doc
     <tr><td><code>ThrottlingException</code> の待ち</td><td>—</td><td><code>dynamodbRetry.ts</code> の <code>retryDynamoWrite</code> だけが待つ</td></tr>
     <tr><td><code>logger.warn</code></td><td class="num">0件</td><td><code>logger.info</code> か <code>logger.error</code> を使う</td></tr>
     <tr><td>マトリックスの更新漏れ</td><td>—</td><td>エージェントを変えたら <code>agent-capability-matrix.md</code> も直す（CI）</td></tr>
+    <tr class="typed"><td><code>switch-exhaustiveness-check</code></td><td class="num">12件</td><td>union の値を足したら、扱っていない分岐を足す</td></tr>
+    <tr class="typed"><td><code>no-deprecated</code></td><td class="num">68件</td><td>エラーに置き換え先が出る（例: <code>.url()</code> → <code>z.url()</code>）</td></tr>
   </tbody>
 </table>
 
-<p class="cite cands-cite"><code>logger.warn</code> は違反0件。今入れれば手間はかからず、再発だけを止められる。</p>
+<p class="cite cands-cite"><code>logger.warn</code> は違反0件。今入れれば手間はかからず、再発だけを止められる。<br>下の2行は oxlint-tsgolint の型情報ルール。tsgolint はもう動いていて、有効にするだけ。</p>
 
 <style>
 .cands { width: 100%; border-collapse: collapse; font-size: 16px; }
@@ -872,6 +776,7 @@ layout: doc
 .cands td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; }
 .cands td:first-child { color: var(--ink); width: 34%; }
 .cands td:nth-child(2) { width: 9%; color: var(--ink); white-space: nowrap; }
+.cands tr:not(.typed) + .typed td { border-top: 1px solid var(--faint); }
 .cands-cite { margin-top: auto; }
 </style>
 
@@ -879,6 +784,10 @@ layout: doc
 残りの候補を表にしました。件数は今の develop の数です。
 全部を細かく説明はしません。ポイントは右の列で、どれも「エラーに書く直し方」が1行で言えます。1行で言えるものは lint にできます。
 logger.warn は今0件なので、入れても直す手間がゼロで、再発だけ止められます。
+下の2行は型情報を使うルールです。lint はすでに oxlint-tsgolint で型情報を使っていますが、有効にしているのは correctness のルールだけです。
+switch-exhaustiveness-check は union 型の switch で扱っていない値があると落とします。型で選択肢を決めておいても、値を足したときに分岐を直し忘れるのは止められません。それを lint で止めます。
+no-deprecated は非推奨の API を使うと落とします。エラー文に置き換え先が最初から書いてあるので、直し方を自分で書く必要がありません。
+型情報のルールはほかにもありますが、strict-boolean-expressions の1,930件のように違反が多すぎるものは、入れるならラチェットが前提です。
 -->
 
 ---
@@ -893,7 +802,7 @@ layout: doc
 
 <LoopTimeline />
 
-<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ oxlint をかける。</strong>今はこのリポジトリの <code>.claude/settings.json</code> に hook が無く、最初に結果が返るのは pre-push。</p>
+<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ oxlint をかける。</strong>今はこのリポジトリの <code>.claude/settings.json</code> に hook が無く、最初に結果が返るのはコミット時の lefthook（pre-commit）。</p>
 
 <style>
 .loop__so { margin-top: auto; font-size: 19px !important; max-width: 860px; }
@@ -901,8 +810,8 @@ layout: doc
 
 <!--
 lint を入れても、結果が返ってくるのが遅いと効き目が落ちます。
-エージェントが同じ作業の文脈にいるうちに結果を返すのが、一番安く済みます。編集の直後なら数秒、pre-push なら数分、CI なら十数分、レビューなら数日です。
-PostToolUse の hook で、編集したファイルにだけ oxlint をかけると、エージェントはその場で直します。今このリポジトリには hook がありません。
+エージェントが同じ作業の文脈にいるうちに結果を返すのが、一番安く済みます。編集の直後なら数秒、コミットや push の時の lefthook なら数分、CI なら4〜9分、レビューなら数日です。
+PostToolUse の hook で、編集したファイルにだけ oxlint をかけると、エージェントはその場で直します。今このリポジトリには hook が無く、最初に結果が返るのは、lefthook の pre-commit がステージしたファイルに oxlint をかけるコミットの時です。
 -->
 
 ---
@@ -976,7 +885,7 @@ layout: doc
   </div>
 
   <div class="weight">
-    <p class="weight__fig"><span class="num">980</span><span class="unit">行</span><span class="sep">·</span><span class="num">331</span><span class="unit">KB</span></p>
+    <p class="weight__fig"><span class="num">1,028</span><span class="unit">行</span><span class="sep">·</span><span class="num">405</span><span class="unit">KB</span></p>
     <p class="weight__note"><code>agent-capability-matrix.md</code> は、<code>app/api/chat</code> を触るたびに読み込まれる。</p>
   </div>
 </div>
@@ -1013,10 +922,89 @@ lint にしたら、AGENTS.md の同じ内容の文は消します。そのう�
 ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。
 モデルが強くなるほど、ハーネスは小さくしていきます。Claude Code 自身も、Opus 5 系が出たときにシステムプロンプトを大きく削ったそうです。前のモデルのために書いた注意書きは、次のモデルでは要らなくなっているかもしれません。
 もう1つ、指示の文を AI に書かせると長くなりがちです。隅田さんは、AI に書かせると長大で読みづらく過学習したプロンプトになるので、草案は AI でよいが、最後は大半を消して手で書き直す、と書いています。
+特に重いのが agent-capability-matrix.md で、1,028行・405KB あり、チャットの API を触るたびに読み込まれています。
+反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
 
 補足（話さなくてよい）: 隅田 敦「コーディングエージェントのハーネスは自作せよ（このように）」（Finatext Tech Blog、2026-12-04、https://zenn.dev/finatext/articles/5f8e8dc8a4bc41）。「システムプロンプトを80%削減」は記事が引く外部ブログの記述で、元のブログは未確認なので数字は言わない。
-特に重いのが agent-capability-matrix.md で、980行・331KB あり、チャットの API を触るたびに読み込まれています。
-反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# 別のプロジェクトでは、ここまでやった。
+
+::default::
+
+<div class="far">
+  <div class="far__stats">
+    <div class="fstat">
+      <p class="fstat__label">エージェントが読む文章</p>
+      <p class="fstat__fig"><span class="from num">2.98</span><span class="arrow">→</span><span class="to num">0.68</span><span class="unit">MB</span></p>
+      <p class="fstat__note">208 ファイル → 107 ファイル<br>AGENTS.md は 34.7&nbsp;KB → 8.4&nbsp;KB</p>
+    </div>
+    <div class="fstat">
+      <p class="fstat__label">独自の lint ルール</p>
+      <p class="fstat__fig"><span class="to num">31</span><span class="unit">ルール</span></p>
+      <p class="fstat__note">oxlint の JS プラグインで書き、全ルールにテストがある</p>
+    </div>
+  </div>
+
+  <div class="far__test">
+    <p class="eyebrow">ルールにも、テストを書いた（CI で毎回）</p>
+    <p class="far__rule">規約「queryKey は factory の1か所で作る。画面のコードに文字列のキーを書かない」<br>→ lint のルール <code>query-key-from-factory</code></p>
+    <div class="case case--bad">
+      <div class="case__body"><code class="case__code">queryClient.invalidateQueries({ queryKey: ["courses"] })</code><span class="case__note">手書き。factory のキーとずれても気づけない</span></div>
+      <span class="case__arrow">→</span>
+      <span class="case__res">エラーになる</span>
+    </div>
+    <div class="case case--ok">
+      <div class="case__body"><code class="case__code">useQuery({ queryKey: [...courseQueries.all(), id] })</code><span class="case__note">factory から作る</span></div>
+      <span class="case__arrow">→</span>
+      <span class="case__res">通る</span>
+    </div>
+    <div class="far__why" v-click="1"><p><strong>上の形のバグが、実際に見つかった。</strong>キャッシュを捨てる処理の手書きの <code>["courses"]</code> が factory のキーとずれていて、どのクエリにも当たっていなかった。エラーは出ず、型もテストも通っていた。</p><p class="far__why-sub">31 ルールすべてに、こういう例のテストを書いた。判定がずれると、このテストが落ちる。</p></div>
+  </div>
+</div>
+
+
+<style>
+.far { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+.far__stats { display: flex; flex-direction: column; gap: 28px; }
+.fstat__label { font-size: 15px !important; color: var(--muted); }
+.fstat__fig { display: flex; align-items: baseline; gap: 12px; margin-top: 4px !important; }
+.fstat__fig .from { font-size: 30px; color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px; }
+.fstat__fig .arrow { color: var(--faint); font-size: 22px; }
+.fstat__fig .to { font-size: 56px; color: var(--ink); line-height: 1; }
+.fstat__fig .unit { font-size: 16px; color: var(--muted); }
+.fstat__note { font-size: 14px !important; color: var(--muted); margin-top: 6px !important; }
+.far__test { display: flex; flex-direction: column; gap: 14px; }
+.far__rule { font-size: 17px !important; color: var(--soft); margin-bottom: 4px !important; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr) 28px 132px; align-items: center; padding: 16px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
+.case__code { font-size: 14px !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--ink) !important; }
+.case__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.case__note { font-size: 13px; color: var(--muted); }
+.case__arrow { color: var(--faint); }
+.case__res { font-size: 17px; justify-self: start; white-space: nowrap; padding: 2px 12px; border-radius: 999px; }
+.case--bad .case__res { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.case--ok .case__res { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+.far__why { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.far__why p { font-size: 18px !important; line-height: 1.6 !important; color: var(--ink); }
+.far__why .far__why-sub { font-size: 15px !important; color: var(--muted); }
+</style>
+
+<!--
+別のプロジェクトで、ここまで進めた例です。エージェントが読む文章に書いていた規約のうち、機械で判定できるものを oxlint の独自ルールとテストに移し、文章は lint やテストで守れないことだけにしました。
+エージェントが読む Markdown は 2.98MB から 0.68MB に、AGENTS.md は 34.7KB から 8.4KB になりました。
+右は、ルールそのものにもテストを書いた、という話です。ここで言うルールは Markdown の文章ではなく、コードを検査するプログラムです。
+例えば「queryKey は factory の1か所で作り、画面のコードには文字列のキーを書かない」という規約は、query-key-from-factory という lint のルールになっています。文字列を書いてよいのは、キーを定義する queries/ の中とテストだけです。テストには、文字列で手書きした ["courses"] で invalidateQueries するとエラーになる例と、factory の courseQueries.all() から作ると通る例を書いています。
+[click] この形のバグは、lint にしたときに実際に見つかりました。キャッシュを捨てるつもりの invalidateQueries が手書きの ["courses"] を指していて、factory で作った本物のキーとずれていたため、どのクエリにも当たっていませんでした。エラーは出ず、型もテストも通っていました。見た目では気づけないずれでも、lint なら機械で判定できます。
+そして、そのルールにもテストがあるので、ルールを書き換えて判定がずれれば気づけます。31のルールすべてに、こういう例があります。
+
+補足（話さなくてよい）: 非公開のリポジトリの PR（マージ済み）。数字は PR の本文から。プロジェクト名は出さない。
+聞かれたら: PR では、違反を書いたファイルで本物の pnpm lint が落ちること、プラグインをわざと壊しても黙って通らないことも、手で1回確かめた（テストには残っていない）。ドキュメントのリンク切れも Vitest で見ている。
 -->
 
 ---

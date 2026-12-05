@@ -1,8 +1,8 @@
 ---
 theme: none
-title: ハーネスは、何から作るか
+title: ハーネス、何から手を付けるか
 info: |
-  A0005 AI Workspace 勉強会
+  勉強会
   文章で頼んでいる規約を、機械が判定する仕組みに移す。
 layout: cover
 canvasWidth: 1280
@@ -19,13 +19,13 @@ htmlAttrs:
   lang: ja
 ---
 
-# ハーネスは、<br>何から作るか。
+# ハーネス、<br>何から手を付けるか。
 
 文章で頼んでいる規約を、機械が判定する仕組みに移す。LLM に判定させるのは最後に残ったものだけにする。
 
 ::meta::
 
-<span>A0005 AI Workspace 勉強会</span>
+<span>勉強会</span>
 <span>Hiroki Tsuboi</span>
 <span>2026.12</span>
 
@@ -475,12 +475,12 @@ layout: doc
 
 ::head::
 
-# この5つを、A0005 では次の順に試した。
+# この5つを、次の順に試した。
 
 ::default::
 
 <table class="bridge">
-  <thead><tr><th>原則</th><th>A0005 でやったこと</th></tr></thead>
+  <thead><tr><th>原則</th><th>やったこと</th></tr></thead>
   <tbody>
     <tr><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
     <tr><td>エラーには、直し方を書く</td><td>PR5349: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
@@ -1148,7 +1148,7 @@ tone: dark
 </style>
 
 <!--
-ここまでは開発側、コーディングエージェントの話でした。ここからは製品側、AIWS のエージェントが仕事をしたかの話です。
+ここまでは開発側、コーディングエージェントの話でした。ここからは製品側、エージェントが仕事をしたかの話です。
 考え方は同じです。エージェントの「できました」をそのまま信じず、LLM に判定させる前に、トレースに残った事実で確かめます。
 -->
 
@@ -1401,8 +1401,8 @@ layout: doc
 ::default::
 
 <div class="refs">
-  <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5349">#5349</a> oxlint で let と React の Effect を禁止する</p></div>
-  <div class="ref"><span class="ref__k">PR</span><p><a href="https://github.com/mhigroup/A0005-AI-Workspace/pull/5368">#5368</a> ツールの失敗と承認の拒否を Langfuse に記録する</p></div>
+  <div class="ref"><span class="ref__k">PR</span><p>oxlint で let と React の Effect を禁止する</p></div>
+  <div class="ref"><span class="ref__k">PR</span><p>ツールの失敗と承認の拒否を Langfuse に記録する</p></div>
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code>・<code>create-verification-skill</code></p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle: 外側を論理的な制約で囲む。hooks はその差し込み口（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>

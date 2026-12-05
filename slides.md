@@ -597,8 +597,6 @@ layout: doc
 
 <p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
 
-<p class="habits__ex" v-click="5">例: 機能を足したら <code>agent-capability-matrix.md</code> の表も直す決まり。作業中に開くファイルには書かれておらず、直し忘れても何も落ちない。</p>
-
 <p class="cite habits__cite">pstack <code>/correct</code> の前提より</p>
 
 <style>
@@ -607,7 +605,6 @@ layout: doc
 .habit__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .habit p { font-size: 21px; }
 .habits__so { margin-top: 34px; font-size: 22px !important; }
-.habits__ex { margin-top: 14px !important; font-size: 16px !important; color: var(--muted); }
 .habits__cite { margin-top: auto; }
 </style>
 
@@ -615,7 +612,6 @@ layout: doc
 エージェントを1人の開発者として見ると、こういう癖があります。
 開いたファイルしか見ない、近くの例を真似る、通る中で一番短い書き方を選ぶ。
 これは怠けているのではなく、そういう道具です。だから「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
-（クリック）このリポジトリにも例があります。新しい機能やエージェントを足したら、agent-capability-matrix.md の表も直す決まりです。でも、作業中に開くツールのファイルにはそのことが書かれていません。表のファイルが自動で読み込まれるのも、チャットの API を触ったときだけです。直し忘れても型も lint もテストも通るので、エージェントは終わったと判断し、表だけが実態とずれていきます。
 -->
 
 ---

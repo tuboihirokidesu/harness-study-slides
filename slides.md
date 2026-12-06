@@ -581,6 +581,36 @@ function SendButton({ options }: Props) {
 
 ---
 layout: doc
+clicks: 5
+---
+
+::head::
+
+# 注意されたら、リポジトリを直す。
+
+::default::
+
+<CorrectLoop />
+
+<p class="cite correct-cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）の4つの手順。オレンジは、ここまでのスライドでまだ出ていない点。</p>
+
+<style>
+.correct-cite { margin-top: auto; }
+</style>
+
+<!--
+ここから数枚は、pstack の /correct というスキルの手順を、このプロジェクトで回したものです。先に全体を1枚で見せます。
+/correct の目的は、同じミスで何度も注意しているなら、エージェントではなくリポジトリを直して、次のエージェントがそのミスをできないようにすることです。
+（クリック）1つ目は見つける。コミット、revert、レビュー指摘、指示ファイルを読んで、ミスを種類に分けます。2回起きたら1つの種類として扱います。次のスライドの「候補はもう溜まっている」がここです。
+（クリック）2つ目は、一番上の段で直す。設計、型、lint、テスト、文書の順です。「上の段から試す」で詳しく見ます。
+（クリック）3つ目は、新しいチェックが本当に効くかを確かめる。作ったチェックが、過去に実際に起きたミスで落ちることを確かめます。ローカルと CI で同じコマンドを使います。例外を認めるときは、その行に理由と期限と人の承認を付けます。ここは今日まだ話していない部分です。後半の「別のプロジェクトでは」が、この実例です。
+（クリック）4つ目は、対応表を持つ。規約ごとに、何がそれを強制しているかを書きます。規約があるのに強制が無いまま再発したら、その場で上の段で直します。ミスが起きなくなった規約は消します。最後の「何から始めるか」の棚卸しは、この表のことです。
+（クリック）そして、また注意されたら1からもう一周します。一度で終わる作業ではなく、注意されるたびに回す手順です。
+補足（話さなくてよい）: 原文の Reply には「各種類の証拠、選んだ段、それより上の段が使えなかった理由」を返せとある。上の段で直せなかった理由を言わせるのが、文書に逃げないための仕掛け。
+-->
+
+---
+layout: doc
 ---
 
 ::head::
@@ -597,7 +627,7 @@ layout: doc
 
 <p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
 
-<p class="cite habits__cite">pstack <code>/correct</code> の前提より</p>
+<p class="cite habits__cite">pstack <code>/correct</code> の前提</p>
 
 <style>
 .habits { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
@@ -644,7 +674,7 @@ layout: doc
 
 <div class="rule2" v-click="4">
   <span class="rule2__k">基準</span>
-  <p><strong>同じ指摘が2回あったら、1つのパターンとして扱う。</strong>3回目はエージェントではなく、リポジトリの側で止める。</p>
+  <p><strong>同じ指摘が2回あったら、1つのパターンとして扱う。</strong>次はエージェントに頼まず、リポジトリの側で止める。</p>
 </div>
 
 <style>
@@ -661,7 +691,7 @@ layout: doc
 候補はどこから探すか。もう溜まっています。
 1つ目は memory の feedback。エージェントに何度も同じことを言った記録です。PR5349 で lint にしようとしている let もここにありました。
 2つ目はレビュー指摘。3つ目は revert や事故。
-基準は「同じ指摘が2回あったら、1つのパターンとして扱う」。3回目はリポジトリの側で止めます。
+基準は「同じ指摘が2回あったら、1つのパターンとして扱う」。/correct の基準そのままです。次はエージェントに頼まず、リポジトリの側で止めます。
 -->
 
 ---
@@ -869,6 +899,7 @@ tone: dark
 
 ---
 layout: doc
+clicks: 4
 ---
 
 ::head::
@@ -877,17 +908,58 @@ layout: doc
 
 ::default::
 
-<div class="erase">
-  <div class="flow">
-    <div class="step"><span class="num">01</span><p>lint にする</p></div>
-    <div class="step"><span class="num">02</span><p>AGENTS.md の該当する文を消す</p></div>
-    <div class="step"><span class="num">03</span><p>消す前後で同じタスクを解かせて比べる</p></div>
-  </div>
+<NoProseSort />
 
-  <div class="weight">
-    <p class="weight__fig"><span class="num">1,028</span><span class="unit">行</span><span class="sep">·</span><span class="num">405</span><span class="unit">KB</span></p>
-    <p class="weight__note"><code>agent-capability-matrix.md</code> は、<code>app/api/chat</code> を触るたびに読み込まれる。</p>
+<div class="ablate" v-click="4">
+  <span class="ablate__k">残った文だけ</span>
+  <div class="ablate__flow">
+    <div class="arm"><span class="arm__id">A</span>全部入り</div>
+    <div class="arm"><span class="arm__id">B</span>ドメインだけ</div>
+    <div class="arm"><span class="arm__id">C</span>最小限</div>
+    <span class="ablate__x">×3回ずつ同じタスク</span>
+    <span class="ablate__to">→</span>
+    <p>条件を伏せて採点し、<strong>先に決めた基準に届かない文は消す</strong></p>
   </div>
+</div>
+
+<p class="cite erase-cite">pstack <code>/no-prose</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">SKILL.md</a>）。運用・セキュリティの規則は、強制するコードが動いて確かめられるまで消さない。</p>
+
+<style>
+.ablate { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+.ablate__k { font-size: 13px; color: var(--accent-ink); }
+.ablate__flow { display: flex; align-items: center; gap: 10px; }
+.arm { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rule); font-size: 15px; color: var(--ink); white-space: nowrap; }
+.arm__id { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--wash); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.ablate__x { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.ablate__to { color: var(--faint); }
+.ablate__flow p { font-size: 17px; line-height: 1.5; }
+.erase-cite { margin-top: auto; }
+</style>
+
+<!--
+lint にした規約の文をどう消すかは、poteto の /no-prose が具体的です。
+（クリック）まず、エージェントが読む文書を、ファイル単位ではなく文1つずつ3つに分けます。コードや型を言い直しているだけの文、機械で判定できる文、判断が要る文です。
+（クリック）言い直しは、そのまま消します。機械で判定できる文は、lint や型やテストにして、新しいチェックが実際の違反で落ちることを確かめてから、文を消します。チェックの隣に同じ内容の文を残しません。判断が要る文だけ残しますが、常に読み込む AGENTS.md には置かず、そのタスクのときだけ読まれるスキルや、パス限定のルールに移します。
+（クリック）こうして AGENTS.md には、チェックでは捕まえられない短い文だけが残ります。
+（クリック）残った文も、効いているかを確かめます。指示を全部入れた条件、そのドメインの指示だけの条件、最小限の条件の3つで、同じタスクを3回ずつ解かせます。どれだけ差が無ければ消すかを先に決めておき、どの条件の結果か分からない状態で採点します。基準に届かなかった文は消し、残す理由を後から考えません。
+ただし、運用やセキュリティの規則は、強制するコードが実際に動いて確かめられるまで消しません。「消しすぎでは」と聞かれたら、ここが答えです。
+ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。
+補足（話さなくてよい）: 原文では、採点は別の会社のモデルに任せ、比較の順番も入れ替える。各回のトランスクリプトを見て、エージェントが実際に開いたファイルと、ほかの条件の結果を覗いていないかも確かめる。繰り返し出た失敗は、文を足さずにテスト・型・lint にする。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# 重い文書から減らす。
+
+::default::
+
+<div class="heavy">
+  <p class="heavy__fig"><span class="num">1,028</span><span class="unit">行</span><span class="sep">·</span><span class="num">405</span><span class="unit">KB</span></p>
+  <p class="heavy__note"><code>agent-capability-matrix.md</code> は、<code>app/api/chat</code> を触るたびに読み込まれる。前の1枚の仕分けは、ここから始める。</p>
 </div>
 
 <div class="caution" v-click="1">
@@ -895,35 +967,24 @@ layout: doc
   <div><p><strong>禁止を積むほど、エージェントが動かなくなる例がある。</strong>増やすより、lint に移して文を減らす。</p><p class="cite">Steve Yegge の逸話（overfencing、<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
 </div>
 
-<p class="cite erase-cite">pstack <code>/no-prose</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">SKILL.md</a>）: 機械で判定できる文はチェックに移し、チェックと同じ内容の文は残さない。残った文は、全部入り・ドメインだけ・最小限の3条件で同じタスクを3回ずつ解かせ、先に決めた基準に届かなければ消す。</p>
-
 <style>
-.erase { display: grid; grid-template-columns: 1fr 330px; gap: 36px; align-items: stretch; }
-.flow { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
-.step { display: grid; grid-template-columns: 52px 1fr; padding: 24px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.step .num { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.step p { font-size: 21px; color: var(--ink); }
-.weight { padding: 24px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: flex; flex-direction: column; justify-content: space-between; }
-.weight__fig { display: flex; align-items: baseline; gap: 6px; }
-.weight__fig .num { font-size: 48px; color: var(--ink); line-height: 1; }
-.weight__fig .unit { font-size: 16px; color: var(--muted); }
-.weight__fig .sep { margin: 0 6px; color: var(--faint); }
-.weight__note { font-size: 15px !important; line-height: 1.6 !important; }
+.heavy { padding: 32px 36px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+.heavy__fig { display: flex; align-items: baseline; gap: 6px; }
+.heavy__fig .num { font-size: 72px; color: var(--ink); line-height: 1; }
+.heavy__fig .unit { font-size: 18px; color: var(--muted); }
+.heavy__fig .sep { margin: 0 10px; color: var(--faint); }
+.heavy__note { font-size: 19px !important; line-height: 1.7 !important; }
 .caution { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 112px 1fr; align-items: baseline; }
 .caution__k { font-size: 13px; color: var(--accent-ink); }
 .caution p { font-size: 20px; }
 .caution .cite { margin-top: 4px; }
-.erase-cite { margin-top: auto; }
 </style>
 
 <!--
-lint にしたら、AGENTS.md の同じ内容の文は消します。そのうえで、消す前後で同じタスクを解かせて、悪くならないかを比べます。
-比べ方は poteto の /no-prose が具体的です。指示を全部入れた条件、そのドメインの指示だけの条件、最小限の条件の3つで、同じタスクを3回ずつ解かせます。どれだけ差が無ければ消すかを先に決めておき、どの条件の結果か分からない状態で採点します。基準に届かなかった文は消し、残す理由を後から考えません。
-ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。
+この仕分けをどこから始めるか。特に重いのが agent-capability-matrix.md で、1,028行・405KB あり、チャットの API を触るたびに読み込まれています。パス限定のルールにはなっていますが、それでも重すぎます。
 モデルが強くなるほど、ハーネスは小さくしていきます。Claude Code 自身も、Opus 5 系が出たときにシステムプロンプトを大きく削ったそうです。前のモデルのために書いた注意書きは、次のモデルでは要らなくなっているかもしれません。
 もう1つ、指示の文を AI に書かせると長くなりがちです。隅田さんは、AI に書かせると長大で読みづらく過学習したプロンプトになるので、草案は AI でよいが、最後は大半を消して手で書き直す、と書いています。
-特に重いのが agent-capability-matrix.md で、1,028行・405KB あり、チャットの API を触るたびに読み込まれています。
-反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
+（クリック）反対側の注意として、冒頭の Yegge の逸話のように、禁止を積むほどエージェントが動かなくなる例があります。だから文を増やすのではなく、lint に移して減らす方向にします。
 
 補足（話さなくてよい）: 隅田 敦「コーディングエージェントのハーネスは自作せよ（このように）」（Finatext Tech Blog、2026-12-04、https://zenn.dev/finatext/articles/5f8e8dc8a4bc41）。「システムプロンプトを80%削減」は記事が引く外部ブログの記述で、元のブログは未確認なので数字は言わない。
 -->

@@ -40,8 +40,8 @@ const bars = kinds.map((kind, i) => {
     <text x="24" y="74" class="t-file">AGENTS.md · rules · skills</text>
 
     <g class="left">
-      <text x="24" y="176" class="t-count">{{ kinds.length }} → {{ kinds.filter((k) => k === 'judge').length }}</text>
-      <text x="24" y="206" class="t-sub">残るのは、判断が要る文だけ</text>
+      <text x="24" y="170" class="t-left">残るのは、</text>
+      <text x="24" y="200" class="t-left">判断が要る文だけ</text>
     </g>
 
     <g class="wires">
@@ -191,11 +191,11 @@ const bars = kinds.map((kind, i) => {
   opacity: 0;
 }
 
-.t-count {
+.t-left {
   fill: var(--ink);
   font-family: var(--font-sans);
-  font-size: 44px;
-  letter-spacing: -0.03em;
+  font-size: 22px;
+  letter-spacing: -0.02em;
 }
 
 .left {

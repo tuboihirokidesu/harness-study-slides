@@ -27,6 +27,7 @@ const stages = [
     verb: '対応表を持つ',
     body: '規約ごとに、何が強制しているかを書く。強制が無いまま再発したら、その場で上の段で直す。',
     extra: '起きなくなった規約は消す。',
+    extraHot: true,
     next: '何から始めるか',
   },
 ]
@@ -44,7 +45,7 @@ const stages = [
         <span class="cl__no">{{ String(i + 1).padStart(2, '0') }}</span>
         <p class="cl__verb">{{ s.verb }}</p>
         <p class="cl__body">{{ s.body }}</p>
-        <p v-if="s.extra" class="cl__extra">{{ s.extra }}</p>
+        <p v-if="s.extra" class="cl__extra" :class="{ 'cl__extra--hot': s.extraHot }">{{ s.extra }}</p>
         <p class="cl__next">このあと「{{ s.next }}」</p>
         <svg v-if="i < stages.length - 1" viewBox="0 0 24 24" class="cl__chev" :class="{ on: step >= i + 2 }" aria-hidden="true">
           <path d="M9 5 L16 12 L9 19" />
@@ -122,6 +123,10 @@ const stages = [
 
 .cl__extra {
   color: var(--ink);
+}
+
+.cl__extra--hot {
+  color: var(--accent-ink);
 }
 
 .cl__next {

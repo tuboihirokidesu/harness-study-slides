@@ -544,7 +544,7 @@ function SendButton({ options }: Props) {
 }
 ```
 
-<p class="cite">React Compiler は <code>??=</code> を含む関数を最適化の対象から外す。外したことは知らせない。</p>
+<p class="cite">React Compiler は <code>??=</code> を含む関数を最適化の対象から外す。既定の設定では、外したことを知らせない。</p>
 
 </div>
 
@@ -552,15 +552,23 @@ function SendButton({ options }: Props) {
   <li v-click="1"><span class="ok">✓</span><span class="tool">tsc</span><span class="res">型エラーなし</span></li>
   <li v-click="2"><span class="ok">✓</span><span class="tool">oxlint</span><span class="res">警告なし</span></li>
   <li v-click="3"><span class="ok">✓</span><span class="tool">テスト</span><span class="res">すべて通る</span></li>
-  <li v-click="4" class="is-silent"><span class="ok">—</span><span class="tool">React Compiler</span><span class="res">知らせずに最適化を外す</span></li>
+  <li v-click="4" class="is-silent"><span class="ok">—</span><span class="tool">React Compiler</span><span class="res">既定では、知らせずに最適化を外す</span></li>
 </ul>
 
 </div>
 
 <p class="silent__so" v-click="5"><strong>エージェントから見れば、全部緑。</strong>だから文章で注意しても、この失敗は防げない。</p>
 
+<div class="silent__fix" v-click="6">
+  <span class="silent__k">止め方</span>
+  <p><strong>Compiler 自身は気付いている。</strong><code>logger</code> で受け取るか、<code>panicThreshold: 'all_errors'</code> でビルドを落とす。既に外れている関数が多いので、入れるならラチェットで。</p>
+</div>
+
 <style>
 .silent__so { margin-top: auto; font-size: 21px !important; }
+.silent__fix { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 64px 1fr; align-items: baseline; }
+.silent__k { font-size: 13px; color: var(--accent-ink); }
+.silent__fix p { font-size: 17px !important; line-height: 1.65 !important; }
 .silent { display: grid; grid-template-columns: 1fr 400px; gap: 44px; align-items: start; margin-top: 8px; }
 .silent__code .cite { margin-top: 14px; font-size: 14px; }
 .checks { border-top: 1px solid var(--rule); }
@@ -575,8 +583,10 @@ function SendButton({ options }: Props) {
 
 <!--
 目に見えない失敗の例です。
-この関数は型も lint もテストも全部通ります。でも React Compiler は ??= を含む関数を最適化の対象から外し、外したことを何も知らせません（PR4056 で実測）。
+この関数は型も lint もテストも全部通ります。でも React Compiler は ??= を含む関数を最適化の対象から外し、既定の設定では外したことを何も知らせません（PR4056 で実測）。
 エージェントにとっては「全部緑」なので、このまま出てきます。こういうものは文章で注意しても防げません。
+（クリック）ただ、Compiler 自身は気付いています。内部では CompileError として記録していて、logger を渡せば受け取れますし、panicThreshold を all_errors にすればビルドが落ちます。??= だけを禁止する lint を書くより、Compiler の診断を拾うほうが、原因の種類を問わず止められます。
+補足（話さなくてよい）: babel-plugin-react-compiler 1.0.0 で実測（2026-12-06）。??= は category Todo、reason「Handle ??= operators in AssignmentExpression」。frontend のテスト以外の ts/tsx を Compiler に直接通すと、最適化 455 関数、外れ 119 関数（41 ファイル）。うち 89 件は Lingui の t`…${x}` のタグ付きテンプレートで、本番ビルドで Lingui の変換が先に走るなら消える可能性があり未確認なので、件数はスライドに載せない。Next.js の設定から logger や panicThreshold を渡せるかも未確認。
 -->
 
 ---

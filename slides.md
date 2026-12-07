@@ -373,19 +373,19 @@ layout: doc
 
 ::head::
 
-# エージェントはこう書く。
+# エージェントはこう書く、と仮定する。
 
 ::default::
 
 <div class="habits">
   <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>読んでいない規約は、無いのと同じ。</p></div>
   <div class="habit" v-click="2"><span class="habit__no num">02</span><p><strong>近くの例を真似る。</strong>古い書き方が1つ残っていれば、それが次の手本になる。</p></div>
-  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>通る中で一番短い書き方を選ぶ。</strong>型と lint が通れば、それで終わったと考える。</p></div>
+  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>コンパイルが通る中で一番短い書き方を選ぶ。</strong>通れば、それで終わったと考える。</p></div>
 </div>
 
 <p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
 
-<p class="cite habits__cite">pstack <code>/correct</code> の前提</p>
+<p class="cite habits__cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）冒頭の前提（設計上の仮定）の訳。各行の後半は筆者の補足。</p>
 
 <style>
 .habits { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
@@ -397,9 +397,10 @@ layout: doc
 </style>
 
 <!--
-エージェントを1人の開発者として見ると、こういう癖があります。
-開いたファイルしか見ない、近くの例を真似る、通る中で一番短い書き方を選ぶ。
-これは怠けているのではなく、そういう道具です。だから「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
+pstack の /correct は、冒頭でエージェントをこう仮定します。
+開いたファイルしか見ない、近くの例を真似る、コンパイルが通る中で一番短い書き方を選ぶ。
+実際にそうふるまうと観察した結果ではなく、設計の前提です。そう仮定して、「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
+補足（話さなくてよい）: 原文は「Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.」。各行の後半はスライドで足した説明。2行目の後半は、同じスキルの「Delete old ways and dead code an agent would copy」とは合っている。
 -->
 
 ---
@@ -426,7 +427,7 @@ clicks: 5
 </style>
 
 <!--
-ここで、今日使う pstack のスキルを2つ紹介します。1つ目は /correct です。前の1枚の癖を前提に、注意されたミスをリポジトリの側で止める手順です。
+ここで、今日使う pstack のスキルを2つ紹介します。1つ目は /correct です。前の1枚の仮定を前提に、注意されたミスをリポジトリの側で止める手順です。
 /correct の目的は、同じミスで何度も注意しているなら、エージェントではなくリポジトリを直して、次のエージェントがそのミスをできないようにすることです。
 （クリック）1つ目は見つける。コミット、revert、レビュー指摘、指示ファイルを読んで、ミスを種類に分けます。2回起きたら1つの種類として扱います。
 （クリック）2つ目は、一番上の段で直す。設計、型、lint、テスト、文書の順です。

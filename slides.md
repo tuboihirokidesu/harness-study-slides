@@ -494,7 +494,7 @@ layout: doc
     <div class="fstat">
       <p class="fstat__label">エージェントが読む文章</p>
       <p class="fstat__fig"><span class="from num">2.98</span><span class="arrow">→</span><span class="to num">0.68</span><span class="unit">MB</span></p>
-      <p class="fstat__note">208 ファイル → 107 ファイル<br>AGENTS.md は 34.7&nbsp;KB → 8.4&nbsp;KB</p>
+      <p class="fstat__note">208 ファイル → 107 ファイル<br>毎セッション読み込む AGENTS.md は<br>34.7&nbsp;KB → 8.4&nbsp;KB</p>
     </div>
     <div class="fstat">
       <p class="fstat__label">独自の lint ルール</p>
@@ -549,6 +549,8 @@ layout: doc
 <!--
 別のプロジェクトで、ここまで進めた例です。エージェントが読む文章に書いていた規約のうち、機械で判定できるものを oxlint の独自ルールとテストに移し、文章は lint やテストで守れないことだけにしました。
 エージェントが読む Markdown は 2.98MB から 0.68MB に、AGENTS.md は 34.7KB から 8.4KB になりました。
+AGENTS.md は作業に関係なく毎セッション読み込まれるので、そこに書いた規約は毎回入力トークンを使います。lint は通れば0トークンで、違反したときにエラー文の分だけ返ります。文章を lint に移すと、常に払っていたコストが、違反したときだけ払うコストに変わります。
+補足（話さなくてよい）: 2.98MB の全部が毎回読まれるわけではない。skills は説明文だけが常駐し、本文は使うときに読まれる。常駐部分はプロンプトキャッシュが効くので、料金より、関係ない指示が文脈を占めて注意が薄まることのほうが効く。
 右は、ルールそのものにもテストを書いた、という話です。ここで言うルールは Markdown の文章ではなく、コードを検査するプログラムです。
 例えば「queryKey は factory の1か所で作り、画面のコードには文字列のキーを書かない」という規約は、query-key-from-factory という lint のルールになっています。文字列を書いてよいのは、キーを定義する queries/ の中とテストだけです。テストには、文字列で手書きした ["courses"] で invalidateQueries するとエラーになる例と、factory の courseQueries.all() から作ると通る例を書いています。
 [click] この形のバグは、lint にしたときに実際に見つかりました。キャッシュを捨てるつもりの invalidateQueries が手書きの ["courses"] を指していて、factory で作った本物のキーとずれていたため、どのクエリにも当たっていませんでした。エラーは出ず、型もテストも通っていました。見た目では気づけないずれでも、lint なら機械で判定できます。

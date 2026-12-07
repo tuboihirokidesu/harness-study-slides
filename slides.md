@@ -118,7 +118,7 @@ Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキスト�
 
 ---
 layout: doc
-clicks: 4
+clicks: 3
 ---
 
 ::head::
@@ -128,34 +128,54 @@ clicks: 4
 ::default::
 
 <blockquote class="r4__quote">
-  <p>事前に導く guides と、事後に観察する sensors に分け、計算で判定するものと推論で判定するものを分ける。<strong>同じ問題が何度も起きたら、両方を直す。</strong></p>
+  <p>エージェントの結果を確かめる仕組みを、<strong>計算で判定するもの</strong>と<strong>推論で判定するもの</strong>に分ける。</p>
   <p class="cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）の要約</p>
 </blockquote>
 
-<GuidesSensors />
+<div class="r4__cards">
+  <div class="r4c r4c--hard" v-click="1">
+    <p class="r4c__k">COMPUTATIONAL</p>
+    <p class="r4c__t">テスト · lint · 型</p>
+    <p class="r4c__v r4c__v--good">速い · 確実 · 安い</p>
+    <p class="r4c__n">結果をエージェントが読める形で返す。直し方を書いたエラーなら、その場で直る。</p>
+  </div>
+  <div class="r4c r4c--soft" v-click="2">
+    <p class="r4c__k">INFERENTIAL</p>
+    <p class="r4c__t">AI レビュー · LLM ジャッジ</p>
+    <p class="r4c__v r4c__v--warn">遅い · 高い · 揺れる</p>
+    <p class="r4c__n">同じ入力でも、答えが変わることがある。</p>
+  </div>
+</div>
 
-<div class="r4__foot" v-click="4">
-  <span class="r4__k">人の仕事</span>
+<div class="r4__foot" v-click="3">
+  <span class="r4__k">順番</span>
   <p><strong>速くて確実な computational を先に使い、</strong>揺れる inferential は最後に残す。</p>
 </div>
 
 <style>
-.r4__foot { margin-top: 8px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
-.r4__k { font-size: 13px; color: var(--accent-ink); }
-.r4__foot p { font-size: 18px !important; }
-.r4__quote { margin: -6px 0 6px; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
+.r4__quote { margin: -6px 0 28px; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
 .r4__quote p:first-child { font-size: 22px !important; line-height: 1.6 !important; }
 .r4__quote .cite { margin-top: 6px; }
-.gs { height: 320px !important; }
-.r4__foot { margin-top: auto !important; }
+.r4__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.r4c { padding: 22px 26px 24px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
+.r4c--hard { background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px color-mix(in srgb, var(--ok) 40%, transparent); }
+.r4c--soft { background: var(--paper); box-shadow: inset 0 0 0 1px var(--faint); }
+.r4c__k { font-family: var(--font-mono); font-size: 12px !important; letter-spacing: 0.1em; color: var(--muted); }
+.r4c__t { font-size: 24px !important; color: var(--ink); }
+.r4c__v { font-size: 17px !important; }
+.r4c__v--good { color: var(--ok); }
+.r4c__v--warn { color: var(--accent-ink); }
+.r4c__n { margin-top: 6px !important; font-size: 15px !important; line-height: 1.6 !important; color: var(--muted); }
+.r4__foot { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
+.r4__k { font-size: 13px; color: var(--accent-ink); }
+.r4__foot p { font-size: 18px !important; }
 </style>
 
 <!--
-Birgitta Böckeler の整理を見ます。上の1文が要点で、これが今日の優先順位の根拠です。
-（クリック）事前にエージェントを導くのが guides。AGENTS.md や skills、型の設計です。
-（クリック）事後に結果を観察するのが sensors。テスト、lint、型のような computational なものは、速くて、結果が確実です。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
-（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、針が揺れるように結果が揺れます。
-（クリック）人の仕事は、同じ問題が2回起きたら guides か sensors を直すこと。速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
+Birgitta Böckeler の整理から、確かめ方の違いだけを見ます。これが今日の優先順位の根拠です。
+（クリック）テスト、lint、型のような computational なものは、速くて、結果が確実で、安い。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
+（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ入力でも結果が揺れます。
+（クリック）だから、速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
 -->
 
 ---

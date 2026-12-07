@@ -731,7 +731,7 @@ layout: doc
   </div>
 </div>
 
-<p class="cite zi-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。正解の作り方は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から取り、動画では未確認。実行記録の宛先の検索・本文の作成は説明のための例。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
+<p class="cite zi-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。正解の作り方は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から。実行記録の宛先の検索・本文の作成は説明のための例。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
 
 <style>
 .zi-eb { margin-bottom: 8px !important; color: var(--accent-ink); }
@@ -786,7 +786,7 @@ clicks: 3
   <div class="bar is-hot"><span class="bar__k">新しい方式<small>yes/no 7問＋1択</small></span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
 </div>
 
-<p class="cite zi-cite">条件: 数値は ZoomInfo の自己申告。7問の中身と、誤って差し戻した件数は非公開。入力と閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から取り、動画では未確認。</p>
+<p class="cite zi-cite">条件: 数値は ZoomInfo の自己申告。7問の中身と、誤って差し戻した件数は非公開。入力と閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から。</p>
 
 <style>
 .zi-eb { margin-bottom: 8px !important; color: var(--accent-ink); }

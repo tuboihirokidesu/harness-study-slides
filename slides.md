@@ -314,7 +314,7 @@ clicks: 2
 <!--
 強制の仕組みを入れると安心しますが、注意が2つあります。
 Frank Coyle の講演は、内側は確率的な推論に任せて、外側を論理的な制約で囲む、という話でした。hooks はその差し込み口です。
-（クリック）1つ目。Claude Code の hooks は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない。止めたいなら onFailure を block にします。ここは後半でもう一度出てきます。なお、この素通りの話は Coyle の講演ではなく、公式リファレンスの記述です。
+（クリック）1つ目。Claude Code の hooks は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない。止めたいなら onFailure を block にします。なお、この素通りの話は Coyle の講演ではなく、公式リファレンスの記述です。
 （クリック）2つ目は逆方向です。Yegge は、叱ってルールを足し続けたら、エージェントが自分にルールを張り巡らせて何もしなくなった、と話しています。本人は overfencing と呼んでいます。1つの逸話なので一般化はできませんが、ルールを足すより lint にして文を減らす、という方向の根拠にはなります。
 もう1つ、入れた仕組みも入れっぱなしにしません。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。
 
@@ -520,7 +520,7 @@ layout: doc
 
 <LoopTimeline />
 
-<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ lint をかける。</strong>エージェントが同じ作業の文脈にいるうちに、結果を返す。</p>
+<p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ lint をかける。</strong>hook は落ちると素通りするので、速く返す役にとどめ、止める役は pre-push と CI に残す。</p>
 
 <style>
 .loop__so { margin-top: auto; font-size: 19px !important; max-width: 860px; }
@@ -530,59 +530,7 @@ layout: doc
 lint を入れても、結果が返ってくるのが遅いと効き目が落ちます。
 エージェントが同じ作業の文脈にいるうちに結果を返すのが、一番安く済みます。編集の直後なら数秒、コミットや push の時の git hook なら数分、CI なら十数分、レビューなら数日です。
 PostToolUse の hook で、編集したファイルにだけ lint をかけると、エージェントはその場で直します。
--->
-
----
-layout: doc
-tone: dark
----
-
-::head::
-
-# hook は、落ちると素通りする。
-
-::default::
-
-<div class="pass">
-  <p class="pass__lead"><strong>hook 自体が落ちたり、タイムアウトしたりすると、素通りになる。</strong>仕組みはあるのに、効いていない。</p>
-
-  <div class="gates">
-    <div class="gate is-broken" v-click="1">
-      <span class="gate__k">01</span><span class="gate__name">hook</span><span class="gate__state">落ちると素通り</span>
-    </div>
-    <div class="gate" v-click="2">
-      <span class="gate__k">02</span><span class="gate__name">pre-push</span><span class="gate__state">push の前に止める</span>
-    </div>
-    <div class="gate is-last" v-click="3">
-      <span class="gate__k">03</span><span class="gate__name">CI</span><span class="gate__state">最後の防衛線</span>
-    </div>
-  </div>
-
-  <p class="pass__so" v-click="4">hook は「速く返す」ための仕組み。<strong>止める役は pre-push と CI に残す。</strong></p>
-</div>
-
-<p class="cite">Claude Code Hooks reference（<a href="https://code.claude.com/docs/en/hooks">Block the action when a hook fails</a>）。止めたいなら <code>"onFailure": "block"</code>。</p>
-
-<style>
-.pass { flex: 1; display: flex; flex-direction: column; }
-.pass__lead { font-size: 22px !important; max-width: 820px; }
-.gates { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.gate { position: relative; padding: 22px 22px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-float); display: flex; flex-direction: column; gap: 10px; }
-.gate__k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.gate__name { font-family: var(--font-mono); font-size: 22px; color: var(--ink); }
-.gate__state { font-size: 15px; color: var(--muted); }
-.gate.is-broken { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--wash) 9px 10px); }
-.gate.is-broken .gate__name { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); }
-.gate.is-broken .gate__state { color: var(--accent-ink); }
-.gate.is-last { box-shadow: var(--shadow-float), inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
-.pass__so { margin-top: 30px; font-size: 20px !important; }
-.pass + .cite { margin-top: 18px; }
-</style>
-
-<!--
-冒頭の調査で触れた注意点です。hook 自体が落ちたりタイムアウトしたりすると、既定ではエラーにならずに素通りになります（Claude Code の公式リファレンス）。止めたい hook には onFailure: block を付けます。
-仕組みがあるのに効いていない。しかも、落ちたことは知らされません。
-なので hook は「速く返す」役で、「止める」役は pre-push と CI に残します。
+ただ、冒頭で触れたとおり、hook は落ちたりタイムアウトしたりすると既定では素通りします。なので hook は「速く返す」役にとどめ、「止める」役は pre-push と CI に残します。止めたい hook には onFailure: block を付けます。
 -->
 
 ---

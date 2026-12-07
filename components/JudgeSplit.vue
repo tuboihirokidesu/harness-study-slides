@@ -42,7 +42,7 @@ const questions = [
         </ul>
 
         <div class="js__pick" :class="{ on: step >= 2 }">
-          <p class="js__pick-k">最後に1択（進む・やり直す・止める）を選ばせ、「進む」の確率で振り分ける。5%以下は止める</p>
+          <p class="js__pick-k">最後に「進めてよいか」を、自信の度合い（%）つきで答える。<span class="js__pick-note">7問の yes の数ではない</span></p>
           <div class="js__meter">
             <span class="zone zone--stop">止める</span>
             <span class="zone zone--llm">LLM ジャッジに回す</span>
@@ -50,7 +50,7 @@ const questions = [
             <span class="js__marker" />
           </div>
           <div class="js__ticks"><span style="left: 0">0%</span><span style="left: 5%">5%</span><span style="left: 30%">30%</span><span style="left: 100%">100%</span></div>
-          <p class="js__result">この例は「進む」の確率が3%（例）なので、止める。</p>
+          <p class="js__result">この例は3%なので止める。80%なら進め、15%なら LLM ジャッジに回す（数字は例）。</p>
         </div>
       </div>
     </div>
@@ -269,6 +269,12 @@ li.bad .js__a {
 
 .js__pick.on .js__marker {
   left: 3%;
+}
+
+.js__pick-note {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .js__result {

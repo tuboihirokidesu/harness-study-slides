@@ -365,79 +365,6 @@ layout: doc
 
 ::head::
 
-# LLM ジャッジの正解率は、65% だった。
-
-::default::
-
-<div class="r8">
-  <div class="r8__big">
-    <p class="eyebrow">ZoomInfo · 自社エージェントの本番500ステップ</p>
-    <p class="r8__fig"><CountUp :to="65" /><span class="pct">%</span></p>
-    <p class="r8__cap">ステップごとに「進む・差し戻す」を決めるジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
-    <p class="r8__how">正解の作り方: 大きなモデルで全件を採点し、人が1件ずつ確かめ、食い違いは人の判断を採った。</p>
-    <p class="r8__sub"><span class="num">118</span>件　差し戻すべきなのに承認。承認の4分の1超</p>
-  </div>
-  <div class="r8__right">
-    <div class="story">
-      <p class="eyebrow">一番多い誤り</p>
-      <div class="story__row"><span class="story__k">story</span><p>「メッセージを送りました」</p></div>
-      <div class="story__row is-missing"><span class="story__k">receipts</span><p>送るツールの呼び出しが無い</p></div>
-      <p class="story__so">ジャッジは、ツールの結果より story を信じた。</p>
-    </div>
-    <div class="bars" v-click="1">
-      <p class="eyebrow">対策後（シャドーモード）· ツールが明らかに失敗した 728 ステップを何件止めたか</p>
-      <div class="bar"><span class="bar__k">LLM ジャッジ</span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
-      <div class="bar is-hot"><span class="bar__k">yes/no 7問＋1択</span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
-      <p class="bars__note">「良いか？」の1問をやめ、小さな判定モデルに yes/no 7問と accept / redo / stop の1択を1回で聞く。入力は指示・入力・<strong>ツールの実行記録</strong>・エージェントの報告の4つ。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回す。</p>
-    </div>
-  </div>
-</div>
-
-<p class="cite r8-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。7問の中身と、誤って差し戻した件数は非公開。正解の作り方・入力・振り分けの閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から取り、動画では未確認。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
-
-<style>
-.r8 { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
-.r8__fig { display: flex; align-items: baseline; margin-top: 10px !important; }
-.r8__fig .num { font-size: 120px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
-.r8__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
-.r8__cap { margin-top: 18px !important; font-size: 17px !important; line-height: 1.65 !important; }
-.r8__how { margin-top: 12px !important; font-size: 14px !important; line-height: 1.6 !important; color: var(--muted); }
-.r8__sub { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px !important; color: var(--muted); }
-.r8__sub .num { font-size: 26px; color: var(--accent-ink); }
-.r8__right { display: flex; flex-direction: column; gap: 16px; }
-.story { padding: 18px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
-.story__row { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 6px 0; }
-.story__k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.story__row p { font-size: 17px !important; color: var(--ink); }
-.story__row.is-missing p { color: var(--accent-ink); }
-.story__so { margin-top: 6px !important; font-size: 15px !important; color: var(--muted); }
-.bar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; margin-top: 10px; }
-.bar__k { font-size: 14px; color: var(--soft); }
-.bar__track { height: 14px; border-radius: 7px; background: var(--wash); overflow: hidden; }
-.bar__fill { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--faint); transition: width 1.2s var(--ease) .2s; }
-.bar.is-hot .bar__fill { background: var(--accent); }
-.slidev-vclick-target:not(.slidev-vclick-hidden) .bar__fill { width: var(--w); }
-.bar__v { font-size: 20px; color: var(--ink); text-align: right; }
-.bars__note { margin-top: 12px !important; font-size: 14px !important; line-height: 1.65 !important; color: var(--muted); }
-.r8-cite { margin-top: auto; }
-</style>
-
-<!--
-ZoomInfo の事例です。営業向けの自社エージェント（Agent Teams）で、エージェントが各ステップを終えるたびに、別の LLM が「進む・差し戻す」を判定していました。
-本番の500ステップで正解を作りました。大きなモデルで全件を採点し、人が1件ずつ確かめて、食い違ったら人の判断を正解にしています。これと比べると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
-典型例は、エージェントが「送りました」と報告しているのに、送るツールの呼び出しがそもそも存在しないケースです。ジャッジは、ツールの結果より、エージェントの文章を信じました。
-（クリック）そこで「良いか？」の1問をやめて、小さな判定モデルに yes/no 7問と「進む・やり直す・止める」の1択を1回で聞くようにしました。入力にはツールの実行記録を必ず入れます。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回します。閾値はさっきの500件の正解から決めています。本番に影響させずに並走させたシャドーモードで、ツールが明らかに失敗した728ステップのうち、LLM は294、新しい方式は623を止めました。
-この数字は ZoomInfo 自身の報告で、同じチームが作った参照ラベルに対する値です。別の会社の別の仕事で同じになるとは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけない、ということと、LLM に聞く前にツールの結果という事実で判定できる部分がある、ということです。
-
-補足（話さなくてよい）: 正解の作り方・4つの入力・30%/5% の閾値・Agent Teams は第三者の要約（BigGo）から取ったもので、動画では未確認。要約には「LLM が誤って承認した82件のうち74件を止めた」もあるが、118件との関係が説明されていないので載せない。動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
--->
-
----
-layout: doc
----
-
-::head::
-
 # 調査から出てきた原則。
 
 ::default::
@@ -446,7 +373,7 @@ layout: doc
   <li v-click="1"><span class="pr__no num">01</span><p><strong>機械で判定できるものは、コードにする。</strong></p><span class="pr__src">Böckeler · OpenAI · poteto · Dex Horthy</span></li>
   <li v-click="2"><span class="pr__no num">02</span><p><strong>エラーには、直し方を書く。</strong></p><span class="pr__src">Böckeler · OpenAI</span></li>
   <li v-click="3"><span class="pr__no num">03</span><p><strong>文書は、地図と判断だけにする。</strong></p><span class="pr__src">OpenAI の約100行の目次 · Kent C. Dodds</span></li>
-  <li v-click="4"><span class="pr__no num">04</span><p><strong>LLM に判定させるのは、最後に残ったもの。</strong>測るまでは信じない。</p><span class="pr__src">Böckeler · ZoomInfo</span></li>
+  <li v-click="4"><span class="pr__no num">04</span><p><strong>LLM に判定させるのは、最後に残ったもの。</strong>測るまでは信じない。</p><span class="pr__src">Böckeler · ZoomInfo（後半）</span></li>
   <li v-click="5"><span class="pr__no num">05</span><p><strong>効いたかどうかを測る。</strong>ミスのたびに仕組みを足し、再発と revert 率で確かめる。</p><span class="pr__src">Hashimoto · Addy Osmani</span></li>
 </ol>
 
@@ -1301,52 +1228,72 @@ layout: doc
 
 ::head::
 
-# LLM の判定を最後に回す理由。
+# LLM ジャッジの正解率は、65% だった。
 
 ::default::
 
-<div class="vs">
-  <div class="side side--judge">
-    <p class="eyebrow">LLM ジャッジ</p>
-    <p class="side__fig"><CountUp :to="65" /><span class="pct">%</span></p>
-    <p class="side__cap">正解率</p>
-    <p class="side__why">エージェントの「できました」をツールの結果より信じてしまった。</p>
+<div class="r8">
+  <div class="r8__big">
+    <p class="eyebrow">ZoomInfo · 自社エージェントの本番500ステップ</p>
+    <p class="r8__fig"><CountUp :to="65" /><span class="pct">%</span></p>
+    <p class="r8__cap">ステップごとに「進む・差し戻す」を決めるジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
+    <p class="r8__how">正解の作り方: 大きなモデルで全件を採点し、人が1件ずつ確かめ、食い違いは人の判断を採った。</p>
+    <p class="r8__sub"><span class="num">118</span>件　差し戻すべきなのに承認。承認の4分の1超</p>
   </div>
-  <div class="vs__mid">→</div>
-  <div class="side side--checks">
-    <p class="eyebrow">置き換えた先</p>
-    <div class="side__grid" aria-hidden="true">
-      <span v-for="i in 7" :key="i" class="cell" :style="{ '--i': i }"><b>Q{{ i }}</b><i>y / n</i></span>
+  <div class="r8__right">
+    <div class="story">
+      <p class="eyebrow">一番多い誤り</p>
+      <div class="story__row"><span class="story__k">story</span><p>「メッセージを送りました」</p></div>
+      <div class="story__row is-missing"><span class="story__k">receipts</span><p>送るツールの呼び出しが無い</p></div>
+      <p class="story__so">ジャッジは、ツールの結果より story を信じた。</p>
     </div>
-    <p class="side__cap">yes / no 7問 ＋ accept / redo / stop の1択</p>
-    <p class="side__why">ツールの結果から答える。さっきの不変条件と同じ形。</p>
+    <div class="bars" v-click="1">
+      <p class="eyebrow">対策後（シャドーモード）· ツールが明らかに失敗した 728 ステップを何件止めたか</p>
+      <div class="bar"><span class="bar__k">LLM ジャッジ</span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
+      <div class="bar is-hot"><span class="bar__k">yes/no 7問＋1択</span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
+      <p class="bars__note">「良いか？」の1問をやめ、小さな判定モデルに yes/no 7問と accept / redo / stop の1択を1回で聞く。入力は指示・入力・<strong>ツールの実行記録</strong>・エージェントの報告の4つ。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回す。</p>
+    </div>
   </div>
 </div>
 
-<p class="cite vs-cite">ZoomInfo の事例（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）。数値は自己申告。条件は冒頭の「LLM ジャッジの正解率は、65% だった。」</p>
+<p class="cite r8-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。7問の中身と、誤って差し戻した件数は非公開。正解の作り方・入力・振り分けの閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から取り、動画では未確認。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
 
 <style>
-.vs { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 12px; align-items: stretch; }
-.side { padding: 28px; border-radius: var(--radius); display: flex; flex-direction: column; }
-.side--judge { box-shadow: inset 0 0 0 1px var(--rule); }
-.side--checks { background: var(--surface); box-shadow: var(--shadow-float); }
-.side__fig { display: flex; align-items: baseline; margin-top: 18px !important; }
-.side__fig .num { font-size: 112px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
-.side__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
-.side__cap { margin-top: 16px !important; font-size: 20px !important; color: var(--ink); }
-.side__why { margin-top: auto !important; padding-top: 20px; font-size: 16px !important; line-height: 1.65 !important; color: var(--muted); }
-.vs__mid { display: grid; place-items: center; color: var(--faint); font-size: 24px; }
-.side__grid { margin-top: 20px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
-.cell { height: 150px; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 14px 0 12px; font-family: var(--font-mono); background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); animation: cell-in .6s var(--ease) both; animation-delay: calc(.2s + var(--i) * .07s); }
-.cell b { font-weight: 400; font-size: 15px; color: var(--ink); }
-.cell i { font-style: normal; font-size: 11px; color: var(--muted); }
-.vs-cite { margin-top: auto; }
-@keyframes cell-in { from { opacity: 0; transform: translateY(10px); } }
+.r8 { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
+.r8__fig { display: flex; align-items: baseline; margin-top: 10px !important; }
+.r8__fig .num { font-size: 120px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
+.r8__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
+.r8__cap { margin-top: 18px !important; font-size: 17px !important; line-height: 1.65 !important; }
+.r8__how { margin-top: 12px !important; font-size: 14px !important; line-height: 1.6 !important; color: var(--muted); }
+.r8__sub { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px !important; color: var(--muted); }
+.r8__sub .num { font-size: 26px; color: var(--accent-ink); }
+.r8__right { display: flex; flex-direction: column; gap: 16px; }
+.story { padding: 18px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
+.story__row { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 6px 0; }
+.story__k { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.story__row p { font-size: 17px !important; color: var(--ink); }
+.story__row.is-missing p { color: var(--accent-ink); }
+.story__so { margin-top: 6px !important; font-size: 15px !important; color: var(--muted); }
+.bar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; margin-top: 10px; }
+.bar__k { font-size: 14px; color: var(--soft); }
+.bar__track { height: 14px; border-radius: 7px; background: var(--wash); overflow: hidden; }
+.bar__fill { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--faint); transition: width 1.2s var(--ease) .2s; }
+.bar.is-hot .bar__fill { background: var(--accent); }
+.slidev-vclick-target:not(.slidev-vclick-hidden) .bar__fill { width: var(--w); }
+.bar__v { font-size: 20px; color: var(--ink); text-align: right; }
+.bars__note { margin-top: 12px !important; font-size: 14px !important; line-height: 1.65 !important; color: var(--muted); }
+.r8-cite { margin-top: auto; }
 </style>
 
 <!--
-冒頭で見た65%を、もう一度。LLM ジャッジは、エージェントの「できました」をツールの結果より信じてしまいました。
+さっきの不変条件と同じ考え方で、LLM ジャッジを置き換えた例があります。ZoomInfo の事例です。営業向けの自社エージェント（Agent Teams）で、エージェントが各ステップを終えるたびに、別の LLM が「進む・差し戻す」を判定していました。
+本番の500ステップで正解を作りました。大きなモデルで全件を採点し、人が1件ずつ確かめて、食い違ったら人の判断を正解にしています。これと比べると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
+典型例は、エージェントが「送りました」と報告しているのに、送るツールの呼び出しがそもそも存在しないケースです。ジャッジは、ツールの結果より、エージェントの文章を信じました。
+（クリック）そこで「良いか？」の1問をやめて、小さな判定モデルに yes/no 7問と「進む・やり直す・止める」の1択を1回で聞くようにしました。入力にはツールの実行記録を必ず入れます。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回します。閾値はさっきの500件の正解から決めています。本番に影響させずに並走させたシャドーモードで、ツールが明らかに失敗した728ステップのうち、LLM は294、新しい方式は623を止めました。
+この数字は ZoomInfo 自身の報告で、同じチームが作った参照ラベルに対する値です。別の会社の別の仕事で同じになるとは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけない、ということと、LLM に聞く前にツールの結果という事実で判定できる部分がある、ということです。
 さっきの不変条件は、ZoomInfo が置き換えた「ツールの結果から答える yes/no」と同じ形で、この65%を避けるためのものです。
+
+補足（話さなくてよい）: 正解の作り方・4つの入力・30%/5% の閾値・Agent Teams は第三者の要約（BigGo）から取ったもので、動画では未確認。要約には「LLM が誤って承認した82件のうち74件を止めた」もあるが、118件との関係が説明されていないので載せない。動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
 -->
 
 ---

@@ -291,38 +291,6 @@ Kent は、AGENTS.md は地図だけにして、判断が要るものは PR テ�
 
 ---
 layout: doc
-clicks: 2
----
-
-::head::
-
-# 仕組みも壊れる。やりすぎても壊れる。
-
-::default::
-
-<p class="r7__lead">Frank Coyle: 内側は確率的な推論に任せ、<strong>外側を論理的な制約で囲む。</strong>hooks は、ツール実行の前後に制約を差し込む口。</p>
-
-<FailModes />
-
-<p class="cite r7-cite">Claude Code「<a href="https://code.claude.com/docs/en/hooks">Hooks reference: Block the action when a hook fails</a>」（2026-12-04 確認。<code>onFailure</code> は v2.1.295 以降、mcp_tool は v2.1.328 以降）· Frank Coyle「<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Ontologies as Guardrails for Agents</a>」· Steve Yegge「<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Software Factories: Escape from Trash Mountain</a>」</p>
-
-<style>
-.r7__lead { font-size: 19px !important; margin-bottom: 20px !important; }
-.r7-cite { margin-top: auto; }
-</style>
-
-<!--
-強制の仕組みを入れると安心しますが、注意が2つあります。
-Frank Coyle の講演は、内側は確率的な推論に任せて、外側を論理的な制約で囲む、という話でした。hooks はその差し込み口です。
-（クリック）1つ目。Claude Code の hooks は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない。止めたいなら onFailure を block にします。なお、この素通りの話は Coyle の講演ではなく、公式リファレンスの記述です。
-（クリック）2つ目は逆方向です。Yegge は、叱ってルールを足し続けたら、エージェントが自分にルールを張り巡らせて何もしなくなった、と話しています。本人は overfencing と呼んでいます。1つの逸話なので一般化はできませんが、ルールを足すより lint にして文を減らす、という方向の根拠にはなります。
-もう1つ、入れた仕組みも入れっぱなしにしません。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。
-
-補足（話さなくてよい）: 隅田 敦「コーディングエージェントのハーネスは自作せよ（このように）」（Finatext Tech Blog、2026-12-04、https://zenn.dev/finatext/articles/5f8e8dc8a4bc41）。確かめ方の具体的な手順は記事に無い。
--->
-
----
-layout: doc
 ---
 
 ::head::
@@ -342,12 +310,11 @@ layout: doc
 <div class="brake" v-click="6">
   <span class="brake__k">ブレーキ</span>
   <div>
-    <p>仕組みは壊れる（hook の素通り）。足しすぎても止まる（Yegge の逸話）。</p>
     <p>効かなくなった仕組みは削る。モデルが強くなるほど、ハーネスは小さくする。</p>
   </div>
 </div>
 
-<p class="cite pr-cite">5つは調査から筆者がまとめた要約で、各出典の言い回しそのままではない。</p>
+<p class="cite pr-cite">5つは調査から筆者がまとめた要約で、各出典の言い回しそのままではない。ブレーキは隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
 
 <style>
 .pr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
@@ -364,7 +331,8 @@ layout: doc
 <!--
 調査して見えた共通点を5つにまとめます。
 機械で判定できるものはコードにする。エラーには直し方を書く。文書は地図と判断だけにする。LLM に判定させるのは最後に残ったもの。そして、効いたかどうかを測る。
-ブレーキとして、仕組みも壊れるし、足しすぎても止まる、という注意を付けます。もう1つ、入れた仕組みも入れっぱなしにせず、効かなくなったものは削ります。モデルが強くなるほど、ハーネスは小さくしていきます。
+ブレーキとして、入れた仕組みも入れっぱなしにしません。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
+補足（話さなくてよい）: 確かめ方の具体的な手順は記事に無い。
 -->
 
 ---
@@ -523,15 +491,18 @@ layout: doc
 
 <p class="loop__so"><strong>PostToolUse の hook で、編集したファイルにだけ lint をかける。</strong>hook は落ちると素通りするので、速く返す役にとどめ、止める役は pre-push と CI に残す。</p>
 
+<p class="cite loop__cite">Claude Code「<a href="https://code.claude.com/docs/en/hooks">Hooks reference: Block the action when a hook fails</a>」（2026-12-04 確認。<code>onFailure</code> は v2.1.295 以降）</p>
+
 <style>
 .loop__so { margin-top: auto; font-size: 19px !important; max-width: 860px; }
+.loop__cite { margin-top: 14px !important; }
 </style>
 
 <!--
 lint を入れても、結果が返ってくるのが遅いと効き目が落ちます。
 エージェントが同じ作業の文脈にいるうちに結果を返すのが、一番安く済みます。編集の直後なら数秒、コミットや push の時の git hook なら数分、CI なら十数分、レビューなら数日です。
 PostToolUse の hook で、編集したファイルにだけ lint をかけると、エージェントはその場で直します。
-ただ、冒頭で触れたとおり、hook は落ちたりタイムアウトしたりすると既定では素通りします。なので hook は「速く返す」役にとどめ、「止める」役は pre-push と CI に残します。止めたい hook には onFailure: block を付けます。
+ただ、Claude Code の hook は、スクリプトが落ちたりタイムアウトしたりすると、既定では操作を通します。仕組みがあるのに効いていない、ということが起きます。なので hook は「速く返す」役にとどめ、「止める」役は pre-push と CI に残します。止めたい hook には onFailure: block を付けます。
 -->
 
 ---
@@ -922,9 +893,7 @@ layout: doc
 <div class="refs">
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code></p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Frank Coyle: 外側を論理的な制約で囲む。hooks はその差し込み口（<a href="https://www.youtube.com/watch?v=438fSpJ-FjE">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から、yes/no 7問＋1択の判定へ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Steve Yegge: 叱りすぎたらエージェントが動かなくなった逸話（<a href="https://www.youtube.com/watch?v=SRhXgeNluIk">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
 </div>

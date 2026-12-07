@@ -9,18 +9,15 @@ const stages = [
   {
     verb: '見つける',
     body: 'コミットや revert、レビュー指摘を読み、ミスを種類に分ける。2回起きたら1つの種類。',
-    next: '候補はもう溜まっている',
   },
   {
     verb: '上の段で直す',
     body: '設計 → 型 → lint → テスト → 文書。上で直せないときだけ下へ。文書は判断が要るものだけ。',
-    next: '上の段から試す',
   },
   {
     verb: '落ちると確かめる',
     body: '新しいチェックが、過去に実際に起きたミスで落ちるか。ローカルと CI で同じコマンドを使う。',
     extra: '例外はその行に、理由・期限・人の承認を付ける。',
-    next: '別のプロジェクトでは',
     hot: true,
   },
   {
@@ -28,7 +25,6 @@ const stages = [
     body: '規約ごとに、何が強制しているかを書く。強制が無いまま再発したら、その場で上の段で直す。',
     extra: '起きなくなった規約は消す。',
     extraHot: true,
-    next: '何から始めるか',
   },
 ]
 </script>
@@ -46,7 +42,6 @@ const stages = [
         <p class="cl__verb">{{ s.verb }}</p>
         <p class="cl__body">{{ s.body }}</p>
         <p v-if="s.extra" class="cl__extra" :class="{ 'cl__extra--hot': s.extraHot }">{{ s.extra }}</p>
-        <p class="cl__next">このあと「{{ s.next }}」</p>
         <svg v-if="i < stages.length - 1" viewBox="0 0 24 24" class="cl__chev" :class="{ on: step >= i + 2 }" aria-hidden="true">
           <path d="M9 5 L16 12 L9 19" />
         </svg>
@@ -77,7 +72,7 @@ const stages = [
   flex-direction: column;
   gap: 10px;
   padding: 20px 20px 18px;
-  min-height: 300px;
+  min-height: 250px;
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule);
@@ -129,14 +124,6 @@ const stages = [
   color: var(--accent-ink);
 }
 
-.cl__next {
-  margin-top: auto !important;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 12px !important;
-  line-height: 1.5 !important;
-  color: var(--muted);
-}
 
 .cl__chev {
   position: absolute;

@@ -130,14 +130,13 @@ layout: doc
   <thead><tr><th>出典</th><th>何を言ったか</th><th>今日の話</th></tr></thead>
   <tbody>
     <tr><td>OpenAI<span class="who">Lopopolo</span></td><td>人の仕事は、環境の設計・意図の指定・フィードバックのループへ移る。AGENTS.md は百科事典ではなく目次（約100行）。ルールはカスタム linter と構造テストで強制し、<strong>エラーに直し方を書く</strong></td><td>強制、文書は地図</td></tr>
-    <tr><td>Anthropic<span class="who">Young</span></td><td>長時間のエージェントは、進捗ファイルと git の履歴で引き継ぐ。機能一覧を failing で始め、「できた」の早すぎる宣言を防ぐ</td><td>記録</td></tr>
     <tr><td>Mitchell Hashimoto</td><td>エージェントがミスをするたびに、<strong>二度と起きない仕組みを作る</strong>。AGENTS.md への追記と、実際に動くツールの2つの形</td><td>点検と改善</td></tr>
     <tr class="is-key"><td>Birgitta Böckeler</td><td>事前に導く guides と、事後に観察する sensors。<strong>計算で判定する sensors と、推論で判定する sensors を分ける</strong></td><td>優先順位の根拠</td></tr>
     <tr><td>12-Factor Agents<span class="who">HumanLayer</span></td><td>本番の LLM アプリのための12の原則。「ツールは構造化された出力」「制御フローは自分で持つ」</td><td>製品側の設計</td></tr>
   </tbody>
 </table>
 
-<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic</a>（2025-11）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p>
+<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p>
 
 <style>
 .prior { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -1481,7 +1480,7 @@ layout: doc
 ::default::
 
 <div class="srcs">
-  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic: Effective harnesses for long-running agents</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p></div>
   <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
   <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
   <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>

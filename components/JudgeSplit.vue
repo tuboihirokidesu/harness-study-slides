@@ -42,10 +42,10 @@ const questions = [
         </ul>
 
         <div class="js__pick" :class="{ on: step >= 2 }">
-          <p class="js__pick-k">最後に1択（進む・やり直す・止める）。「進む」の確率が5%以下なら止め、30%以上なら進め、その間だけ LLM に回す</p>
+          <p class="js__pick-k">最後に1択（進む・やり直す・止める）を選ばせ、「進む」の確率で振り分ける。5%以下は止める</p>
           <div class="js__meter">
             <span class="zone zone--stop">止める</span>
-            <span class="zone zone--llm">LLM に回す</span>
+            <span class="zone zone--llm">LLM ジャッジに回す</span>
             <span class="zone zone--go">進む</span>
             <span class="js__marker" />
           </div>

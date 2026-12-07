@@ -118,49 +118,6 @@ Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキスト�
 
 ---
 layout: doc
----
-
-::head::
-
-# どれも、文で頼まず仕組みにする方向。
-
-::default::
-
-<table class="prior">
-  <thead><tr><th>出典</th><th>何を言ったか</th><th>今日の話</th></tr></thead>
-  <tbody>
-    <tr><td>OpenAI<span class="who">Lopopolo</span></td><td>人の仕事は、環境の設計・意図の指定・フィードバックのループへ移る。AGENTS.md は百科事典ではなく目次（約100行）。ルールはカスタム linter と構造テストで強制し、<strong>エラーに直し方を書く</strong></td><td>強制、文書は地図</td></tr>
-    <tr><td>Mitchell Hashimoto</td><td>エージェントがミスをするたびに、<strong>二度と起きない仕組みを作る</strong>。AGENTS.md への追記と、実際に動くツールの2つの形</td><td>点検と改善</td></tr>
-    <tr class="is-key"><td>Birgitta Böckeler</td><td>事前に導く guides と、事後に観察する sensors。<strong>計算で判定する sensors と、推論で判定する sensors を分ける</strong></td><td>優先順位の根拠</td></tr>
-    <tr><td>12-Factor Agents<span class="who">HumanLayer</span></td><td>本番の LLM アプリのための12の原則。「ツールは構造化された出力」「制御フローは自分で持つ」</td><td>製品側の設計</td></tr>
-  </tbody>
-</table>
-
-<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p>
-
-<style>
-.prior { width: 100%; border-collapse: collapse; font-size: 15px; }
-.prior th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
-.prior td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; line-height: 1.6; }
-.prior td:first-child { width: 19%; color: var(--ink); font-size: 16px; }
-.prior td:last-child { width: 15%; color: var(--muted); font-size: 14px; padding-right: 0; }
-.prior .who { display: block; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
-.prior tr.is-key td { background: var(--accent-wash); }
-.prior tr.is-key td:first-child { box-shadow: inset 2px 0 0 var(--accent); padding-left: 12px; }
-.prior-cite { margin-top: auto; }
-</style>
-
-<!--
-同じ方向の整理は、すでにいくつもあります。どれも、エージェントに文で頼むのではなく、仕組みにする方向です。表は全部読みません。
-OpenAI は、全部をエージェントに書かせたプロジェクトで、ルールを linter と構造テストで強制し、エラーメッセージに直し方を入れました。
-Hashimoto は、ミスのたびに仕組みを足す、これを harness engineering と呼んでいます。
-色を付けた Böckeler は、機械で判定できるものと LLM に判定させるものを区別しました。これが今日の優先順位の根拠です。次の1枚で詳しく見ます。
-
-補足（話さなくてよい）: OpenAI の記事の数字（約100万行、約1,500 PR、3人から7人）は OpenAI 自身の報告。12-Factor は本題から少し外れるので、製品側のところで1行触れる程度でよい。
--->
-
----
-layout: doc
 clicks: 4
 ---
 
@@ -177,7 +134,7 @@ clicks: 4
   <p><strong>同じ問題が2回起きたら、guides か sensors を直す。</strong>速くて確実な computational を先に使い、揺れる inferential は最後に残す。</p>
 </div>
 
-<p class="cite r4-cite">Böckeler「Whenever an issue happens multiple times, the feedforward and feedback controls should be improved」· OpenAI「we write the error messages to inject remediation instructions into agent context」</p>
+<p class="cite r4-cite"><a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>「Whenever an issue happens multiple times, the feedforward and feedback controls should be improved」· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>「engineer a solution such that the agent never makes that mistake again」· <a href="https://openai.com/index/harness-engineering/">OpenAI</a>「we write the error messages to inject remediation instructions into agent context」</p>
 
 <style>
 .r4__foot { margin-top: 8px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
@@ -187,11 +144,13 @@ clicks: 4
 </style>
 
 <!--
-Böckeler の整理をもう少し見ます。
+Birgitta Böckeler の整理を見ます。これが今日の優先順位の根拠です。
 （クリック）事前にエージェントを導くのが guides。AGENTS.md や skills、型の設計です。
 （クリック）事後に結果を観察するのが sensors。テスト、lint、型のような computational なものは、速くて、結果が確実です。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
 （クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、針が揺れるように結果が揺れます。
 （クリック）人の仕事は、同じ問題が2回起きたら guides か sensors を直すこと。速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
+同じことを、ほかの人も言っています。Mitchell Hashimoto は、エージェントがミスをするたびに、二度とそのミスをしない仕組みを作ることを harness engineering と呼んでいます。OpenAI は、全部をエージェントに書かせたプロジェクトで、ルールを linter と構造テストで強制し、エラーメッセージに直し方を入れました。
+補足（話さなくてよい）: OpenAI の記事の数字（約100万行、約1,500 PR、3人から7人）は OpenAI 自身の報告。Hashimoto の仕組みは AGENTS.md への追記と、実際に動くツール（スクリーンショットのスクリプト、テストを絞って回すスクリプト）の2つで、lint・CI・hooks には触れていない（My AI Adoption Journey、2026-02-05、Step 5）。
 -->
 
 ---
@@ -1480,7 +1439,7 @@ layout: doc
 ::default::
 
 <div class="srcs">
-  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a></p></div>
   <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
   <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
   <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>

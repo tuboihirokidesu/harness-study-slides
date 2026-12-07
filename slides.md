@@ -295,52 +295,6 @@ layout: doc
 
 ::head::
 
-# 調査から出てきた原則。
-
-::default::
-
-<ol class="pr">
-  <li v-click="1"><span class="pr__no num">01</span><p><strong>機械で判定できるものは、コードにする。</strong></p><span class="pr__src">Böckeler · OpenAI · poteto · Dex Horthy</span></li>
-  <li v-click="2"><span class="pr__no num">02</span><p><strong>エラーには、直し方を書く。</strong></p><span class="pr__src">Böckeler · OpenAI</span></li>
-  <li v-click="3"><span class="pr__no num">03</span><p><strong>文書は、地図と判断だけにする。</strong></p><span class="pr__src">OpenAI の約100行の目次 · Kent C. Dodds</span></li>
-  <li v-click="4"><span class="pr__no num">04</span><p><strong>LLM に判定させるのは、最後に残ったもの。</strong>測るまでは信じない。</p><span class="pr__src">Böckeler · ZoomInfo（後半）</span></li>
-  <li v-click="5"><span class="pr__no num">05</span><p><strong>効いたかどうかを測る。</strong>ミスのたびに仕組みを足し、再発と revert 率で確かめる。</p><span class="pr__src">Hashimoto · Addy Osmani</span></li>
-</ol>
-
-<div class="brake" v-click="6">
-  <span class="brake__k">ブレーキ</span>
-  <div>
-    <p>効かなくなった仕組みは削る。モデルが強くなるほど、ハーネスは小さくする。</p>
-  </div>
-</div>
-
-<p class="cite pr-cite">5つは調査から筆者がまとめた要約で、各出典の言い回しそのままではない。ブレーキは隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
-
-<style>
-.pr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.pr li { display: grid; grid-template-columns: 56px 1fr 300px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--rule); }
-.pr__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.pr li p { font-size: 20px !important; }
-.pr__src { font-size: 13px; color: var(--muted); text-align: right; }
-.brake { margin-top: 24px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; }
-.brake__k { font-size: 13px; color: var(--accent-ink); }
-.brake p { font-size: 18px !important; }
-.pr-cite { margin-top: auto; }
-</style>
-
-<!--
-調査して見えた共通点を5つにまとめます。
-機械で判定できるものはコードにする。エラーには直し方を書く。文書は地図と判断だけにする。LLM に判定させるのは最後に残ったもの。そして、効いたかどうかを測る。
-ブレーキとして、入れた仕組みも入れっぱなしにしません。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
-補足（話さなくてよい）: 確かめ方の具体的な手順は記事に無い。
--->
-
----
-layout: doc
----
-
-::head::
-
 # エージェントはこう書く、と仮定する。
 
 ::default::
@@ -811,6 +765,9 @@ layout: doc
 </div>
 
 <p class="measure__so"><strong>今の件数は今しか取れない。</strong>マージの後では前の値を取り直せない。</p>
+<p class="measure__cut"><strong>測って効かなかった仕組みは削る。</strong>モデルが強くなるほど、ハーネスは小さくする。</p>
+
+<p class="cite measure__cite">「削る」は隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
 
 <style>
 .measure { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
@@ -824,6 +781,8 @@ layout: doc
 .base__v { display: flex; align-items: baseline; gap: 12px; font-size: 15px !important; line-height: 1.9 !important; }
 .base__v .num { font-size: 24px; color: var(--ink); width: 36px; text-align: right; }
 .measure__so { margin-top: auto; font-size: 20px !important; }
+.measure__cut { margin-top: 10px !important; font-size: 20px !important; }
+.measure__cite { margin-top: 14px !important; }
 </style>
 
 <!--
@@ -831,6 +790,8 @@ layout: doc
 開発側は、同じレビュー指摘の再発件数、lint 候補ごとの違反件数、revert 率。
 製品側は、ツールの実行記録のような事実で判定できる条件の違反件数を、プロンプトやモデルのバージョンごとに見ます。
 そして今の件数は今しか取れません。マージした後では前の値を取り直せないので、今控えておきます。
+測った結果、効かなかった仕組みは削ります。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
+補足（話さなくてよい）: 確かめ方の具体的な手順は記事に無い。
 -->
 
 ---
@@ -896,6 +857,7 @@ layout: doc
   <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から、yes/no 7問＋1択の判定へ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
+  <div class="ref"><span class="ref__k">article</span><p>隅田 敦: 効かなくなった仕組みは削る（<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">Zenn</a>）</p></div>
 </div>
 
 <style>
@@ -962,7 +924,7 @@ layout: doc
 ::default::
 
 <div class="srcs">
-  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">隅田 敦: コーディングエージェントのハーネスは自作せよ（このように）</a></p></div>
   <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
   <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
   <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>

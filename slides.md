@@ -57,7 +57,7 @@ layout: doc
   <HarnessRings />
 </div>
 
-<p class="cite r1-cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）· 吉本 和真「<a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">自分の代わりに動くAgentへ</a>」（Zenn、2026-11）</p>
+<p class="cite r1-cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）</p>
 
 <style>
 .r1 { flex: 1; display: grid; grid-template-columns: 1fr 440px; gap: 40px; align-items: center; margin-top: -24px; }
@@ -122,7 +122,7 @@ layout: doc
 
 ::head::
 
-# 先に同じ結論に着いた人たちがいる。
+# どれも、文で頼まず仕組みにする方向。
 
 ::default::
 
@@ -134,11 +134,10 @@ layout: doc
     <tr><td>Mitchell Hashimoto</td><td>エージェントがミスをするたびに、<strong>二度と起きない仕組みを作る</strong>。AGENTS.md への追記と、実際に動くツールの2つの形</td><td>点検と改善</td></tr>
     <tr class="is-key"><td>Birgitta Böckeler</td><td>事前に導く guides と、事後に観察する sensors。<strong>計算で判定する sensors と、推論で判定する sensors を分ける</strong></td><td>優先順位の根拠</td></tr>
     <tr><td>12-Factor Agents<span class="who">HumanLayer</span></td><td>本番の LLM アプリのための12の原則。「ツールは構造化された出力」「制御フローは自分で持つ」</td><td>製品側の設計</td></tr>
-    <tr><td>吉本 和真<span class="who">Zenn</span></td><td>プロンプトを磨くより、置き場と形を作る。機械で検査できる形にする</td><td>構造 &gt; お願い</td></tr>
   </tbody>
 </table>
 
-<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic</a>（2025-11）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a> · <a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">Zenn</a>（2026-11）</p>
+<p class="cite prior-cite"><a href="https://openai.com/index/harness-engineering/">OpenAI</a>（2026-02）· <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic</a>（2025-11）· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>（2026-02、Step 5: Engineer the Harness）· <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>（2026-04）· <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p>
 
 <style>
 .prior { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -153,7 +152,7 @@ layout: doc
 </style>
 
 <!--
-ここまでの話は私が思いついたわけではなく、同じ方向の整理がすでにあります。表は全部読みません。
+同じ方向の整理は、すでにいくつもあります。どれも、エージェントに文で頼むのではなく、仕組みにする方向です。表は全部読みません。
 OpenAI は、全部をエージェントに書かせたプロジェクトで、ルールを linter と構造テストで強制し、エラーメッセージに直し方を入れました。
 Hashimoto は、ミスのたびに仕組みを足す、これを harness engineering と呼んでいます。
 色を付けた Böckeler は、機械で判定できるものと LLM に判定させるものを区別しました。これが今日の優先順位の根拠です。次の1枚で詳しく見ます。
@@ -1482,7 +1481,7 @@ layout: doc
 ::default::
 
 <div class="srcs">
-  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic: Effective harnesses for long-running agents</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a> · <a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">吉本 和真（Zenn）</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic: Effective harnesses for long-running agents</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a></p></div>
   <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
   <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
   <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>

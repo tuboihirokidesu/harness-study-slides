@@ -127,36 +127,35 @@ clicks: 4
 
 ::default::
 
+<blockquote class="r4__quote">
+  <p>事前に導く guides と、事後に観察する sensors に分け、計算で判定するものと推論で判定するものを分ける。<strong>同じ問題が何度も起きたら、両方を直す。</strong></p>
+  <p class="cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）の要約</p>
+</blockquote>
+
 <GuidesSensors />
 
 <div class="r4__foot" v-click="4">
   <span class="r4__k">人の仕事</span>
-  <p><strong>同じ問題が2回起きたら、guides か sensors を直す。</strong>速くて確実な computational を先に使い、揺れる inferential は最後に残す。</p>
-</div>
-
-<div class="cite r4-cite">
-  <p><a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a><span>事前に導く guides と、事後に観察する sensors に分け、計算で判定するものと推論で判定するものを分ける。同じ問題が何度も起きたら、両方を直す</span></p>
-  <p><a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a><span>エージェントがミスをするたびに、二度と起きない仕組みを作る。AGENTS.md への追記と、実際に動くツールの2つの形</span></p>
-  <p><a href="https://openai.com/index/harness-engineering/">OpenAI</a><span>AGENTS.md は百科事典ではなく目次（約100行）。ルールはカスタム linter と構造テストで強制し、エラーに直し方を書く</span></p>
+  <p><strong>速くて確実な computational を先に使い、</strong>揺れる inferential は最後に残す。</p>
 </div>
 
 <style>
 .r4__foot { margin-top: 8px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
 .r4__k { font-size: 13px; color: var(--accent-ink); }
 .r4__foot p { font-size: 18px !important; }
-.gs { height: 330px !important; }
-.r4-cite { margin-top: auto; padding-top: 14px; display: grid; gap: 2px; }
-.r4-cite p { display: grid; grid-template-columns: 92px 1fr; font-size: 13px !important; line-height: 1.6 !important; }
+.r4__quote { margin: -6px 0 6px; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
+.r4__quote p:first-child { font-size: 22px !important; line-height: 1.6 !important; }
+.r4__quote .cite { margin-top: 6px; }
+.gs { height: 320px !important; }
+.r4__foot { margin-top: auto !important; }
 </style>
 
 <!--
-Birgitta Böckeler の整理を見ます。これが今日の優先順位の根拠です。
+Birgitta Böckeler の整理を見ます。上の1文が要点で、これが今日の優先順位の根拠です。
 （クリック）事前にエージェントを導くのが guides。AGENTS.md や skills、型の設計です。
 （クリック）事後に結果を観察するのが sensors。テスト、lint、型のような computational なものは、速くて、結果が確実です。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
 （クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、針が揺れるように結果が揺れます。
 （クリック）人の仕事は、同じ問題が2回起きたら guides か sensors を直すこと。速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
-同じことを、ほかの人も言っています。Mitchell Hashimoto は、エージェントがミスをするたびに、二度とそのミスをしない仕組みを作ることを harness engineering と呼んでいます。OpenAI は、全部をエージェントに書かせたプロジェクトで、ルールを linter と構造テストで強制し、エラーメッセージに直し方を入れました。
-補足（話さなくてよい）: OpenAI の記事の数字（約100万行、約1,500 PR、3人から7人）は OpenAI 自身の報告。Hashimoto の仕組みは AGENTS.md への追記と、実際に動くツール（スクリーンショットのスクリプト、テストを絞って回すスクリプト）の2つで、lint・CI・hooks には触れていない（My AI Adoption Journey、2026-02-05、Step 5）。
 -->
 
 ---

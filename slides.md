@@ -418,7 +418,9 @@ clicks: 5
 
 ::head::
 
-# 注意されたら、リポジトリを直す。
+<p class="eyebrow">pstack のスキル 1 / 2</p>
+
+# <code>/correct</code>: 注意されたら、リポジトリを直す。
 
 ::default::
 
@@ -427,6 +429,8 @@ clicks: 5
 <p class="cite correct-cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）の4つの手順。オレンジは、ここまでのスライドでまだ出ていない点。</p>
 
 <style>
+.slidev-layout h1 code { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 0.9em !important; }
+.slidev-layout .doc__head .eyebrow { margin-bottom: 8px; }
 .correct-cite { margin-top: auto; }
 </style>
 
@@ -448,7 +452,9 @@ clicks: 4
 
 ::head::
 
-# lint にしたら、文を消す。
+<p class="eyebrow">pstack のスキル 2 / 2</p>
+
+# <code>/no-prose</code>: lint にしたら、文を消す。
 
 ::default::
 
@@ -469,6 +475,8 @@ clicks: 4
 <p class="cite erase-cite">pstack <code>/no-prose</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">SKILL.md</a>）。運用・セキュリティの規則は、強制するコードが動いて確かめられるまで消さない。</p>
 
 <style>
+.slidev-layout h1 code { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 0.9em !important; }
+.slidev-layout .doc__head .eyebrow { margin-bottom: 8px; }
 .ablate { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 112px 1fr; align-items: center; }
 .ablate__k { font-size: 13px; color: var(--accent-ink); }
 .ablate__flow { display: flex; align-items: center; gap: 10px; }

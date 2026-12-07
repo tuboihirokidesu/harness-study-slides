@@ -134,13 +134,19 @@ clicks: 4
   <p><strong>同じ問題が2回起きたら、guides か sensors を直す。</strong>速くて確実な computational を先に使い、揺れる inferential は最後に残す。</p>
 </div>
 
-<p class="cite r4-cite"><a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a>「Whenever an issue happens multiple times, the feedforward and feedback controls should be improved」· <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a>「engineer a solution such that the agent never makes that mistake again」· <a href="https://openai.com/index/harness-engineering/">OpenAI</a>「we write the error messages to inject remediation instructions into agent context」</p>
+<div class="cite r4-cite">
+  <p><a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Böckeler</a><span>事前に導く guides と、事後に観察する sensors に分け、計算で判定するものと推論で判定するものを分ける。同じ問題が何度も起きたら、両方を直す</span></p>
+  <p><a href="https://mitchellh.com/writing/my-ai-adoption-journey">Hashimoto</a><span>エージェントがミスをするたびに、二度と起きない仕組みを作る。AGENTS.md への追記と、実際に動くツールの2つの形</span></p>
+  <p><a href="https://openai.com/index/harness-engineering/">OpenAI</a><span>AGENTS.md は百科事典ではなく目次（約100行）。ルールはカスタム linter と構造テストで強制し、エラーに直し方を書く</span></p>
+</div>
 
 <style>
 .r4__foot { margin-top: 8px; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
 .r4__k { font-size: 13px; color: var(--accent-ink); }
 .r4__foot p { font-size: 18px !important; }
-.r4-cite { margin-top: auto; }
+.gs { height: 330px !important; }
+.r4-cite { margin-top: auto; padding-top: 14px; display: grid; gap: 2px; }
+.r4-cite p { display: grid; grid-template-columns: 92px 1fr; font-size: 13px !important; line-height: 1.6 !important; }
 </style>
 
 <!--

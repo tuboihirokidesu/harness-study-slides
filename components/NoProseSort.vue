@@ -8,9 +8,9 @@ const { $clicks } = useSlideContext()
 const step = computed(() => $clicks.value)
 
 const bins: { kind: Kind; y: number; eyebrow: string; title: string; sub: string }[] = [
-  { kind: 'restate', y: 20, eyebrow: 'コードの言い直し', title: '消す', sub: '型・スクリプト・既存の lint がもう言っている' },
-  { kind: 'enforce', y: 108, eyebrow: '機械で判定できる', title: 'チェックにして、文を消す', sub: 'lint・型・テスト。実際の違反で落ちることを確かめる' },
-  { kind: 'judge', y: 196, eyebrow: '判断が要る', title: '残す。読み込む場所を絞る', sub: '常に読み込む文書から、スキルやパス限定のルールへ' },
+  { kind: 'restate', y: 0, eyebrow: 'コードの言い直し', title: '消す', sub: '型・スクリプト・既存の lint がもう言っている' },
+  { kind: 'enforce', y: 76, eyebrow: '機械で判定できる', title: 'チェックにして、文を消す', sub: 'lint・型・テスト。実際の違反で落ちることを確かめる' },
+  { kind: 'judge', y: 152, eyebrow: '判断が要る', title: '残す。読み込む場所を絞る', sub: '常に読み込む文書から、スキルやパス限定のルールへ' },
 ]
 
 const kinds: Kind[] = ['restate', 'enforce', 'judge', 'enforce', 'restate', 'enforce', 'judge', 'enforce']
@@ -21,39 +21,39 @@ const SLOT_X = 576
 const binY = Object.fromEntries(bins.map((b) => [b.kind, b.y])) as Record<Kind, number>
 
 const bars = kinds.map((kind, i) => {
-  const y = 96 + i * 20
+  const y = 76 + i * 16
   const k = kinds.slice(0, i).filter((other) => other === kind).length
   return {
     kind,
     y,
     w: widths[i],
-    landed: `translate(${SLOT_X - BAR_X}px, ${binY[kind] + 16 + k * 12 - y}px) scaleX(0.35)`,
+    landed: `translate(${SLOT_X - BAR_X}px, ${binY[kind] + 12 + k * 10 - y}px) scaleX(0.35)`,
     delay: `${i * 0.06}s`,
   }
 })
 </script>
 
 <template>
-  <svg viewBox="0 0 1056 280" class="nps" :class="[`s${Math.min(step, 3)}`]" aria-hidden="true">
-    <rect x="0" y="20" width="264" height="248" rx="12" class="card" />
-    <text x="24" y="50" class="t-eyebrow">エージェントが読む文</text>
-    <text x="24" y="74" class="t-file">AGENTS.md · rules · skills</text>
+  <svg viewBox="0 0 1056 216" class="nps" :class="[`s${Math.min(step, 3)}`]" aria-hidden="true">
+    <rect x="0" y="0" width="264" height="216" rx="12" class="card" />
+    <text x="24" y="28" class="t-eyebrow">エージェントが読む文</text>
+    <text x="24" y="52" class="t-file">AGENTS.md · rules · skills</text>
 
     <g class="left">
-      <text x="24" y="170" class="t-left">残るのは、</text>
-      <text x="24" y="200" class="t-left">判断が要る文だけ</text>
+      <text x="24" y="124" class="t-left">残るのは、</text>
+      <text x="24" y="154" class="t-left">判断が要る文だけ</text>
     </g>
 
     <g class="wires">
-      <path v-for="b in bins" :key="b.kind" :d="`M264 144 C410 144 410 ${b.y + 36} 552 ${b.y + 36}`" pathLength="1" class="wire" />
+      <path v-for="b in bins" :key="b.kind" :d="`M264 108 C410 108 410 ${b.y + 32} 552 ${b.y + 32}`" pathLength="1" class="wire" />
     </g>
 
     <g v-for="b in bins" :key="b.kind" class="bin" :class="`bin--${b.kind}`">
-      <rect x="556" :y="b.y" width="500" height="72" rx="12" class="bin__box" />
-      <rect x="566" :y="b.y + 10" width="94" height="52" rx="6" class="bin__slot" />
-      <text x="680" :y="b.y + 22" class="t-eyebrow">{{ b.eyebrow }}</text>
-      <text x="680" :y="b.y + 44" class="t-title">{{ b.title }}</text>
-      <text x="680" :y="b.y + 62" class="t-sub">{{ b.sub }}</text>
+      <rect x="556" :y="b.y" width="500" height="64" rx="12" class="bin__box" />
+      <rect x="566" :y="b.y + 8" width="94" height="48" rx="6" class="bin__slot" />
+      <text x="680" :y="b.y + 19" class="t-eyebrow">{{ b.eyebrow }}</text>
+      <text x="680" :y="b.y + 39" class="t-title">{{ b.title }}</text>
+      <text x="680" :y="b.y + 56" class="t-sub">{{ b.sub }}</text>
     </g>
 
     <rect
@@ -62,8 +62,8 @@ const bars = kinds.map((kind, i) => {
       :x="BAR_X"
       :y="bar.y"
       :width="bar.w"
-      height="7"
-      rx="3.5"
+      height="6"
+      rx="3"
       class="bar"
       :class="`bar--${bar.kind}`"
       :style="{ '--landed': bar.landed, transitionDelay: bar.delay }"

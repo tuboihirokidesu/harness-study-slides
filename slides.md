@@ -403,7 +403,7 @@ clicks: 5
 
 ---
 layout: doc
-clicks: 4
+clicks: 5
 ---
 
 ::head::
@@ -414,18 +414,26 @@ clicks: 4
 
 ::default::
 
+<p class="np-steps"><span class="np-no">1</span>文を1つずつ仕分ける<span class="np-no">2</span>チェックに移して、文を消す</p>
+
 <NoProseSort />
 
-<div class="ablate" v-click="4">
-  <span class="ablate__k">残った文だけ</span>
-  <div class="ablate__flow">
-    <div class="arm"><span class="arm__id">A</span>全部入り</div>
-    <div class="arm"><span class="arm__id">B</span>ドメインだけ</div>
-    <div class="arm"><span class="arm__id">C</span>最小限</div>
-    <span class="ablate__x">×3回ずつ同じタスク</span>
-    <span class="ablate__to">→</span>
-    <p>条件を伏せて採点し、<strong>先に決めた基準に届かない文は消す</strong></p>
+<div class="np-row" v-click="4">
+  <p class="np-k"><span class="np-no">3</span>残った文が<br>効いているか</p>
+  <div class="np-flow">
+    <div class="np-box"><b>先に基準を決める</b><span>文が多い条件が2点以上<br>勝たなければ、多い分を消す</span></div>
+    <span class="np-to">→</span>
+    <div class="np-box"><b>文の量を変えて解かせる</b><span>A 全部入り・B ドメインだけ・C 最小限<br>同じタスクを3回ずつ</span></div>
+    <span class="np-to">→</span>
+    <div class="np-box"><b>条件を伏せて採点する</b><span>自動テストと、<br>別の会社のモデルで</span></div>
+    <span class="np-to">→</span>
+    <div class="np-box np-box--hot"><b>勝てなかった文は消す</b><span>残す理由を後から足さない</span></div>
   </div>
+</div>
+
+<div class="np-row" v-click="5">
+  <p class="np-k"><span class="np-no">4</span>後始末</p>
+  <p class="np-last">一度も開かれなかった文書は消す。<strong>繰り返し出た失敗は、文を足さずに lint・型・テストにする。</strong></p>
 </div>
 
 <p class="cite erase-cite">pstack <code>/no-prose</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md">SKILL.md</a>）。運用・セキュリティの規則は、強制するコードが動いて確かめられるまで消さない。</p>
@@ -433,26 +441,36 @@ clicks: 4
 <style>
 .slidev-layout h1 code { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 0.9em !important; }
 .slidev-layout .doc__head .eyebrow { margin-bottom: 8px; }
-.ablate { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 112px 1fr; align-items: center; }
-.ablate__k { font-size: 13px; color: var(--accent-ink); }
-.ablate__flow { display: flex; align-items: center; gap: 10px; }
-.arm { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--rule); font-size: 15px; color: var(--ink); white-space: nowrap; }
-.arm__id { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--wash); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.ablate__x { font-size: 14px; color: var(--muted); white-space: nowrap; }
-.ablate__to { color: var(--faint); }
-.ablate__flow p { font-size: 17px; line-height: 1.5; }
+.doc__body > .np-steps { display: flex; align-items: center; gap: 8px; margin: -8px 0 12px !important; font-size: 14px !important; line-height: 1.4 !important; color: var(--ink); }
+.np-steps .np-no:not(:first-child) { margin-left: 18px; }
+.np-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; flex: none; }
+.np-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 112px 1fr; align-items: center; }
+.np-k { display: flex; align-items: center; gap: 8px; font-size: 13px !important; line-height: 1.4 !important; color: var(--ink); }
+.np-flow { display: grid; grid-template-columns: 1fr 16px 1.3fr 16px 0.95fr 16px 0.85fr; align-items: stretch; gap: 6px; }
+.np-box { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--rule); }
+.np-box b { font-weight: 500; font-size: 15px; color: var(--ink); }
+.np-box span { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.np-box--hot { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); background: linear-gradient(var(--accent-wash), var(--accent-wash)), var(--surface); }
+.np-box--hot b { color: var(--accent-ink); }
+.np-to { align-self: center; text-align: center; color: var(--faint); }
+.np-last { font-size: 17px !important; line-height: 1.6 !important; }
 .erase-cite { margin-top: auto; }
 </style>
 
 <!--
-pstack からもう1つ、/no-prose です。/correct がチェックを足す側なら、/no-prose は文を減らす側です。lint にした規約の文をどう消すかが具体的に書いてあります。
-（クリック）まず、エージェントが読む文書を、ファイル単位ではなく文1つずつ3つに分けます。コードや型を言い直しているだけの文、機械で判定できる文、判断が要る文です。
-（クリック）言い直しは、そのまま消します。機械で判定できる文は、lint や型やテストにして、新しいチェックが実際の違反で落ちることを確かめてから、文を消します。チェックの隣に同じ内容の文を残しません。判断が要る文だけ残しますが、常に読み込む AGENTS.md には置かず、そのタスクのときだけ読まれるスキルや、パス限定のルールに移します。
-（クリック）こうして AGENTS.md には、チェックでは捕まえられない短い文だけが残ります。
-（クリック）残った文も、効いているかを確かめます。指示を全部入れた条件、そのドメインの指示だけの条件、最小限の条件の3つで、同じタスクを3回ずつ解かせます。どれだけ差が無ければ消すかを先に決めておき、どの条件の結果か分からない状態で採点します。基準に届かなかった文は消し、残す理由を後から考えません。
-ただし、運用やセキュリティの規則は、強制するコードが実際に動いて確かめられるまで消しません。「消しすぎでは」と聞かれたら、ここが答えです。
-ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。どこから仕分けるかは、lint の話の後で出てきます。
-補足（話さなくてよい）: 原文では、採点は別の会社のモデルに任せ、比較の順番も入れ替える。各回のトランスクリプトを見て、エージェントが実際に開いたファイルと、ほかの条件の結果を覗いていないかも確かめる。繰り返し出た失敗は、文を足さずにテスト・型・lint にする。
+pstack からもう1つ、/no-prose です。/correct がチェックを足す側なら、/no-prose は文を減らす側です。手順は4つです。
+（クリック）手順1。エージェントが読む文書を、ファイル単位ではなく文1つずつ3つに分けます。コードや型を言い直しているだけの文、機械で判定できる文、判断が要る文です。
+（クリック）手順2。言い直しは、そのまま消します。機械で判定できる文は、lint や型やテストにして、新しいチェックが実際の違反で落ちることを確かめてから、文を消します。チェックの隣に同じ内容の文を残しません。判断が要る文だけ残しますが、常に読み込む AGENTS.md には置かず、そのタスクのときだけ読まれるスキルや、パス限定のルールに移します。
+（クリック）こうして、チェックでは捕まえられない文だけが残ります。
+（クリック）手順3。残った文が本当に効いているかを、文を抜いて確かめます。考え方は単純で、文を減らしても同じくらい解けるなら、その文は要らない、ということです。
+まず、消す基準を実験の前に決めます。原文の例は、文が多い条件が少ない条件に中央値で2点以上勝たず、自動テストも良くならないなら、多い分の文を消す、です。後から基準を動かさないためです。
+次に、文の量だけを変えて、同じタスクを解かせます。A は今の指示とスキルを全部入れた条件、B はそのドメインの指示だけ、C は最小限のルートの指示だけです。それぞれ3回ずつ解かせます。
+採点は、どの条件の結果か分からない状態で行います。ブランチ名やコミットのハッシュを消し、自動テストと、別の会社のモデルで採点します。
+基準に届かなかった文は消し、残す理由を後から考えません。
+（クリック）手順4は後始末です。実行記録を見て、エージェントが一度も開かなかった文書は消します。システムプロンプトに入っていただけのファイルと、自分で開いたファイルは分けて数えます。実験で繰り返し出た失敗は、文を足すのではなく、lint・型・テストにします。ここで /correct につながります。
+運用やセキュリティの規則は、強制するコードが実際に動いて確かめられるまで消しません。「消しすぎでは」と聞かれたら、ここが答えです。
+手順3と4の実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。どこから仕分けるかは、lint の話の後で出てきます。
+補足（話さなくてよい）: 原文では、比較の順番も入れ替え、各回の実行記録で、ほかの条件の結果や git の履歴を覗いていないかも確かめる。手順2で残る文が無くなったら、手順3の実験はやらない。
 -->
 
 ---

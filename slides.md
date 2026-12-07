@@ -721,9 +721,9 @@ layout: doc
       <p class="story__so">ジャッジは、ツールの結果より story を信じた。</p>
     </div>
     <div class="bars" v-click="1">
-      <p class="eyebrow">対策後（シャドーモード）· ツールが明らかに失敗した 728 ステップを何件止めたか</p>
-      <div class="bar"><span class="bar__k">LLM ジャッジ</span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
-      <div class="bar is-hot"><span class="bar__k">yes/no 7問＋1択</span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
+      <p class="eyebrow">前と後を同じ 728 ステップで比べた（シャドーモード）· ツールが明らかに失敗したステップを何件止めたか</p>
+      <div class="bar"><span class="bar__k">前の方式<small>LLM ジャッジ</small></span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
+      <div class="bar is-hot"><span class="bar__k">新しい方式<small>yes/no 7問＋1択</small></span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
       <p class="bars__note">「良いか？」の1問をやめ、小さな判定モデルに yes/no 7問と accept / redo / stop の1択を1回で聞く。入力は指示・入力・<strong>ツールの実行記録</strong>・エージェントの報告の4つ。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回す。</p>
     </div>
   </div>
@@ -748,7 +748,8 @@ layout: doc
 .story__row.is-missing p { color: var(--accent-ink); }
 .story__so { margin-top: 6px !important; font-size: 15px !important; color: var(--muted); }
 .bar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; margin-top: 10px; }
-.bar__k { font-size: 14px; color: var(--soft); }
+.bar__k { font-size: 14px; line-height: 1.35; color: var(--ink); }
+.bar__k small { display: block; font-size: 12px; color: var(--muted); }
 .bar__track { height: 14px; border-radius: 7px; background: var(--wash); overflow: hidden; }
 .bar__fill { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--faint); transition: width 1.2s var(--ease) .2s; }
 .bar.is-hot .bar__fill { background: var(--accent); }
@@ -762,7 +763,7 @@ layout: doc
 ZoomInfo の事例です。営業向けの自社エージェント（Agent Teams）で、エージェントが各ステップを終えるたびに、別の LLM が「進む・差し戻す」を判定していました。
 本番の500ステップで正解を作りました。大きなモデルで全件を採点し、人が1件ずつ確かめて、食い違ったら人の判断を正解にしています。これと比べると、LLM ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
 典型例は、エージェントが「送りました」と報告しているのに、送るツールの呼び出しがそもそも存在しないケースです。ジャッジは、ツールの結果より、エージェントの文章を信じました。
-（クリック）そこで「良いか？」の1問をやめて、小さな判定モデルに yes/no 7問と「進む・やり直す・止める」の1択を1回で聞くようにしました。入力にはツールの実行記録を必ず入れます。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回します。閾値はさっきの500件の正解から決めています。本番に影響させずに並走させたシャドーモードで、ツールが明らかに失敗した728ステップのうち、LLM は294、新しい方式は623を止めました。
+（クリック）そこで「良いか？」の1問をやめて、小さな判定モデルに yes/no 7問と「進む・やり直す・止める」の1択を1回で聞くようにしました。入力にはツールの実行記録を必ず入れます。accept の確率が30%以上なら進め、5%以下なら止め、その間だけ LLM に回します。閾値はさっきの500件の正解から決めています。本番に影響させずに並走させたシャドーモードで、ツールが明らかに失敗した728ステップを両方に判定させると、前の方式の LLM ジャッジが止めたのは294、新しい方式は623でした。LLM ジャッジ自体を直したのではなく、判定の主役を小さなモデルに替え、LLM ジャッジは迷うときだけの控えにしたものです。
 この数字は ZoomInfo 自身の報告で、同じチームが作った参照ラベルに対する値です。別の会社の別の仕事で同じになるとは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけない、ということと、LLM に聞く前にツールの結果という事実で判定できる部分がある、ということです。
 
 補足（話さなくてよい）: 正解の作り方・4つの入力・30%/5% の閾値・Agent Teams は第三者の要約（BigGo）から取ったもので、動画では未確認。要約には「LLM が誤って承認した82件のうち74件を止めた」もあるが、118件との関係が説明されていないので載せない。動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。

@@ -369,50 +369,6 @@ layout: doc
 
 ---
 layout: doc
----
-
-::head::
-
-# この原則を次の順に試した。
-
-::default::
-
-<table class="bridge">
-  <thead><tr><th>前の1枚</th><th>原則</th><th>やったこと</th></tr></thead>
-  <tbody>
-    <tr><td class="no num">01</td><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
-    <tr><td class="no num">02</td><td>エラーには、直し方を書く</td><td>PR5349（レビュー中）: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
-    <tr><td class="no no--sub">01 の補足</td><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット（今の件数を上限にして、増えたら落とす）</td></tr>
-    <tr><td class="no num">03</td><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
-    <tr><td class="no no--brake">ブレーキ</td><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook（案）。止める役は lefthook と CI に残す</td></tr>
-    <tr><td class="no num">04</td><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
-    <tr><td class="no num">05</td><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
-  </tbody>
-</table>
-
-<p class="bridge__so">まとめると、<strong>機械が判定できることは機械に判定させる。</strong>LLM に判定させるのは最後に残ったものだけ。</p>
-
-<style>
-.bridge { width: 100%; border-collapse: collapse; font-size: 16px; }
-.bridge th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
-.bridge td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; }
-.bridge td.no { width: 96px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
-.bridge td.no--sub { font-family: var(--font-sans); }
-.bridge td.no--brake { font-family: var(--font-sans); color: var(--accent-ink); }
-.bridge td:nth-child(2) { width: 36%; color: var(--ink); }
-.bridge__so { margin-top: auto; font-size: 20px !important; }
-</style>
-
-<!--
-これまでの調査を、今日の実施内容に対応させます。左端の番号は、前の1枚の原則の番号です。ラチェットは01の補足、「仕組みは壊れる」は前の1枚のブレーキに当たります。
-直す場所の優先順位は pstack の /correct からです。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。まだレビュー中で、マージはしていません。
-製品側の PR5368 は、エージェントの「できました」を信じる前に、トレースに残る事実で判定するための準備です。最後に、効いたかどうかを測ります。
-まとめると、機械が判定できることは機械に判定させる。LLM に判定させるのは、最後に残った判断が要るものだけです。
-ここからは、この順番で具体的に見ていきます。
--->
-
----
-layout: doc
 clicks: 5
 ---
 
@@ -426,7 +382,7 @@ clicks: 5
 
 <CorrectLoop />
 
-<p class="cite correct-cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）の4つの手順。オレンジは、ここまでのスライドでまだ出ていない点。</p>
+<p class="cite correct-cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）の4つの手順。オレンジは、見落としやすい点。</p>
 
 <style>
 .slidev-layout h1 code { background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 0.9em !important; }
@@ -439,7 +395,7 @@ clicks: 5
 /correct の目的は、同じミスで何度も注意しているなら、エージェントではなくリポジトリを直して、次のエージェントがそのミスをできないようにすることです。
 （クリック）1つ目は見つける。コミット、revert、レビュー指摘、指示ファイルを読んで、ミスを種類に分けます。2回起きたら1つの種類として扱います。次のスライドの「候補はもう溜まっている」がここです。
 （クリック）2つ目は、一番上の段で直す。設計、型、lint、テスト、文書の順です。「上の段から試す」で詳しく見ます。
-（クリック）3つ目は、新しいチェックが本当に効くかを確かめる。作ったチェックが、過去に実際に起きたミスで落ちることを確かめます。ローカルと CI で同じコマンドを使います。例外を認めるときは、その行に理由と期限と人の承認を付けます。ここは今日まだ話していない部分です。後半の「別のプロジェクトでは」が、この実例です。
+（クリック）3つ目は、新しいチェックが本当に効くかを確かめる。作ったチェックが、過去に実際に起きたミスで落ちることを確かめます。ローカルと CI で同じコマンドを使います。例外を認めるときは、その行に理由と期限と人の承認を付けます。ここは見落としやすい部分です。後半の「別のプロジェクトでは」が、この実例です。
 （クリック）4つ目は、対応表を持つ。規約ごとに、何がそれを強制しているかを書きます。規約があるのに強制が無いまま再発したら、その場で上の段で直します。ミスが起きなくなった規約は消します。最後の「何から始めるか」の棚卸しは、この表のことです。
 （クリック）そして、また注意されたら1からもう一周します。一度で終わる作業ではなく、注意されるたびに回す手順です。
 補足（話さなくてよい）: 原文の Reply には「各種類の証拠、選んだ段、それより上の段が使えなかった理由」を返せとある。上の段で直せなかった理由を言わせるのが、文書に逃げないための仕掛け。
@@ -497,6 +453,50 @@ pstack からもう1つ、/no-prose です。/correct がチェックを足す�
 ただし、運用やセキュリティの規則は、強制するコードが実際に動いて確かめられるまで消しません。「消しすぎでは」と聞かれたら、ここが答えです。
 ここまでの実験は、このプロジェクトではまだやっていません。本気で確かめるならここまでやる、という目安です。どこから仕分けるかは、lint の話の後で出てきます。
 補足（話さなくてよい）: 原文では、採点は別の会社のモデルに任せ、比較の順番も入れ替える。各回のトランスクリプトを見て、エージェントが実際に開いたファイルと、ほかの条件の結果を覗いていないかも確かめる。繰り返し出た失敗は、文を足さずにテスト・型・lint にする。
+-->
+
+---
+layout: doc
+---
+
+::head::
+
+# この原則を次の順に試した。
+
+::default::
+
+<table class="bridge">
+  <thead><tr><th>番号</th><th>原則</th><th>やったこと</th></tr></thead>
+  <tbody>
+    <tr><td class="no num">01</td><td>機械で判定できるものは、コードにする</td><td>直す場所の優先順位（設計 → 型 → lint → テスト → 文書）。pstack <code>/correct</code></td></tr>
+    <tr><td class="no num">02</td><td>エラーには、直し方を書く</td><td>PR5349（レビュー中）: oxlint で <code>let</code> と Effect を禁止し、エラーに直し方を書いた</td></tr>
+    <tr><td class="no no--sub">01 の補足</td><td>既存の違反が多いなら、増えた分だけ止める</td><td>ラチェット（今の件数を上限にして、増えたら落とす）</td></tr>
+    <tr><td class="no num">03</td><td>文書は、地図と判断だけにする</td><td>lint にしたら文を消す（<code>/no-prose</code>）。PR テンプレートに Door と ADR</td></tr>
+    <tr><td class="no no--brake">ブレーキ</td><td>仕組みは壊れる。すぐ知らせる</td><td>PostToolUse の hook（案）。止める役は lefthook と CI に残す</td></tr>
+    <tr><td class="no num">04</td><td>LLM に判定させるのは、最後</td><td>PR5368: トレースに事実を残し、yes/no の不変条件をスコアにする</td></tr>
+    <tr><td class="no num">05</td><td>効いたかどうかを測る</td><td>再発件数・違反件数・revert 率。今のベースラインを控える</td></tr>
+  </tbody>
+</table>
+
+<p class="bridge__so">まとめると、<strong>機械が判定できることは機械に判定させる。</strong>LLM に判定させるのは最後に残ったものだけ。</p>
+
+<style>
+.bridge { width: 100%; border-collapse: collapse; font-size: 16px; }
+.bridge th { text-align: left; font-weight: 400; font-size: 12px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.bridge td { padding: 12px 18px 12px 0; border-bottom: 1px solid var(--rule); color: var(--soft); vertical-align: baseline; }
+.bridge td.no { width: 96px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.bridge td.no--sub { font-family: var(--font-sans); }
+.bridge td.no--brake { font-family: var(--font-sans); color: var(--accent-ink); }
+.bridge td:nth-child(2) { width: 36%; color: var(--ink); }
+.bridge__so { margin-top: auto; font-size: 20px !important; }
+</style>
+
+<!--
+これまでの調査を、今日の実施内容に対応させます。左端の番号は、原則のスライドの番号です。ラチェットは01の補足、「仕組みは壊れる」は原則のスライドのブレーキに当たります。
+直す場所の優先順位は、さっき紹介した /correct の手順です。PR5349 は、機械で判定できる規約を lint にして、エラーに直し方を書いた実例です。まだレビュー中で、マージはしていません。
+製品側の PR5368 は、エージェントの「できました」を信じる前に、トレースに残る事実で判定するための準備です。最後に、効いたかどうかを測ります。
+まとめると、機械が判定できることは機械に判定させる。LLM に判定させるのは、最後に残った判断が要るものだけです。
+ここからは、この順番で具体的に見ていきます。
 -->
 
 ---

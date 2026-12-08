@@ -134,15 +134,17 @@ clicks: 3
 <div class="cj__foot" v-click="3">
   <span class="cj__k">順番</span>
   <p><strong>速くて確実な computational を先に使い、</strong>揺れる inferential は最後に残す。</p>
+  <p class="cj__tiers">poteto の7段も同じ順。コードの形 → 静的解析 → テスト → 形式手法 → 実行時 → フィードバックループ → エージェントの判断（ほかで決められないものだけ）</p>
 </div>
 
-<p class="cite cj__cite">computational / inferential は Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）。3回の判定結果は説明のための例で、測った値ではない。</p>
+<p class="cite cj__cite">computational / inferential は Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）。7段は poteto の<a href="https://x.com/poteto/status/2130046873268334977">投稿</a>（2026-12-08）から。3回の判定結果は説明のための例で、測った値ではない。</p>
 
 <style>
 .slidev-layout .doc__head .eyebrow { margin-bottom: 8px; }
 .cj__foot { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--rule); }
 .cj__k { font-size: 13px; color: var(--accent-ink); }
 .cj__foot p { font-size: 18px !important; }
+.cj__foot .cj__tiers { grid-column: 2; margin-top: 6px !important; font-size: 14px !important; color: var(--muted); }
 .cj__cite { margin-top: 10px !important; }
 </style>
 
@@ -152,6 +154,7 @@ clicks: 3
 （クリック）lint・型・テストのような computational な判定は、速くて安く、同じ変更なら何度やっても同じ答えを返します。3回とも違反を見つけます。そして、直し方を書いたエラーをエージェントに返せば、エージェントはその場で直します。Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
 （クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ変更でも呼ぶたびに答えが変わることがあります。この図では3回中2回、違反を見逃しています。
 （クリック）だから、速くて確実な computational を先に使い、揺れる inferential は最後に残す。今日のデッキの順番は、これをそのまま使っています。
+poteto も、同じ順番を7段で並べています。コードの形、静的解析、テスト、形式手法、実行時、フィードバックループと、決定的なものから並べ、一番下がエージェントの判断です。rules や skills、プロンプト、コードレビューは、上のどれでも決められないものだけに使う、と言っています。
 補足（話さなくてよい）: 3回の結果は説明のための例で、測った値ではない。
 -->
 
@@ -197,22 +200,21 @@ layout: doc
 
 ::head::
 
-# X の2つの投稿: 文章は負債、限界は検証。
+# X の2つの投稿: 判断は仕組みに移す、限界は検証。
 
 ::default::
 
 <div class="posts">
-  <XPost id="2128593148456898836">
   <div class="post">
-    <p class="eyebrow">poteto（Lauren Tan）· 2026-12-04</p>
-    <h2>コードベースの中の、構造化されていない文章は負債。</h2>
+    <p class="eyebrow">poteto（Lauren Tan）· 2026-12-08</p>
+    <h2>エージェントの判断を、決定的な仕組みに移す。</h2>
     <ul>
-      <li>eval をすると、性能を下げていると分かることがある</li>
-      <li>文章で頼むより、コードで明白にする</li>
+      <li>「software factory」は意味がぼやけた。言葉ではなく、具体的な技法で語る</li>
+      <li>型・lint・テストに移すと、結果が予測しやすくなり、トークンも減る</li>
+      <li>仕組みで決められない判断（rules・skills）は、eval で効いているかを確かめる</li>
     </ul>
-    <p class="cite post__src"><a href="https://x.com/poteto/status/2128593148456898836">x.com/poteto</a></p>
+    <p class="cite post__src"><a href="https://x.com/poteto/status/2130046873268334977">x.com/poteto</a></p>
   </div>
-  </XPost>
   <div class="posts__col">
     <XPost id="2128026328871952420">
     <div class="post">
@@ -248,11 +250,11 @@ layout: doc
 
 <!--
 最近の X から2つ。
-poteto は、構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある、だからコードで明白にしよう、と言っています。今日の「文章で頼むのをやめて機械に移す」と同じ方向です。
-投稿に数字はありませんが、やり方は poteto 自身が pstack の /no-prose というスキルで公開しています。文を消す前後で同じタスクを解かせて比べる方法で、後半の「lint にしたら、文を消す。」で使います。
+poteto は、「software factory」という言葉はぼやけすぎて役に立たないので、具体的な技法で語ろう、と言っています。技法のほとんどは、エージェントの判断を型や lint やテストのような決定的な仕組みに移すものです。そうすると結果が予測しやすくなり、トークンも減ります。それでも残る判断、つまり rules や skills は、eval にかけて本当に効いているかを確かめます。今日のデッキの流れを一言で言うと、これです。前のスライドの7段の一覧も、この投稿からです。
+poteto は 12/4 にも「構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある」と投稿していて、そのやり方を pstack の /no-prose というスキルで公開しています。文を消す前後で同じタスクを解かせて比べる方法で、後半の「lint にしたら、文を消す。」で使います。
 Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る、という話です。
 
-補足（話さなくてよい）: 投稿は X の公式埋め込みで表示する（widgets.js を読めないときは要約カードに切り替わる）。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。Addy の投稿は X の記事なので、埋め込みにはリンクしか出ない。下の要点は記事の転載から取ったもので、登壇前に記事の原文で確認する。
+補足（話さなくてよい）: Addy の投稿は X の公式埋め込みで表示する（widgets.js を読めないときは要約カードに切り替わる）。poteto の 12/8 の投稿は長く、埋め込みでは冒頭の「software factory」の話で切れて動画のカードがはみ出すので、要約カードで出す。poteto の投稿は主張と一覧だけで、数値は無い。投稿がリンクしている AIE の講演動画（youtube.com/watch?v=O_zcc6Xl12g）の中身は確かめていない。12/4 の投稿は https://x.com/poteto/status/2128593148456898836 。Addy の投稿は X の記事なので、埋め込みにはリンクしか出ない。下の要点は記事の転載から取ったもので、登壇前に記事の原文で確認する。
 -->
 
 ---
@@ -628,6 +630,7 @@ layout: doc
 
 <div class="refs">
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code></p></div>
+  <div class="ref"><span class="ref__k">article</span><p>poteto: 判断を決定的な仕組みに移し、残った判断は eval で確かめる（<a href="https://x.com/poteto/status/2130046873268334977">X</a>）</p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Netflix: 回帰評価を CI で毎コミット・全モデルに回す（<a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジの正解率は65%（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
@@ -701,7 +704,7 @@ layout: doc
 
 <div class="srcs">
   <div class="srcs__row"><span class="srcs__k">article</span><p><a href="https://openai.com/index/harness-engineering/">OpenAI: Harness engineering</a> · <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Mitchell Hashimoto: My AI Adoption Journey</a> · <a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Birgitta Böckeler: Harness engineering for coding agent users</a> · <a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">隅田 敦: コーディングエージェントのハーネスは自作せよ（このように）</a></p></div>
-  <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2128593148456898836">poteto</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
+  <div class="srcs__row"><span class="srcs__k">X</span><p><a href="https://x.com/poteto/status/2130046873268334977">poteto（12/8）</a> · <a href="https://x.com/poteto/status/2128593148456898836">poteto（12/4）</a> · <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani</a></p></div>
   <div class="srcs__row"><span class="srcs__k">doc</span><p><a href="https://code.claude.com/docs/en/hooks">Claude Code Hooks reference</a> · <a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p></div>
   <div class="srcs__row"><span class="srcs__k">talk</span><p><a href="https://www.youtube.com/watch?v=-NFMsM2y0Vk">Dex Horthy</a> · <a href="https://www.youtube.com/watch?v=SRhXgeNluIk">Steve Yegge</a> · <a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle</a> · <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Brian Kennedy（ZoomInfo）</a> · <a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">Netflix</a> · <a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds</a> · <a href="https://www.youtube.com/watch?v=TvsF67C2F54">Jarred Sumner</a> · <a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Justin McCarthy</a> · <a href="https://www.youtube.com/watch?v=K5_ST-kMrvY">Glean</a> · <a href="https://www.youtube.com/watch?v=5hhlNHRVxB4">Workday</a> · <a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">LangChain</a></p></div>
 </div>

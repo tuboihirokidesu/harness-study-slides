@@ -90,30 +90,69 @@ clicks: 5
 
 ::head::
 
-# 文章で頼むことを、機械の判定に移す。
+# 4つに分けると、足りないものが見える。
 
 ::default::
 
-<HarnessMap />
+<HarnessFour />
 
-<div class="hm__foot">
-  <p class="hm__so" v-click="5"><strong>速くて確実な computational に移し、</strong>揺れる inferential は最後に残す。</p>
-  <p class="cite">CLAUDE.md は「コンテキストであって、強制する設定ではない」（Claude Code Docs「<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>」）。computational / inferential は Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）。4つの分け方は筆者の整理で、公式の分類ではない。</p>
+<div class="r2__foot">
+  <p class="r2__so" v-click="5"><strong>今日の話は、事前の指示で頼んでいることを、強制に移せるか。</strong></p>
+  <p class="cite">CLAUDE.md は「コンテキストであって、強制する設定ではない」（Claude Code Docs「<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>」）。4つの分け方は筆者の整理で、公式の分類ではない。</p>
 </div>
 
 <style>
-.hm__foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
-.hm__so { font-size: 20px !important; }
+.r2__foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.r2__so { font-size: 21px !important; }
 </style>
 
 <!--
-ハーネスを4つに分けて、どこに何を移すかを見ます。
+ハーネスを4つに分けます。
 （クリック）事前の指示。AGENTS.md や rules、skills で、仕事の前に渡します。ただし、エージェントが読んでくれたときだけ効きます。点が途中で消えるのはそのためです。skill は、エージェントが「読もう」と選んだときだけ効きます。
-（クリック）事後に判定するもののうち、テスト、lint、型、hooks、CI のような computational なもの。速くて、結果が確実で、安い。読まなくても、違反はここで止まります。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
-（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ入力でも結果が揺れます。
-（クリック）残りの2つ。記録は、進捗ファイルやログ、git で、次のセッションが状況を取り戻すもの。点検と改善は、再発件数や違反件数を見て、指示とチェックを直すことです。
-（クリック）今日のテーマはこの矢印です。事前の指示で頼んでいることを、速くて確実な computational に移す。揺れる inferential は、それでも残ったものだけに使う。今日のデッキの順番は、これをそのまま使っています。
-Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキストであって強制ではない」と書いています。computational と inferential は Böckeler の言葉で、4つの分け方は私の整理です。
+（クリック）強制。hooks、lint、型、CI です。読まなくても、違反は柵で止まります。
+（クリック）記録。進捗ファイルやログ、git で、次のセッションが状況を取り戻します。
+（クリック）点検と改善。再発件数や違反件数を見て、指示と強制を直します。
+（クリック）今日のテーマは、事前の指示で頼んでいることを、強制に移せるか、です。
+Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキストであって強制ではない」と書いています。4つの分け方は私の整理で、公式の分類ではありません。
+-->
+
+---
+layout: doc
+clicks: 3
+---
+
+::head::
+
+<p class="eyebrow">エージェントが変更を書いた後</p>
+
+# 機械で判定できるものと、LLM に判定させるもの。
+
+::default::
+
+<ChangeJudge />
+
+<div class="cj__foot" v-click="3">
+  <span class="cj__k">順番</span>
+  <p><strong>速くて確実な computational を先に使い、</strong>揺れる inferential は最後に残す。</p>
+</div>
+
+<p class="cite cj__cite">computational / inferential は Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）。3回の判定結果は説明のための例で、測った値ではない。</p>
+
+<style>
+.slidev-layout .doc__head .eyebrow { margin-bottom: 8px; }
+.cj__foot { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--rule); }
+.cj__k { font-size: 13px; color: var(--accent-ink); }
+.cj__foot p { font-size: 18px !important; }
+.cj__cite { margin-top: 10px !important; }
+</style>
+
+<!--
+前の図の右側、事後に判定する部分を拡大します。エージェントが変更を書いた後、その変更が規約どおりかをどう確かめるか、という話です。
+例として、エージェントが queryKey を factory から作らず、文字列で手書きした変更を出したとします。規約違反です。
+（クリック）lint・型・テストのような computational な判定は、速くて安く、同じ変更なら何度やっても同じ答えを返します。3回とも違反を見つけます。そして、直し方を書いたエラーをエージェントに返せば、エージェントはその場で直します。Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
+（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ変更でも呼ぶたびに答えが変わることがあります。この図では3回中2回、違反を見逃しています。
+（クリック）だから、速くて確実な computational を先に使い、揺れる inferential は最後に残す。今日のデッキの順番は、これをそのまま使っています。
+補足（話さなくてよい）: 3回の結果は説明のための例で、測った値ではない。LLM ジャッジが実際にどれだけ外すかは、後半の ZoomInfo（正解率65%）で数字を出す。
 -->
 
 ---
@@ -127,7 +166,7 @@ layout: doc
 ::default::
 
 <div class="habits">
-  <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>読んでいない規約は、無いのと同じ。</p></div>
+  <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>開いていないファイルの規約は、無いのと同じ。</p></div>
   <div class="habit" v-click="2"><span class="habit__no num">02</span><p><strong>近くの例を真似る。</strong>古い書き方が1つ残っていれば、それが次の手本になる。</p></div>
   <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>コンパイルが通る中で一番短い書き方を選ぶ。</strong>通れば、それで終わったと考える。</p></div>
 </div>

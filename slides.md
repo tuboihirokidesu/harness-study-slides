@@ -90,92 +90,66 @@ clicks: 5
 
 ::head::
 
-# 4つに分けると、足りないものが見える。
+# 文章で頼むことを、機械の判定に移す。
 
 ::default::
 
-<HarnessFour />
+<HarnessMap />
 
-<div class="r2__foot">
-  <p class="r2__so" v-click="5"><strong>今日の話は、事前の指示で頼んでいることを、強制に移せるか。</strong></p>
-  <p class="cite">CLAUDE.md は「コンテキストであって、強制する設定ではない」（Claude Code Docs「<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>」）。4つの分け方は筆者の整理で、公式の分類ではない。</p>
+<div class="hm__foot">
+  <p class="hm__so" v-click="5"><strong>速くて確実な computational に移し、</strong>揺れる inferential は最後に残す。</p>
+  <p class="cite">CLAUDE.md は「コンテキストであって、強制する設定ではない」（Claude Code Docs「<a href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a>」）。computational / inferential は Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）。4つの分け方は筆者の整理で、公式の分類ではない。</p>
 </div>
 
 <style>
-.r2__foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
-.r2__so { font-size: 21px !important; }
+.hm__foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.hm__so { font-size: 20px !important; }
 </style>
 
 <!--
-ハーネスを4つに分けます。
+ハーネスを4つに分けて、どこに何を移すかを見ます。
 （クリック）事前の指示。AGENTS.md や rules、skills で、仕事の前に渡します。ただし、エージェントが読んでくれたときだけ効きます。点が途中で消えるのはそのためです。skill は、エージェントが「読もう」と選んだときだけ効きます。
-（クリック）強制。hooks、lint、型、CI です。読まなくても、違反は柵で止まります。
-（クリック）記録。進捗ファイルやログ、git で、次のセッションが状況を取り戻します。
-（クリック）点検と改善。再発件数や違反件数を見て、指示と強制を直します。
-（クリック）今日のテーマは、事前の指示で頼んでいることを、強制に移せるか、です。
-Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキストであって強制ではない」と書いています。4つの分け方は私の整理で、公式の分類ではありません。
+（クリック）事後に判定するもののうち、テスト、lint、型、hooks、CI のような computational なもの。速くて、結果が確実で、安い。読まなくても、違反はここで止まります。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
+（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ入力でも結果が揺れます。
+（クリック）残りの2つ。記録は、進捗ファイルやログ、git で、次のセッションが状況を取り戻すもの。点検と改善は、再発件数や違反件数を見て、指示とチェックを直すことです。
+（クリック）今日のテーマはこの矢印です。事前の指示で頼んでいることを、速くて確実な computational に移す。揺れる inferential は、それでも残ったものだけに使う。今日のデッキの順番は、これをそのまま使っています。
+Claude Code の公式ドキュメントも、CLAUDE.md は「コンテキストであって強制ではない」と書いています。computational と inferential は Böckeler の言葉で、4つの分け方は私の整理です。
 -->
 
 ---
 layout: doc
-clicks: 3
 ---
 
 ::head::
 
-# 機械で判定できるものと、LLM に判定させるもの。
+# エージェントはこう書く、と仮定する。
 
 ::default::
 
-<blockquote class="r4__quote">
-  <p>エージェントの結果を確かめる仕組みを、<strong>計算で判定するもの</strong>と<strong>推論で判定するもの</strong>に分ける。</p>
-  <p class="cite">Birgitta Böckeler「<a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Harness engineering for coding agent users</a>」（2026-04）の要約</p>
-</blockquote>
-
-<div class="r4__cards">
-  <div class="r4c r4c--hard" v-click="1">
-    <p class="r4c__k">COMPUTATIONAL</p>
-    <p class="r4c__t">テスト · lint · 型</p>
-    <p class="r4c__v r4c__v--good">速い · 確実 · 安い</p>
-    <p class="r4c__n">結果をエージェントが読める形で返す。直し方を書いたエラーなら、その場で直る。</p>
-  </div>
-  <div class="r4c r4c--soft" v-click="2">
-    <p class="r4c__k">INFERENTIAL</p>
-    <p class="r4c__t">AI レビュー · LLM ジャッジ</p>
-    <p class="r4c__v r4c__v--warn">遅い · 高い · 揺れる</p>
-    <p class="r4c__n">同じ入力でも、答えが変わることがある。</p>
-  </div>
+<div class="habits">
+  <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>読んでいない規約は、無いのと同じ。</p></div>
+  <div class="habit" v-click="2"><span class="habit__no num">02</span><p><strong>近くの例を真似る。</strong>古い書き方が1つ残っていれば、それが次の手本になる。</p></div>
+  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>コンパイルが通る中で一番短い書き方を選ぶ。</strong>通れば、それで終わったと考える。</p></div>
 </div>
 
-<div class="r4__foot" v-click="3">
-  <span class="r4__k">順番</span>
-  <p><strong>速くて確実な computational を先に使い、</strong>揺れる inferential は最後に残す。</p>
-</div>
+<p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
+
+<p class="cite habits__cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）冒頭の前提（設計上の仮定）の訳。各行の後半は筆者の補足。</p>
 
 <style>
-.r4__quote { margin: -6px 0 28px; padding: 2px 0 2px 22px; border-left: 2px solid var(--accent); }
-.r4__quote p:first-child { font-size: 22px !important; line-height: 1.6 !important; }
-.r4__quote .cite { margin-top: 6px; }
-.r4__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.r4c { padding: 22px 26px 24px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
-.r4c--hard { background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px color-mix(in srgb, var(--ok) 40%, transparent); }
-.r4c--soft { background: var(--paper); box-shadow: inset 0 0 0 1px var(--faint); }
-.r4c__k { font-family: var(--font-mono); font-size: 12px !important; letter-spacing: 0.1em; color: var(--muted); }
-.r4c__t { font-size: 24px !important; color: var(--ink); }
-.r4c__v { font-size: 17px !important; }
-.r4c__v--good { color: var(--ok); }
-.r4c__v--warn { color: var(--accent-ink); }
-.r4c__n { margin-top: 6px !important; font-size: 15px !important; line-height: 1.6 !important; color: var(--muted); }
-.r4__foot { margin-top: auto; display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding-top: 16px; border-top: 1px solid var(--rule); }
-.r4__k { font-size: 13px; color: var(--accent-ink); }
-.r4__foot p { font-size: 18px !important; }
+.habits { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.habit { display: grid; grid-template-columns: 64px 1fr; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.habit__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.habit p { font-size: 21px; }
+.habits__so { margin-top: 34px; font-size: 22px !important; }
+.habits__cite { margin-top: auto; }
 </style>
 
 <!--
-Birgitta Böckeler の整理から、確かめ方の違いだけを見ます。これが今日の優先順位の根拠です。
-（クリック）テスト、lint、型のような computational なものは、速くて、結果が確実で、安い。結果はエージェントが読める形で返します。直し方を書いた lint のエラーは、Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
-（クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ入力でも結果が揺れます。
-（クリック）だから、速くて確実なほうを先に使い、揺れるほうは最後に残す。今日のデッキの順番は、これをそのまま使っています。
+pstack の /correct は、冒頭でエージェントをこう仮定します。
+開いたファイルしか見ない、近くの例を真似る、コンパイルが通る中で一番短い書き方を選ぶ。
+実際にそうふるまうと観察した結果ではなく、設計の前提です。そう仮定して、「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
+補足（話さなくてよい）: 原文は「Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.」。各行の後半はスライドで足した説明。2行目の後半は、同じスキルの「Delete old ways and dead code an agent would copy」とは合っている。
 -->
 
 ---
@@ -311,42 +285,6 @@ Kent は、AGENTS.md は地図だけにして、判断が要るものは PR テ�
 
 ---
 layout: doc
----
-
-::head::
-
-# エージェントはこう書く、と仮定する。
-
-::default::
-
-<div class="habits">
-  <div class="habit" v-click="1"><span class="habit__no num">01</span><p><strong>開いたファイルしか見ない。</strong>読んでいない規約は、無いのと同じ。</p></div>
-  <div class="habit" v-click="2"><span class="habit__no num">02</span><p><strong>近くの例を真似る。</strong>古い書き方が1つ残っていれば、それが次の手本になる。</p></div>
-  <div class="habit" v-click="3"><span class="habit__no num">03</span><p><strong>コンパイルが通る中で一番短い書き方を選ぶ。</strong>通れば、それで終わったと考える。</p></div>
-</div>
-
-<p class="habits__so" v-click="4">だから、<strong>1つのファイルから見て正しい変更が、そのまま全体でも正しくなる</strong>ようにしておく。</p>
-
-<p class="cite habits__cite">pstack <code>/correct</code>（<a href="https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md">SKILL.md</a>）冒頭の前提（設計上の仮定）の訳。各行の後半は筆者の補足。</p>
-
-<style>
-.habits { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
-.habit { display: grid; grid-template-columns: 64px 1fr; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.habit__no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.habit p { font-size: 21px; }
-.habits__so { margin-top: 34px; font-size: 22px !important; }
-.habits__cite { margin-top: auto; }
-</style>
-
-<!--
-pstack の /correct は、冒頭でエージェントをこう仮定します。
-開いたファイルしか見ない、近くの例を真似る、コンパイルが通る中で一番短い書き方を選ぶ。
-実際にそうふるまうと観察した結果ではなく、設計の前提です。そう仮定して、「読んでね」ではなく、1ファイルから見て正しい変更がそのまま全体でも正しい、という状態をリポジトリ側で作る。
-補足（話さなくてよい）: 原文は「Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.」。各行の後半はスライドで足した説明。2行目の後半は、同じスキルの「Delete old ways and dead code an agent would copy」とは合っている。
--->
-
----
-layout: doc
 clicks: 5
 ---
 
@@ -369,7 +307,7 @@ clicks: 5
 </style>
 
 <!--
-ここで、今日使う pstack のスキルを2つ紹介します。1つ目は /correct です。前の1枚の仮定を前提に、注意されたミスをリポジトリの側で止める手順です。
+ここで、今日使う pstack のスキルを2つ紹介します。1つ目は /correct です。最初のほうで見た仮定を前提に、注意されたミスをリポジトリの側で止める手順です。
 /correct の目的は、同じミスで何度も注意しているなら、エージェントではなくリポジトリを直して、次のエージェントがそのミスをできないようにすることです。
 （クリック）1つ目は見つける。コミット、revert、レビュー指摘、指示ファイルを読んで、ミスを種類に分けます。2回起きたら1つの種類として扱います。
 （クリック）2つ目は、一番上の段で直す。設計、型、lint、テスト、文書の順です。

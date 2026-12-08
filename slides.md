@@ -250,7 +250,7 @@ layout: doc
 最近の X から2つ。
 poteto は、構造化されていない文章はコードベースの負債で、eval をすると性能を下げていると分かることもある、だからコードで明白にしよう、と言っています。今日の「文章で頼むのをやめて機械に移す」と同じ方向です。
 投稿に数字はありませんが、やり方は poteto 自身が pstack の /no-prose というスキルで公開しています。文を消す前後で同じタスクを解かせて比べる方法で、後半の「lint にしたら、文を消す。」で使います。
-Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る。後半の「効いたかどうかを測る」は、この話を使っています。
+Addy Osmani は少し別の角度で、作ることが安くなると、詰まる場所が検証に移る、と言っています。だから効果は revert 率などで測る、という話です。
 
 補足（話さなくてよい）: 投稿は X の公式埋め込みで表示する（widgets.js を読めないときは要約カードに切り替わる）。poteto の「eval で性能を下げうる」は主張で、投稿内に数値は無い。Addy の投稿は X の記事なので、埋め込みにはリンクしか出ない。下の要点は記事の転載から取ったもので、登壇前に記事の原文で確認する。
 -->
@@ -524,20 +524,21 @@ layout: doc
 
 ::head::
 
+<p class="eyebrow">製品側</p>
+
 # 効いたかどうかを測る。
 
 ::default::
 
 <div class="measure">
   <div class="mcol">
-    <p class="eyebrow">開発側</p>
-    <div class="metric"><p class="metric__name">同じレビュー指摘の再発件数</p><p class="metric__how">パターンごとに、PR をまたいで数える</p></div>
-    <div class="metric"><p class="metric__name">lint 候補ごとの違反件数</p><p class="metric__how">ラチェットなら、減っていく様子をそのまま見せる</p></div>
-    <div class="metric"><p class="metric__name">revert 率</p><p class="metric__how">Addy Osmani の記事より</p></div>
+    <div class="metric"><p class="metric__name">事実で判定できる条件の違反件数</p><p class="metric__how">例:「送りました」と答えたのに、送信ツールの呼び出しが無い。ツールの実行記録で数え、プロンプトとモデルのバージョンごとに分けて見る</p></div>
+    <div class="metric"><p class="metric__name">回帰評価の結果</p><p class="metric__how">ドメインごとに20〜50件の評価を持ち、CI で毎コミット、提供する全モデルに回す（Netflix）</p></div>
+    <div class="metric"><p class="metric__name">LLM ジャッジ自身の正解率</p><p class="metric__how">人が確かめた正解と比べてから使う。ZoomInfo では65%だった</p></div>
   </div>
 </div>
 
-<p class="measure__so"><strong>今の件数は今しか取れない。</strong>マージの後では前の値を取り直せない。</p>
+<p class="measure__so"><strong>今の件数は今しか取れない。</strong>プロンプトやモデルを変えた後では、前の値を取り直せない。</p>
 <p class="measure__cut"><strong>測って効かなかった仕組みは削る。</strong>モデルが強くなるほど、ハーネスは小さくする。</p>
 
 <p class="cite measure__cite">「削る」は隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
@@ -559,11 +560,13 @@ layout: doc
 </style>
 
 <!--
-最後に、効いたかどうかをどう測るか。入れたものの話だけだと説得力が足りません。
-開発側は、同じレビュー指摘の再発件数、lint 候補ごとの違反件数、revert 率。
-そして今の件数は今しか取れません。マージした後では前の値を取り直せないので、今控えておきます。
+最後に、効いたかどうかをどう測るか。入れたものの話だけだと説得力が足りません。ここでは製品側、私たちが作っているエージェントが仕事をしたかを測る話をします。
+1つ目は、事実で判定できる条件の違反件数です。「送りました」と答えたのに送信ツールの呼び出しが無い、のように、ツールの実行記録だけで判定できるものを数えます。プロンプトやモデルを変えたときに増えたか減ったかが分かるように、バージョンごとに分けて見ます。
+2つ目は回帰評価です。Netflix では、ドメインのチームが20〜50件の回帰評価を持ち、CI で毎コミット、提供している全モデルに回しています。
+3つ目は、LLM ジャッジ自身の正解率です。ZoomInfo が人の確かめた正解と比べたところ、自社の LLM ジャッジの正解率は65%でした。LLM ジャッジを使うなら、先にジャッジを測ります。
+そして今の件数は今しか取れません。プロンプトやモデルを変えた後では前の値を取り直せないので、今控えておきます。
 測った結果、効かなかった仕組みは削ります。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
-補足（話さなくてよい）: 確かめ方の具体的な手順は記事に無い。
+補足（話さなくてよい）: 確かめ方の具体的な手順は隅田さんの記事に無い。Netflix と ZoomInfo の数字は発表者の自己申告で、独立した検証ではない。
 -->
 
 ---
@@ -626,6 +629,8 @@ layout: doc
 <div class="refs">
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code></p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>Netflix: 回帰評価を CI で毎コミット・全モデルに回す（<a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">YouTube</a>）</p></div>
+  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジの正解率は65%（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>隅田 敦: 効かなくなった仕組みは削る（<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">Zenn</a>）</p></div>

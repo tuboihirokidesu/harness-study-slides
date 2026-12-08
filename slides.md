@@ -526,57 +526,6 @@ layout: doc
 
 ::head::
 
-<p class="eyebrow">製品側</p>
-
-# 効いたかどうかを測る。
-
-::default::
-
-<div class="measure">
-  <div class="mcol">
-    <div class="metric"><p class="metric__name">事実で判定できる条件の違反件数</p><p class="metric__how">例:「送りました」と答えたのに、送信ツールの呼び出しが無い。ツールの実行記録で数え、プロンプトとモデルのバージョンごとに分けて見る</p></div>
-    <div class="metric"><p class="metric__name">回帰評価の結果</p><p class="metric__how">ドメインごとに20〜50件の評価を持ち、CI で毎コミット、提供する全モデルに回す（Netflix）</p></div>
-    <div class="metric"><p class="metric__name">LLM ジャッジ自身の正解率</p><p class="metric__how">人が確かめた正解と比べてから使う。ZoomInfo では65%だった</p></div>
-  </div>
-</div>
-
-<p class="measure__so"><strong>今の件数は今しか取れない。</strong>プロンプトやモデルを変えた後では、前の値を取り直せない。</p>
-<p class="measure__cut"><strong>測って効かなかった仕組みは削る。</strong>モデルが強くなるほど、ハーネスは小さくする。</p>
-
-<p class="cite measure__cite">「削る」は隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
-
-<style>
-.measure { display: grid; grid-template-columns: 1fr; gap: 44px; }
-.mcol { display: flex; flex-direction: column; }
-.mcol > .eyebrow { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-.metric { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.metric__name { font-size: 19px !important; color: var(--ink); }
-.metric__how { font-size: 14px !important; color: var(--muted); margin-top: 2px !important; }
-.base { margin-top: 18px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
-.base__k { font-size: 13px !important; color: var(--muted); margin-bottom: 6px !important; }
-.base__v { display: flex; align-items: baseline; gap: 12px; font-size: 15px !important; line-height: 1.9 !important; }
-.base__v .num { font-size: 24px; color: var(--ink); width: 36px; text-align: right; }
-.measure__so { margin-top: auto; font-size: 20px !important; }
-.measure__cut { margin-top: 10px !important; font-size: 20px !important; }
-.measure__cite { margin-top: 14px !important; }
-</style>
-
-<!--
-最後に、効いたかどうかをどう測るか。入れたものの話だけだと説得力が足りません。ここでは製品側、私たちが作っているエージェントが仕事をしたかを測る話をします。
-1つ目は、事実で判定できる条件の違反件数です。「送りました」と答えたのに送信ツールの呼び出しが無い、のように、ツールの実行記録だけで判定できるものを数えます。プロンプトやモデルを変えたときに増えたか減ったかが分かるように、バージョンごとに分けて見ます。
-2つ目は回帰評価です。Netflix では、ドメインのチームが20〜50件の回帰評価を持ち、CI で毎コミット、提供している全モデルに回しています。
-3つ目は、LLM ジャッジ自身の正解率です。ZoomInfo が人の確かめた正解と比べたところ、自社の LLM ジャッジの正解率は65%でした。LLM ジャッジを使うなら、先にジャッジを測ります。
-そして今の件数は今しか取れません。プロンプトやモデルを変えた後では前の値を取り直せないので、今控えておきます。
-測った結果、効かなかった仕組みは削ります。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
-補足（話さなくてよい）: 確かめ方の具体的な手順は隅田さんの記事に無い。Netflix と ZoomInfo の数字は発表者の自己申告で、独立した検証ではない。
--->
-
----
-layout: doc
----
-
-::head::
-
 # 何から始めるか。
 
 ::default::
@@ -632,11 +581,8 @@ layout: doc
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code></p></div>
   <div class="ref"><span class="ref__k">article</span><p>poteto: 判断を決定的な仕組みに移し、残った判断は eval で確かめる（<a href="https://x.com/poteto/status/2130046873268334977">X</a>）</p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>Netflix: 回帰評価を CI で毎コミット・全モデルに回す（<a href="https://www.youtube.com/watch?v=CPFzXqnxIfk">YouTube</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジの正解率は65%（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
-  <div class="ref"><span class="ref__k">article</span><p>隅田 敦: 効かなくなった仕組みは削る（<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">Zenn</a>）</p></div>
 </div>
 
 <style>

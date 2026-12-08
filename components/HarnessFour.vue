@@ -8,6 +8,7 @@ const step = computed(() => $clicks.value)
 const P1 = 'M228 200 L382 200'
 const P2 = 'M486 200 L950 200'
 const ARC = 'M962 186 C962 70 930 40 860 40 L250 40 C186 40 150 52 150 70'
+const MOVE = 'M222 150 C290 112 400 118 500 124 C570 128 610 140 642 150'
 const tape = Array.from({ length: 24 }, (_, i) => 70 + i * 40)
 </script>
 
@@ -71,6 +72,18 @@ const tape = Array.from({ length: 24 }, (_, i) => 70 + i * 40)
       </g>
       <text x="70" y="356" class="t-label">記録</text>
       <text x="116" y="356" class="t-sub">進捗ファイル · ログ · git。次のセッションが状況を取り戻す</text>
+    </g>
+
+    <g class="grp" :class="{ on: step >= 5 }">
+      <path class="move__line" :d="MOVE" pathLength="1" />
+      <path class="move__head" d="M633 140 L643 150 L630 154" />
+      <text x="400" y="104" text-anchor="middle" class="t-move">文章で頼んでいたことを、チェックに移す</text>
+      <g class="chip" opacity="0">
+        <rect x="-14" y="-10" width="28" height="20" rx="4" class="chip__body" />
+        <path d="M-8 -3 H8 M-8 3 H4" class="chip__lines" />
+        <animateMotion :path="MOVE" dur="3.2s" begin="0.9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1" />
+        <animate attributeName="opacity" dur="3.2s" begin="0.9s" repeatCount="indefinite" keyTimes="0;0.1;0.8;1" values="0;1;1;0" />
+      </g>
     </g>
 
     <g class="agent">
@@ -211,6 +224,52 @@ const tape = Array.from({ length: 24 }, (_, i) => 70 + i * 40)
   opacity: 1;
 }
 
+.t-move {
+  fill: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+.move__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s var(--ease) 0.1s;
+}
+
+.on .move__line {
+  stroke-dashoffset: 0;
+}
+
+.move__head {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease) 0.8s;
+}
+
+.on .move__head {
+  opacity: 1;
+}
+
+.chip__body {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.chip__lines {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 .agent__halo {
   fill: var(--wash);
 }
@@ -234,11 +293,13 @@ const tape = Array.from({ length: 24 }, (_, i) => 70 + i * 40)
 
 @media (prefers-reduced-motion: reduce) {
   .dot,
-  .gate__flash {
+  .gate__flash,
+  .chip {
     display: none;
   }
 
-  .arc {
+  .arc,
+  .move__line {
     transition: none;
   }
 }

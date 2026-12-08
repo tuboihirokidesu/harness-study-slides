@@ -152,7 +152,7 @@ clicks: 3
 （クリック）lint・型・テストのような computational な判定は、速くて安く、同じ変更なら何度やっても同じ答えを返します。3回とも違反を見つけます。そして、直し方を書いたエラーをエージェントに返せば、エージェントはその場で直します。Böckeler の言葉では「良い意味のプロンプトインジェクション」です。
 （クリック）AI レビューや LLM ジャッジは inferential。遅く、高く、同じ変更でも呼ぶたびに答えが変わることがあります。この図では3回中2回、違反を見逃しています。
 （クリック）だから、速くて確実な computational を先に使い、揺れる inferential は最後に残す。今日のデッキの順番は、これをそのまま使っています。
-補足（話さなくてよい）: 3回の結果は説明のための例で、測った値ではない。LLM ジャッジが実際にどれだけ外すかは、後半の ZoomInfo（正解率65%）で数字を出す。
+補足（話さなくてよい）: 3回の結果は説明のための例で、測った値ではない。
 -->
 
 ---
@@ -314,7 +314,7 @@ layout: doc
 動画で共通して言われていたのは、エージェントに大きく任せるほど、詰まるのは書くことではなく検証と判断だ、ということです。
 Dex は、質を上げる側の力として lint やテストや CI を挙げ、それでも人が見る場所は残ると言っています。
 Jarred Sumner は、検証できるものを選べと言っています。
-Kent は、AGENTS.md は地図だけにして、判断が要るものは PR テンプレートと ADR に置く、という使い分けです。このうち Door と ADR は、後半の「文書に残すのは判断。」で使います。
+Kent は、AGENTS.md は地図だけにして、判断が要るものは PR テンプレートと ADR に置く、という使い分けです。このうち Door（引き返せるか）と ADR は、後半の「文書に残すのは判断。」で使います。
 
 補足（話さなくてよい）:
 - Kent の「21行を超えたらビルドを落とす」は本人の説明で、公開リポジトリでは検査スクリプトを確認できなかった。実際の AGENTS.md は20行なので「20行前後」と言う。
@@ -462,87 +462,6 @@ layout: doc
 
 ::head::
 
-# 別のプロジェクトでは、ここまでやった。
-
-::default::
-
-<div class="far">
-  <div class="far__stats">
-    <div class="fstat">
-      <p class="fstat__label">エージェントが読む文章</p>
-      <p class="fstat__fig"><span class="from num">2.98</span><span class="arrow">→</span><span class="to num">0.68</span><span class="unit">MB</span></p>
-      <p class="fstat__note">208 ファイル → 107 ファイル<br>毎セッション読み込む AGENTS.md は<br>34.7&nbsp;KB → 8.4&nbsp;KB</p>
-    </div>
-    <div class="fstat">
-      <p class="fstat__label">独自の lint ルール</p>
-      <p class="fstat__fig"><span class="to num">31</span><span class="unit">ルール</span></p>
-      <p class="fstat__note">oxlint の JS プラグインで書き、全ルールにテストがある</p>
-    </div>
-  </div>
-
-  <div class="far__test">
-    <p class="eyebrow">ルールにも、テストを書いた（CI で毎回）</p>
-    <p class="far__rule">規約「queryKey は factory の1か所で作る。画面のコードに文字列のキーを書かない」<br>→ lint のルール <code>query-key-from-factory</code></p>
-    <div class="case case--bad">
-      <div class="case__body"><code class="case__code">queryClient.invalidateQueries({ queryKey: ["courses"] })</code><span class="case__note">手書き。factory のキーとずれても気づけない</span></div>
-      <span class="case__arrow">→</span>
-      <span class="case__res">エラーになる</span>
-    </div>
-    <div class="case case--ok">
-      <div class="case__body"><code class="case__code">useQuery({ queryKey: [...courseQueries.all(), id] })</code><span class="case__note">factory から作る</span></div>
-      <span class="case__arrow">→</span>
-      <span class="case__res">通る</span>
-    </div>
-    <div class="far__why" v-click="1"><p><strong>上の形のバグが、実際に見つかった。</strong>キャッシュを捨てる処理の手書きの <code>["courses"]</code> が factory のキーとずれていて、どのクエリにも当たっていなかった。エラーは出ず、型もテストも通っていた。</p><p class="far__why-sub">31 ルールすべてに、こういう例のテストを書いた。判定がずれると、このテストが落ちる。</p></div>
-  </div>
-</div>
-
-
-<style>
-.far { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
-.far__stats { display: flex; flex-direction: column; gap: 28px; }
-.fstat__label { font-size: 15px !important; color: var(--muted); }
-.fstat__fig { display: flex; align-items: baseline; gap: 12px; margin-top: 4px !important; }
-.fstat__fig .from { font-size: 30px; color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px; }
-.fstat__fig .arrow { color: var(--faint); font-size: 22px; }
-.fstat__fig .to { font-size: 56px; color: var(--ink); line-height: 1; }
-.fstat__fig .unit { font-size: 16px; color: var(--muted); }
-.fstat__note { font-size: 14px !important; color: var(--muted); margin-top: 6px !important; }
-.far__test { display: flex; flex-direction: column; gap: 14px; }
-.far__rule { font-size: 17px !important; color: var(--soft); margin-bottom: 4px !important; }
-.case { display: grid; grid-template-columns: minmax(0, 1fr) 28px 132px; align-items: center; padding: 16px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
-.case__code { font-size: 14px !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--ink) !important; }
-.case__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.case__note { font-size: 13px; color: var(--muted); }
-.case__arrow { color: var(--faint); }
-.case__res { font-size: 17px; justify-self: start; white-space: nowrap; padding: 2px 12px; border-radius: 999px; }
-.case--bad .case__res { color: var(--accent-ink); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-.case--ok .case__res { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
-.far__why { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
-.far__why p { font-size: 18px !important; line-height: 1.6 !important; color: var(--ink); }
-.far__why .far__why-sub { font-size: 15px !important; color: var(--muted); }
-</style>
-
-<!--
-別のプロジェクトで、ここまで進めた例です。エージェントが読む文章に書いていた規約のうち、機械で判定できるものを oxlint の独自ルールとテストに移し、文章は lint やテストで守れないことだけにしました。
-エージェントが読む Markdown は 2.98MB から 0.68MB に、AGENTS.md は 34.7KB から 8.4KB になりました。
-AGENTS.md は作業に関係なく毎セッション読み込まれるので、そこに書いた規約は毎回入力トークンを使います。lint は通れば0トークンで、違反したときにエラー文の分だけ返ります。文章を lint に移すと、常に払っていたコストが、違反したときだけ払うコストに変わります。
-補足（話さなくてよい）: 2.98MB の全部が毎回読まれるわけではない。skills は説明文だけが常駐し、本文は使うときに読まれる。常駐部分はプロンプトキャッシュが効くので、料金より、関係ない指示が文脈を占めて注意が薄まることのほうが効く。
-右は、ルールそのものにもテストを書いた、という話です。ここで言うルールは Markdown の文章ではなく、コードを検査するプログラムです。
-例えば「queryKey は factory の1か所で作り、画面のコードには文字列のキーを書かない」という規約は、query-key-from-factory という lint のルールになっています。文字列を書いてよいのは、キーを定義する queries/ の中とテストだけです。テストには、文字列で手書きした ["courses"] で invalidateQueries するとエラーになる例と、factory の courseQueries.all() から作ると通る例を書いています。
-[click] この形のバグは、lint にしたときに実際に見つかりました。キャッシュを捨てるつもりの invalidateQueries が手書きの ["courses"] を指していて、factory で作った本物のキーとずれていたため、どのクエリにも当たっていませんでした。エラーは出ず、型もテストも通っていました。見た目では気づけないずれでも、lint なら機械で判定できます。
-そして、そのルールにもテストがあるので、ルールを書き換えて判定がずれれば気づけます。31のルールすべてに、こういう例があります。
-
-補足（話さなくてよい）: 非公開のリポジトリの PR（マージ済み）。数字は PR の本文から。プロジェクト名は出さない。
-聞かれたら: PR では、違反を書いたファイルで本物の pnpm lint が落ちること、プラグインをわざと壊しても黙って通らないことも、手で1回確かめた（テストには残っていない）。ドキュメントのリンク切れも Vitest で見ている。
--->
-
----
-layout: doc
----
-
-::head::
-
 # 文書に残すのは判断。
 
 ::default::
@@ -554,7 +473,7 @@ layout: doc
       <p class="tpl__h">## 目的・PR の概要</p>
       <p class="tpl__dim">…</p>
       <div class="tpl__add">
-        <p class="tpl__h">## Door</p>
+        <p class="tpl__h">## 引き返せるか</p>
         <p class="tpl__opt"><span class="box is-on" />引き返せる（設定や flag で戻せる）</p>
         <p class="tpl__opt"><span class="box" />引き返せない（データの移行・公開した URL・外部への送信）</p>
         <p class="tpl__h tpl__h--2">## 関連する ADR</p>
@@ -596,148 +515,7 @@ layout: doc
 lint にできないのは判断です。「この変更は引き返せるか」は機械では決められません。
 同じ「列を消す」でも、バックアップがあってまだ誰も使っていなければ戻せますし、本番で使われていてバックアップが無ければ戻せません。答えはコードの書き方ではなく、データの状態、利用者への影響、外部との約束で決まります。lint や型が見られるのはコードの文字だけなので、ここは計算では判定できません。人が判断するか、事情を渡したうえで推論に頼るしかありません。
 だから文章で残しますが、AGENTS.md に積むのではなく、判断が起きる場所に置きます。
-例として、PR テンプレートに Door の欄（引き返せる／引き返せない）と、関連する ADR の欄を足す案です。
--->
-
----
-layout: stage
-tone: dark
----
-
-<div class="claim2">
-  <h1>製品エージェントの<br>「できました」を<span class="hl">そのまま信じない。</span></h1>
-  <p class="sub">LLM に聞く前に、トレースに残った事実で確かめる。<span class="caret" /></p>
-</div>
-
-<style>
-.claim2 { max-width: 1040px; margin-left: 72px; }
-.claim2 h1 { font-size: 62px; line-height: 1.22; letter-spacing: -0.035em; }
-.claim2 .sub { margin-top: 40px; font-size: 24px; color: var(--muted); }
-</style>
-
-<!--
-ここまでは開発側、コーディングエージェントの話でした。ここからは製品側、エージェントが仕事をしたかの話です。
-考え方は同じです。エージェントの「できました」をそのまま信じず、LLM に判定させる前に、トレースに残った事実で確かめます。
--->
-
----
-layout: doc
----
-
-::head::
-
-<p class="eyebrow zi-eb">ZoomInfo · 実験1</p>
-
-# LLM ジャッジの正解率は、65% だった。
-
-::default::
-
-<div class="z1">
-  <div class="z1__big">
-    <p class="eyebrow">自社エージェントの本番500ステップ</p>
-    <p class="z1__fig"><CountUp :to="65" /><span class="pct">%</span></p>
-    <p class="z1__cap">ステップごとに「進む・差し戻す」を決めるジャッジの正解率。本人いわく「ほぼコイン投げ」。</p>
-    <p class="z1__how">正解の作り方: 大きなモデルで全件を採点し、人が1件ずつ確かめ、食い違いは人の判断を採った。</p>
-    <p class="z1__sub"><span class="num">118</span>件　差し戻すべきなのに承認。承認の4分の1超</p>
-  </div>
-  <div class="z1__right">
-    <div class="z1__card z1__card--ask">
-      <p class="eyebrow">ジャッジへの聞き方</p>
-      <p class="z1__ask">「このステップは良いか？進めてよいか？」</p>
-      <p class="z1__note">エージェントが1ステップ終えるたびに、汎用の LLM にこの1問だけを聞く。LLM は報告の文を読み、自由に考えて答える。</p>
-    </div>
-    <div class="z1__card" v-click="1">
-      <p class="eyebrow">一番多かった誤り</p>
-      <div class="z1__row"><span class="z1__k">報告</span><p>「メッセージを送りました」</p></div>
-      <div class="z1__row"><span class="z1__k">実行記録（例）</span><p>宛先の検索 ✓ · 本文の作成 ✓ · <b>送信 — 呼び出し無し</b></p></div>
-      <div class="z1__row"><span class="z1__k">ジャッジの答え</span><p>進む <span class="z1__x">誤り</span></p></div>
-      <p class="z1__so">ジャッジは、ツールの実行記録より、エージェントの報告を信じた。</p>
-    </div>
-  </div>
-</div>
-
-<p class="cite zi-cite">条件: 数値はすべて ZoomInfo の自己申告。参照ラベルは同じチームが作成。正解の作り方は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から。実行記録の宛先の検索・本文の作成は説明のための例。Brian Kennedy「<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>」（AI Engineer CODE Summit 2026）</p>
-
-<style>
-.zi-eb { margin-bottom: 8px !important; color: var(--accent-ink); }
-.z1 { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
-.z1__fig { display: flex; align-items: baseline; margin-top: 10px !important; }
-.z1__fig .num { font-size: 120px; line-height: .9; color: var(--ink); letter-spacing: -0.05em; }
-.z1__fig .pct { font-size: 40px; color: var(--muted); margin-left: 4px; }
-.z1__cap { margin-top: 18px !important; font-size: 17px !important; line-height: 1.65 !important; }
-.z1__how { margin-top: 12px !important; font-size: 14px !important; line-height: 1.6 !important; color: var(--muted); }
-.z1__sub { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px !important; color: var(--muted); }
-.z1__sub .num { font-size: 26px; color: var(--accent-ink); }
-.z1__right { display: flex; flex-direction: column; gap: 14px; }
-.z1__card { padding: 16px 22px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-surface), 0 0 0 1px var(--rule); }
-.z1__card--ask { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
-.z1__ask { margin-top: 6px !important; font-size: 22px !important; color: var(--ink); }
-.z1__note { margin-top: 6px !important; font-size: 14px !important; line-height: 1.6 !important; color: var(--muted); }
-.z1__row { display: grid; grid-template-columns: 112px 1fr; align-items: baseline; padding: 5px 0; }
-.z1__k { font-size: 12px; color: var(--muted); }
-.z1__row p { font-size: 16px !important; color: var(--ink); }
-.z1__row b { font-weight: 500; color: var(--accent-ink); }
-.z1__x { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-wash); color: var(--accent-ink); font-size: 12px; }
-.z1__so { margin-top: 6px !important; font-size: 14px !important; color: var(--muted); }
-.zi-cite { margin-top: auto; }
-</style>
-
-<!--
-ZoomInfo の事例です。営業向けの自社エージェントで、エージェントが仕事をステップに分けて進め、1ステップ終えるたびに、別の LLM（ジャッジ）が「進む・差し戻す」を判定していました。実験は2つあり、この1枚は実験1です。
-ジャッジへの聞き方は、「このステップは良いか、進めてよいか」の1問だけでした。汎用の LLM が、エージェントの報告を読んで自由に考えて答えます。
-実験1では、このジャッジがどれだけ正しいかを測りました。本番の500ステップで正解を作りました。大きなモデルで全件を採点し、人が1件ずつ確かめて、食い違ったら人の判断を正解にしています。これと比べると、ジャッジの正解率は65%、ほぼコイン投げでした。差し戻すべきなのに承認したのが118件あります。
-（クリック）一番多かった誤りがこれです。エージェントは「メッセージを送りました」と報告しているのに、実行記録には送信ツールの呼び出しがそもそもありません。ジャッジは実行記録より報告の文を信じて、「進む」と答えました。
-補足（話さなくてよい）: 正解の作り方と Agent Teams という名前は第三者の要約（BigGo）から取ったもので、動画では未確認。実行記録の「宛先の検索」「本文の作成」は説明のための例で、講演に出てくるのは「送るツールの呼び出しが無い」まで。要約には「LLM が誤って承認した82件のうち74件を止めた」もあるが、118件との関係が説明されていないので載せない。
--->
-
----
-layout: doc
-clicks: 3
----
-
-::head::
-
-<p class="eyebrow zi-eb">ZoomInfo · 実験2</p>
-
-# 「良いか？」の1問を、事実で答える問いに分けた。
-
-::default::
-
-<JudgeSplit />
-
-<div class="z2__bars" v-click="3">
-  <p class="z2__k">実験2の結果: 本番の裏で両方を並走させ（シャドーモード）、ツールが明らかに失敗していた728ステップ（実験1とは別）を何件止めたか</p>
-  <div class="bar"><span class="bar__k">前の方式<small>LLM ジャッジ</small></span><span class="bar__track"><span class="bar__fill" style="--w: 40.4%" /></span><span class="bar__v num">294</span></div>
-  <div class="bar is-hot"><span class="bar__k">新しい方式<small>yes/no 7問＋1択</small></span><span class="bar__track"><span class="bar__fill" style="--w: 85.6%" /></span><span class="bar__v num">623</span></div>
-</div>
-
-<p class="cite zi-cite">条件: 数値は ZoomInfo の自己申告。7問の中身と、誤って差し戻した件数は非公開。入力と閾値は第三者の要約（<a href="https://finance.biggo.com/podcast/af404ea171767ca6">BigGo</a>）から。</p>
-
-<style>
-.zi-eb { margin-bottom: 8px !important; color: var(--accent-ink); }
-.z2__bars { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 2px; }
-.z2__k { grid-column: 1 / -1; font-size: 13px !important; line-height: 1.5 !important; color: var(--ink); }
-.bar { display: grid; grid-template-columns: 110px 1fr 44px; gap: 12px; align-items: center; margin-top: 6px; }
-.bar__k { font-size: 14px; line-height: 1.3; color: var(--ink); }
-.bar__k small { display: block; font-size: 11px; color: var(--muted); }
-.bar__track { height: 12px; border-radius: 6px; background: var(--wash); overflow: hidden; }
-.bar__fill { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--faint); transition: width 1.2s var(--ease) .2s; }
-.bar.is-hot .bar__fill { background: var(--accent); }
-.slidev-vclick-target:not(.slidev-vclick-hidden) .bar__fill { width: var(--w); }
-.bar__v { font-size: 20px; color: var(--ink); text-align: right; }
-.zi-cite { margin-top: auto; }
-</style>
-
-<!--
-実験2です。実験1の誤りを受けて、聞き方を変えました。
-同じ例のステップで比べます。エージェントは「メッセージを送りました」と報告し、実行記録には送信の呼び出しがありません。前の方式では、汎用の LLM に「このステップは良いか」と1問だけ聞き、報告の文を信じて「進む」と答えていました。
-（クリック）新しい方式では、「良いか」という大きな問いをやめ、実行記録を見れば答えられる小さな問いに分けます。たとえば「送信ツールは呼ばれたか」「報告の内容は実行記録と合っているか」です。実物は yes/no の7問で、中身は公開されていません。ここに出している問いは説明のための例です。答えるのは汎用の LLM ではなく、この判定だけをする小さなモデルです。入力には、指示・入力・ツールの実行記録・エージェントの報告の4つを渡します。
-この例では、「送信ツールは呼ばれたか」も「報告は実行記録と合っているか」も no になります。
-（クリック）最後に、「このステップを進めてよいか」を、自信の度合い（%）つきで答えさせます。実物は、進む・やり直す・止める の1択で、「進む」の度合いを使います。5%や30%は、この度合いのことで、7問の yes の数ではありません。5%以下なら止め、30%以上なら進め、その間の迷っているときだけ、前の LLM ジャッジに回します。この例は3%なので止めます。80%なら進め、15%なら LLM ジャッジに回します。閾値は実験1の500件の正解から決めています。
-（クリック）結果です。新しい方式を、本番に影響させずに裏で並走させました。シャドーモードです。この期間に、ツールが明らかに失敗していたステップが728件ありました。実験1の500件とは別のデータで、どれも本来なら止めるべきステップです。前の方式の LLM ジャッジが止めたのは294件で、6割を通してしまいました。新しい方式は623件を止めました。
-LLM ジャッジ自体を直したのではありません。判定の主役を小さなモデルの細かい問いに替え、LLM ジャッジは迷うときだけの控えにしました。
-この数字は ZoomInfo 自身の報告です。新しい方式が、問題の無いステップを誤って止めた件数は公開されていないので、全体として正しくなったとまでは言えません。言えるのは、LLM ジャッジは測るまで信じてはいけないことと、LLM に聞く前に、ツールの実行記録という事実で判定できる部分があることです。
-補足（話さなくてよい）: 4つの入力と 30%/5% の閾値は第三者の要約（BigGo）から取ったもので、動画では未確認。この例の「3%」は説明のための値。動画内の「10倍速く40倍安い」は比較対象が不明なので載せない。「Agent Teams は先週発表」は公式発表（2026-10-01）と時期がずれている。
+例として、PR テンプレートに「引き返せるか」の欄（引き返せる／引き返せない）と、関連する ADR の欄を足す案です。
 -->
 
 ---
@@ -757,10 +535,6 @@ layout: doc
     <div class="metric"><p class="metric__name">lint 候補ごとの違反件数</p><p class="metric__how">ラチェットなら、減っていく様子をそのまま見せる</p></div>
     <div class="metric"><p class="metric__name">revert 率</p><p class="metric__how">Addy Osmani の記事より</p></div>
   </div>
-  <div class="mcol">
-    <p class="eyebrow">製品側</p>
-    <div class="metric"><p class="metric__name">事実で判定できる条件の違反件数</p><p class="metric__how">ツールの実行記録で数え、プロンプトとモデルのバージョンごとに分けて見る</p></div>
-  </div>
 </div>
 
 <p class="measure__so"><strong>今の件数は今しか取れない。</strong>マージの後では前の値を取り直せない。</p>
@@ -769,7 +543,7 @@ layout: doc
 <p class="cite measure__cite">「削る」は隅田 敦「<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a>」（Finatext Tech Blog、2026-12-04）から。</p>
 
 <style>
-.measure { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.measure { display: grid; grid-template-columns: 1fr; gap: 44px; }
 .mcol { display: flex; flex-direction: column; }
 .mcol > .eyebrow { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .metric { padding: 16px 0; border-bottom: 1px solid var(--rule); }
@@ -787,7 +561,6 @@ layout: doc
 <!--
 最後に、効いたかどうかをどう測るか。入れたものの話だけだと説得力が足りません。
 開発側は、同じレビュー指摘の再発件数、lint 候補ごとの違反件数、revert 率。
-製品側は、ツールの実行記録のような事実で判定できる条件の違反件数を、プロンプトやモデルのバージョンごとに見ます。
 そして今の件数は今しか取れません。マージした後では前の値を取り直せないので、今控えておきます。
 測った結果、効かなかった仕組みは削ります。ナウキャストの隅田さんは、1年前に入れた TDD や敵対的レビュー、ADR のスキルが今も挙動を変えているかを過去のセッションで確かめ、トークンと時間を浪費しているだけなら消す、と書いています。モデルが強くなるほど、ハーネスは小さくしていきます。
 補足（話さなくてよい）: 確かめ方の具体的な手順は記事に無い。
@@ -821,7 +594,7 @@ layout: doc
   </div>
 </div>
 
-<p class="start__so" v-click="4">hook、文の削除、製品側の判定、LLM 評価は、<strong>この3つが回ってから。</strong></p>
+<p class="start__so" v-click="4">hook、文の削除、LLM 評価は、<strong>この3つが回ってから。</strong></p>
 
 <style>
 .start { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 6px; }
@@ -837,7 +610,7 @@ layout: doc
 <!--
 まとめです。何から始めるか。
 1つ目は棚卸し。規約表に列を足すだけで、候補が見えます。2つ目は lint。3つ目は測る。
-hook や文の削除、製品側の判定、LLM 評価は、この3つが回ってからで十分です。
+hook や文の削除、LLM 評価は、この3つが回ってからで十分です。
 -->
 
 ---
@@ -853,7 +626,6 @@ layout: doc
 <div class="refs">
   <div class="ref"><span class="ref__k">skill</span><p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a> の <code>/correct</code>・<code>/no-prose</code></p></div>
   <div class="ref"><span class="ref__k">doc</span><p>Claude Code Hooks reference: hook が失敗すると、既定では操作を通す（<a href="https://code.claude.com/docs/en/hooks">code.claude.com</a>）</p></div>
-  <div class="ref"><span class="ref__k">talk</span><p>ZoomInfo: LLM ジャッジ 65% から、yes/no 7問＋1択の判定へ（<a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">talk</span><p>Kent C. Dodds: 引き返せる変更と引き返せない変更（<a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">YouTube</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>Addy Osmani: revert 率で効果を測る（<a href="https://x.com/addyosmani/status/2128026328871952420">X</a>）</p></div>
   <div class="ref"><span class="ref__k">article</span><p>隅田 敦: 効かなくなった仕組みは削る（<a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">Zenn</a>）</p></div>
@@ -907,7 +679,7 @@ layout: doc
 </style>
 
 <!--
-時間があれば。ZoomInfo と同じ「ジャッジを分解する」方向の話が Glean と Workday にあり、Netflix は回帰評価を CI に置く話です。どれも、数字は発表者自身のもので、独立した検証ではありません。
+時間があれば。「ジャッジを分解する」方向の話が Glean と Workday にあり、Netflix は回帰評価を CI に置く話です。どれも、数字は発表者自身のもので、独立した検証ではありません。
 -->
 
 ---
